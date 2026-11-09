@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="700" viewBox="0 0 1320 700" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/>
+    </marker>
+    <style>
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .h { font-size:15.5px; font-weight:700; fill:#fff; }
+      .h2 { font-size:15.5px; font-weight:700; fill:#1b2430; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .m { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:11.5px; fill:#6b7889; }
+      .no { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+    </style>
+  </defs>
+  <rect width="1320" height="700" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">Variation 8 — who is allowed to do what</text>
+  <text class="s" x="60" y="72">Four jobs, kept in different boxes on purpose. The bottom line of each column is the part that is usually left out.</text>
+
+  <rect class="p" x="60" y="104" width="290" height="430" rx="10"/>
+  <rect x="60" y="104" width="290" height="34" fill="#2f6f8f"/>
+  <text class="h" x="76" y="127">1 · Computes</text>
+  <text class="m" x="76" y="164">helpers · loaders · d*.py</text>
+  <text class="b" x="76" y="192">Turns claims, exposure and</text>
+  <text class="b" x="76" y="210">assumptions into one answer</text>
+  <text class="b" x="76" y="228">per question, then asks twelve</text>
+  <text class="b" x="76" y="246">narrow questions of it.</text>
+  <text class="b" x="76" y="274">Each detector reports a test,</text>
+  <text class="b" x="76" y="292">an interval, an effect size and</text>
+  <text class="b" x="76" y="310">how much noise its own line</text>
+  <text class="b" x="76" y="328">was shown to reach by luck.</text>
+  <line x1="76" y1="356" x2="334" y2="356" stroke="#e2e8ef" stroke-width="1.3"/>
+  <text class="no" x="76" y="382">May never decide</text>
+  <text class="b" x="76" y="404">that something is a finding.</text>
+  <text class="b" x="76" y="422">It has no idea whether the</text>
+  <text class="b" x="76" y="440">departure matters, and a</text>
+  <text class="b" x="76" y="458">screen that lets twelve yeses</text>
+  <text class="b" x="76" y="476">pile up is the 227-claim screen.</text>
+
+  <path d="M 350 300 H 366" stroke="#5b6b7f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <rect class="p" x="370" y="104" width="290" height="430" rx="10"/>
+  <rect x="370" y="104" width="290" height="34" fill="#7a4fa3"/>
+  <text class="h" x="386" y="127">2 · Claims</text>
+  <text class="m" x="386" y="164">_engine · _ownership · _materiality</text>
+  <text class="b" x="386" y="192">Folds four probes of one event</text>
+  <text class="b" x="386" y="210">into the claim best able to</text>
+  <text class="b" x="386" y="228">describe it, and keeps the rest</text>
+  <text class="b" x="386" y="246">as evidence underneath.</text>
+  <text class="b" x="386" y="274">Then weighs size, share of</text>
+  <text class="b" x="386" y="292">the line, and how much</text>
+  <text class="b" x="386" y="310">searching was needed to</text>
+  <text class="b" x="386" y="328">find the thing at all.</text>
+  <line x1="386" y1="356" x2="644" y2="356" stroke="#e2e8ef" stroke-width="1.3"/>
+  <text class="no" x="386" y="382">May never hide a demotion</text>
+  <text class="b" x="386" y="404">Every withheld claim keeps its</text>
+  <text class="b" x="386" y="422">card, its statistics and the bar</text>
+  <text class="b" x="386" y="440">it failed — otherwise the</text>
+  <text class="b" x="386" y="458">screen cannot answer "what</text>
+  <text class="b" x="386" y="476">did you not tell me?"</text>
+
+  <path d="M 660 300 H 676" stroke="#5b6b7f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <rect class="p" x="680" y="104" width="290" height="430" rx="10"/>
+  <rect x="680" y="104" width="290" height="34" fill="#4a5568"/>
+  <text class="h" x="696" y="127">3 · Narrates</text>
+  <text class="m" x="696" y="164">provider · _ledger · slides</text>
+  <text class="b" x="696" y="192">Reads the report's own text,</text>
+  <text class="b" x="696" y="210">writes the recommendation</text>
+  <text class="b" x="696" y="228">and answers questions in</text>
+  <text class="b" x="696" y="246">plain words about it.</text>
+  <text class="b" x="696" y="274">No store, no calculator, no</text>
+  <text class="b" x="696" y="292">tables of its own: what it</text>
+  <text class="b" x="696" y="310">cannot see it cannot invent,</text>
+  <text class="b" x="696" y="328">and the rest is checked.</text>
+  <line x1="696" y1="356" x2="954" y2="356" stroke="#e2e8ef" stroke-width="1.3"/>
+  <text class="no" x="696" y="382">May never introduce a figure</text>
+  <text class="b" x="696" y="404">Any number in its prose that</text>
+  <text class="b" x="696" y="422">is not a published statistic is</text>
+  <text class="b" x="696" y="440">flagged on the card, next to</text>
+  <text class="b" x="696" y="458">the sentence that said it.</text>
+
+  <rect class="p" x="990" y="104" width="290" height="430" rx="10" stroke-dasharray="6 4"/>
+  <rect x="990" y="104" width="290" height="34" fill="#a33b3b"/>
+  <text class="h" x="1006" y="127">4 · Judges, offline</text>
+  <text class="m" x="1006" y="164">evaluation · scripts · corpus</text>
+  <text class="b" x="1006" y="192">Runs the same screen over 19</text>
+  <text class="b" x="1006" y="210">generated books and marks it</text>
+  <text class="b" x="1006" y="228">against what was planted:</text>
+  <text class="b" x="1006" y="246">line, shape, window, dates,</text>
+  <text class="b" x="1006" y="274">Duplicates, claims on clean</text>
+  <text class="b" x="1006" y="292">lines, and how often it was</text>
+  <text class="b" x="1006" y="310">confident about the wrong</text>
+  <text class="b" x="1006" y="328">thing entirely.</text>
+  <line x1="1006" y1="356" x2="1264" y2="356" stroke="#e2e8ef" stroke-width="1.3"/>
+  <text class="no" x="1006" y="382">May never tune a detector</text>
+  <text class="b" x="1006" y="404">It measures, it does not fit.</text>
+  <text class="b" x="1006" y="422">And nothing in the app may</text>
+  <text class="b" x="1006" y="440">import it, so the screen can</text>
+  <text class="b" x="1006" y="458">never learn the answer key</text>
+  <text class="b" x="1006" y="476">by accident.</text>
+
+  <text class="cap" x="60" y="572">Use this one when someone asks why a model is involved at all: it is the only column allowed to use sentences, and it is the most policed.</text>
+  <text class="cap" x="60" y="594">Three of the four run inside the app; the fourth is what makes claims about the other three believable.</text>
+</svg>

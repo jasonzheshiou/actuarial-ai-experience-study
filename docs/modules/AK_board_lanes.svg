@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="760" viewBox="0 0 1360 760" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/></marker>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:12.5px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:10.5px; fill:#6b7889; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .m { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:10.5px; fill:#5b6b7f; }
+      .sil { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:10px; fill:#c9dcc9; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .trace { fill:none; stroke:#d9b45c; stroke-width:2; }
+    </style>
+  </defs>
+  <rect width="1360" height="760" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">Variation AK — a motherboard: one socket, and lanes between the slots</text>
+  <text class="s" x="60" y="72">The board makes modularity cheap by stating capacity out loud: this slot has sixteen lanes, that one has one, and the bus is drawn where everyone can see it.</text>
+
+  <rect x="60" y="108" width="840" height="496" rx="12" fill="#1d4034" stroke="#14302a" stroke-width="3"/>
+  <text class="sil" x="76" y="130">REV 4 · STATISTICS PLATFORM · BUILT IN THIS REPO · 14 LAYERS</text>
+
+  <rect x="100" y="164" width="196" height="188" rx="8" fill="#15242c" stroke="#d9b45c" stroke-width="2"/>
+  <text class="h" x="116" y="194">SOCKET · CORE</text>
+  <text class="k" x="116" y="214" fill="#c9dcc9">M1 loaders · M2 A/E views</text>
+  <text class="k" x="116" y="230" fill="#c9dcc9">not a card: the socket itself</text>
+  <text class="m" x="116" y="256" fill="#d9b45c">CH A frames@4</text>
+  <text class="m" x="116" y="272" fill="#d9b45c">CH B views@2</text>
+  <text class="m" x="116" y="288" fill="#c58f8f">CH C figures — absent</text>
+  <text class="m" x="116" y="304" fill="#c58f8f">CH D record — absent</text>
+  <text class="m" x="116" y="336" fill="#c9dcc9">POST: check config hash</text>
+
+  <rect x="140" y="392" width="120" height="88" rx="8" fill="#15242c" stroke="#8fa08f" stroke-width="1.6"/>
+  <text class="h" x="154" y="418">PCH · store</text>
+  <text class="k" x="154" y="438" fill="#c9dcc9">arbiter:</text>
+  <text class="k" x="154" y="454" fill="#c9dcc9">names on bus</text>
+
+  <g class="trace">
+    <path d="M 296 200 H 360 V 176 H 400"/>
+    <path d="M 296 230 H 344 V 246 H 400"/>
+    <path d="M 296 260 H 332 V 316 H 400"/>
+    <path d="M 296 290 H 320 V 386 H 400"/>
+    <path d="M 296 316 H 310 V 456 H 400"/>
+  </g>
+  <g class="trace">
+    <path d="M 260 436 H 320 V 456 H 400" stroke="#8fa08f"/>
+  </g>
+
+  <g>
+    <rect x="400" y="152" width="470" height="52" rx="7" fill="#b8761f"/>
+    <text class="h" x="416" y="180">SLOT 1 · x16 · M3 statistics</text><text class="k" x="700" y="180" fill="#f6e7cf">16 lanes · 11.5 s</text>
+    <rect x="400" y="222" width="470" height="52" rx="7" fill="#7a4fa3"/>
+    <text class="h" x="416" y="250">SLOT 2 · x8 · M4 language</text><text class="k" x="700" y="250" fill="#e7dcf1">8 lanes · on click</text>
+    <rect x="400" y="292" width="470" height="52" rx="7" fill="#4a5568"/>
+    <text class="h" x="416" y="320">SLOT 3 · x4 · M5 ask</text><text class="k" x="700" y="320" fill="#dde3ea">4 lanes · on click</text>
+    <rect x="400" y="362" width="470" height="52" rx="7" fill="#0f766e"/>
+    <text class="h" x="416" y="390">SLOT 4 · x1 · M7 document</text><text class="k" x="700" y="390" fill="#d3ece9">1 lane · no charts</text>
+    <rect x="400" y="432" width="470" height="52" rx="7" fill="#20372f" stroke="#c58f8f" stroke-dasharray="7 5"/>
+    <text class="w" x="416" y="460">SLOT 5 · empty · M6 record</text><text class="k" x="690" y="460" fill="#e39a9a">needs a persistent lane</text>
+  </g>
+  <text class="sil" x="400" y="520">capacities are published, so nobody is surprised twice by the same bottleneck</text>
+  <text class="sil" x="400" y="540">a card that needs more bandwidth than its slot has is a redesign, not a patch</text>
+  <g fill="#d9b45c"><circle cx="80" cy="150" r="4"/><circle cx="80" cy="580" r="4"/><circle cx="880" cy="150" r="4"/><circle cx="880" cy="580" r="4"/></g>
+
+  <text class="p2" x="60" y="640">THE BUS · one run in one direction, and the lane width is the schedule</text>
+  <g>
+    <rect class="p" x="60" y="654" width="180" height="44" rx="8"/><text class="b" x="74" y="682">frames · x16</text>
+    <rect class="p" x="272" y="654" width="180" height="44" rx="8"/><text class="b" x="286" y="682">views · x16</text>
+    <rect class="p" x="484" y="654" width="180" height="44" rx="8"/><text class="b" x="498" y="682">findings · x8</text>
+    <rect class="p" x="696" y="654" width="204" height="44" rx="8"/><text class="b" x="710" y="682">advice · x1 · figures · none</text>
+  </g>
+  <g stroke="#5b6b7f" stroke-width="2">
+    <path d="M 240 676 H 270" marker-end="url(#a)"/><path d="M 452 676 H 482" marker-end="url(#a)"/><path d="M 664 676 H 694" marker-end="url(#a)"/>
+  </g>
+
+  <rect class="p" x="940" y="104" width="360" height="520" rx="10"/>
+  <text class="p2" x="956" y="132">Why published lanes matter</text>
+  <text class="b" x="956" y="154">A board states what each slot</text>
+  <text class="b" x="956" y="171">can carry, so a card is judged</text>
+  <text class="b" x="956" y="188">against a number instead of a</text>
+  <text class="b" x="956" y="205">hope. The equivalents here are</text>
+  <text class="b" x="956" y="222">11.5 s a book for the engine and</text>
+  <text class="b" x="956" y="239">about 2.5 minutes for five analysts.</text>
+  <text class="g" x="956" y="268">Boot order is a rule, not a habit</text>
+  <text class="b" x="956" y="290">Nothing is enabled before POST</text>
+  <text class="b" x="956" y="307">passes: the config hash and the</text>
+  <text class="b" x="956" y="324">method version are checked, then</text>
+  <text class="b" x="956" y="341">cards come online. A card that</text>
+  <text class="b" x="956" y="358">boots against the wrong config</text>
+  <text class="b" x="956" y="375">is a wrong answer that runs fast.</text>
+  <text class="w" x="956" y="404">Two absent channels</text>
+  <text class="b" x="956" y="426">CH C figures and CH D record</text>
+  <text class="b" x="956" y="443">are on the silkscreen and not on</text>
+  <text class="b" x="956" y="460">the board. That is exactly the</text>
+  <text class="b" x="956" y="477">honest way to draw M7's missing</text>
+  <text class="b" x="956" y="494">charts and M6's missing memory:</text>
+  <text class="b" x="956" y="511">printed, expected, and unwired.</text>
+  <text class="w" x="956" y="538">Cost</text>
+  <text class="b" x="956" y="558">A board is expensive to re-spin:</text>
+  <text class="b" x="956" y="574">lane widths are decided early and</text>
+  <text class="b" x="956" y="590">lived with. Design both absent</text>
+  <text class="b" x="956" y="606">lanes before the next card ships.</text>
+
+  <text class="cap" x="60" y="730">Slot capacities printed on the board are the difference between a modular system and a pile of parts.</text>
+</svg>

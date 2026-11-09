@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="760" viewBox="0 0 1360 760" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:12.5px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:10.5px; fill:#6b7889; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .m { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:10.5px; fill:#5b6b7f; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .top { fill:#e9eef3; stroke:#b8c4d2; stroke-width:1.2; }
+      .sock { fill:#243040; stroke:#0f1a26; stroke-width:1.2; }
+      .w4 { fill:none; stroke-width:2; }
+    </style>
+  </defs>
+  <rect width="1360" height="760" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">Variation AQ — stack what every run needs, cable what you choose to switch on</text>
+  <text class="s" x="60" y="72">Four wires per socket: power, ground, and two to talk. That is a whole interface, and a cable you can unplug is the cheapest kill switch ever built.</text>
+
+  <path class="top" d="M 90 330 L 114 312 L 374 312 L 350 330 Z"/>
+  <rect x="90" y="330" width="260" height="110" rx="8" fill="#1b2430"/>
+  <text class="h" x="106" y="356" font-size="13">CORE PLATE · M1 + M2</text>
+  <text class="k" x="106" y="376" fill="#c8d3e0">loaders · transforms · the screen</text>
+  <text class="k" x="106" y="392" fill="#c8d3e0">four sockets on the right edge</text>
+  <text class="m" x="106" y="416" fill="#8fa0b4">everything here is mandatory,</text>
+  <text class="m" x="106" y="430" fill="#8fa0b4">so nothing here needs a switch</text>
+  <g>
+    <rect class="sock" x="350" y="340" width="26" height="18" rx="3"/>
+    <rect class="sock" x="350" y="366" width="26" height="18" rx="3"/>
+    <rect class="sock" x="350" y="392" width="26" height="18" rx="3"/>
+    <rect class="sock" x="350" y="418" width="26" height="18" rx="3"/>
+  </g>
+
+  <g class="w4">
+    <path stroke="#1b2430" d="M 376 349 C 470 349 500 180 620 180"/>
+    <path stroke="#c58f8f" d="M 376 352 C 470 352 500 184 620 184"/>
+    <path stroke="#8fa0b4" d="M 376 375 C 470 375 500 300 620 300"/>
+    <path stroke="#37b26a" d="M 376 378 C 470 378 500 304 620 304"/>
+    <path stroke="#1b2430" d="M 376 401 C 470 401 500 420 620 420"/>
+    <path stroke="#c58f8f" d="M 376 404 C 470 404 500 424 620 424"/>
+    <path stroke="#8fa0b4" d="M 376 427 C 470 427 500 540 620 540"/>
+    <path stroke="#37b26a" d="M 376 430 C 470 430 500 544 620 544"/>
+  </g>
+
+  <g>
+    <rect x="620" y="156" width="250" height="52" rx="8" fill="#b8761f"/>
+    <text class="h" x="634" y="180">M3 · STATISTICS</text><text class="k" x="634" y="198" fill="#f6e7cf">in the stack · 11.5 s · always on</text>
+    <rect x="620" y="276" width="250" height="52" rx="8" fill="#7a4fa3"/>
+    <text class="h" x="634" y="300">M4 · INSIGHT MODEL</text><text class="k" x="634" y="318" fill="#e7dcf1">on a cable · unplugged by default</text>
+    <rect x="620" y="396" width="250" height="52" rx="8" fill="#4a5568"/>
+    <text class="h" x="634" y="420">M5 · ASK</text><text class="k" x="634" y="438" fill="#dde3ea">on a cable · only while asked</text>
+    <rect x="620" y="516" width="250" height="52" rx="8" fill="#0f766e"/>
+    <text class="h" x="634" y="540">M7 · REPORT</text><text class="k" x="634" y="558" fill="#d3ece9">in the stack · no figures line</text>
+  </g>
+
+  <path d="M 870 542 C 900 542 908 560 908 580" fill="none" stroke="#a33b3b" stroke-width="2.4" stroke-dasharray="3 6"/>
+  <text class="w" x="620" y="600">the socket with nothing in it: M6 memory, unplugged and unlabeled</text>
+
+  <g>
+    <rect class="p" x="90" y="470" width="260" height="140" rx="10"/>
+    <text class="p2" x="106" y="496">Four wires, that is all</text>
+    <text class="b" x="106" y="518">VOLTAGE, GROUND, and two</text>
+    <text class="b" x="106" y="535">lines to talk. The software</text>
+    <text class="b" x="106" y="552">equivalent is blunt: a module</text>
+    <text class="b" x="106" y="569">gets the store, a name to read,</text>
+    <text class="b" x="106" y="586">a name to write, and a way to</text>
+    <text class="b" x="106" y="603">say it failed. Anything more is</text>
+    <text class="b" x="106" y="620">a private channel between two.</text>
+  </g>
+
+  <rect class="p" x="940" y="104" width="360" height="552" rx="10"/>
+  <text class="p2" x="956" y="132">Stack versus cable</text>
+  <text class="b" x="956" y="154">Stack what every run needs:</text>
+  <text class="b" x="956" y="171">intake, views, statistics, report.</text>
+  <text class="b" x="956" y="188">Cable what a human decides to</text>
+  <text class="b" x="956" y="205">switch on: the five analysts and</text>
+  <text class="b" x="956" y="222">the question box. That is not a</text>
+  <text class="b" x="956" y="239">style choice, it is the two-minute</text>
+  <text class="b" x="956" y="256">cost of the model versus seconds.</text>
+  <text class="g" x="956" y="286">Pulling a cable is a good act</text>
+  <text class="b" x="956" y="308">A cabled module can be removed</text>
+  <text class="b" x="956" y="325">without touching the core, and</text>
+  <text class="b" x="956" y="342">nobody has to be brave: the</text>
+  <text class="b" x="956" y="359">screen still works, the numbers</text>
+  <text class="b" x="956" y="376">still compute. Every bolt-on</text>
+  <text class="b" x="956" y="393">should be provably removable and</text>
+  <text class="b" x="956" y="410">the dashboard still stand alone.</text>
+  <text class="w" x="956" y="440">The empty socket is the note</text>
+  <text class="b" x="956" y="462">A socket with nothing in it is</text>
+  <text class="b" x="956" y="479">worth more than a paragraph:</text>
+  <text class="b" x="956" y="496">it says the interface exists, the</text>
+  <text class="b" x="956" y="513">module does not, and the reason</text>
+  <text class="b" x="956" y="530">is a missing persistent store. It</text>
+  <text class="b" x="956" y="547">also means M7 has no figures to</text>
+  <text class="b" x="956" y="564">pull, because figures were never</text>
+  <text class="b" x="956" y="581">put on any wire at all.</text>
+  <text class="w" x="956" y="610">Cost of cables</text>
+  <text class="b" x="956" y="630">They tangle, they loosen, and</text>
+  <text class="b" x="956" y="647">each one is a name to keep.</text>
+
+  <text class="cap" x="60" y="700">The two slow modules hang off the core on their own leads, which is exactly what a click-gated button is: a cable someone plugs in when they want the answer.</text>
+</svg>

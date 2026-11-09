@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="728" viewBox="0 0 1360 728" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/></marker>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .h { font-size:13.5px; font-weight:700; fill:#fff; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#6b7889; }
+      .id { font-size:11px; font-weight:700; fill:#fff; opacity:.85; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+    </style>
+  </defs>
+  <rect width="1360" height="728" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">Variation G — a small kernel and seven plugins</text>
+  <text class="s" x="60" y="72">Separation defined by subtraction: a module is whatever you can delete without breaking the rest. The kernel knows no module by name.</text>
+
+  <rect x="520" y="296" width="320" height="118" rx="11" fill="#1b2430"/>
+  <text class="h" x="540" y="326" font-size="14">kernel</text>
+  <text class="k" x="540" y="348" fill="#c8d3e0">discovers plugins by folder · builds the run key</text>
+  <text class="k" x="540" y="364" fill="#c8d3e0">holds the guard on invented numbers</text>
+  <text class="k" x="540" y="380" fill="#c8d3e0">decides, once, what counts as a claim</text>
+  <text class="k" x="540" y="398" fill="#9fb0c4">knows no plugin's name</text>
+
+  <rect x="90" y="140" width="210" height="106" rx="9" fill="#2f6f8f"/>
+  <text class="id" x="104" y="162">M1</text><text class="h" x="104" y="182">Intake plugin</text>
+  <text class="k" x="104" y="204" fill="#dbe9f2">delete it and nothing has</text>
+  <text class="k" x="104" y="219" fill="#dbe9f2">data: the app runs, empty</text>
+  <rect x="330" y="140" width="210" height="106" rx="9" fill="#1f7a5c"/>
+  <text class="id" x="344" y="162">M2</text><text class="h" x="344" y="182">A/E views plugin</text>
+  <text class="k" x="344" y="204" fill="#d7ece4">delete it and the charts go;</text>
+  <text class="k" x="344" y="219" fill="#d7ece4">M3 has no input, so it idle</text>
+  <rect x="570" y="140" width="210" height="106" rx="9" fill="#b8761f"/>
+  <text class="id" x="584" y="162">M3</text><text class="h" x="584" y="182">Inference plugin</text>
+  <text class="k" x="584" y="204" fill="#f6e7cf">delete it and every claim</text>
+  <text class="k" x="584" y="219" fill="#f6e7cf">vanishes; charts stay correct</text>
+  <rect x="810" y="140" width="210" height="106" rx="9" fill="#7a4fa3"/>
+  <text class="id" x="824" y="162">M4</text><text class="h" x="824" y="182">Insight-model plugin</text>
+  <text class="k" x="824" y="204" fill="#e7dcf1">delete it and the screen still</text>
+  <text class="k" x="824" y="219" fill="#e7dcf1">says everything it knew</text>
+
+  <rect x="200" y="474" width="210" height="106" rx="9" fill="#4a5568"/>
+  <text class="id" x="214" y="496">M5</text><text class="h" x="214" y="516">Chat plugin</text>
+  <text class="k" x="214" y="538" fill="#dde3ea">delete it and nothing is lost</text>
+  <text class="k" x="214" y="553" fill="#dde3ea">but the unasked questions</text>
+  <rect x="440" y="474" width="210" height="106" rx="9" fill="#a33b3b"/>
+  <text class="id" x="454" y="496">M6</text><text class="h" x="454" y="516">Memory plugin</text>
+  <text class="k" x="454" y="538" fill="#f2dcdc">delete it and today still works</text>
+  <text class="k" x="454" y="553" fill="#f2dcdc">history and audit are gone</text>
+  <rect x="680" y="474" width="210" height="106" rx="9" fill="#0f766e"/>
+  <text class="id" x="694" y="496">M7</text><text class="h" x="694" y="516">Report plugin</text>
+  <text class="k" x="694" y="538" fill="#d3ece9">delete it and the export goes;</text>
+  <text class="k" x="694" y="553" fill="#d3ece9">nothing on screen changes</text>
+
+  <path d="M 195 246 V 296 H 560 V 296" stroke="#8795a8" stroke-width="1.5" stroke-dasharray="5 5" fill="none" marker-end="url(#a)"/>
+  <path d="M 435 246 V 296" stroke="#8795a8" stroke-width="1.5" stroke-dasharray="5 5" fill="none" marker-end="url(#a)"/>
+  <path d="M 675 246 V 294" stroke="#8795a8" stroke-width="1.5" stroke-dasharray="5 5" fill="none" marker-end="url(#a)"/>
+  <path d="M 915 246 V 296 H 800 V 296" stroke="#8795a8" stroke-width="1.5" stroke-dasharray="5 5" fill="none" marker-end="url(#a)"/>
+  <path d="M 305 474 V 414 H 560 V 414" stroke="#8795a8" stroke-width="1.5" stroke-dasharray="5 5" fill="none" marker-end="url(#a)"/>
+  <path d="M 545 474 V 416" stroke="#8795a8" stroke-width="1.5" stroke-dasharray="5 5" fill="none" marker-end="url(#a)"/>
+  <path d="M 785 474 V 414 H 800 V 414" stroke="#8795a8" stroke-width="1.5" stroke-dasharray="5 5" fill="none" marker-end="url(#a)"/>
+
+  <rect class="p" x="1050" y="140" width="250" height="440" rx="10"/>
+  <text class="b" x="1066" y="168"><tspan font-weight="700" fill="#1b2430">The deletion test</tspan></text>
+  <text class="b" x="1066" y="194">Remove one plugin folder and</text>
+  <text class="b" x="1066" y="211">restart. The app must come up</text>
+  <text class="b" x="1066" y="228">with one fewer capability, not</text>
+  <text class="b" x="1066" y="245">an ImportError and not a blank</text>
+  <text class="b" x="1066" y="262">page. That single test is the</text>
+  <text class="b" x="1066" y="279">definition of a module in this</text>
+  <text class="b" x="1066" y="296">arrangement — separation you</text>
+  <text class="b" x="1066" y="313">can run, not assert.</text>
+  <text class="b" x="1066" y="339">It is also how a plugin gets</text>
+  <text class="b" x="1066" y="356">promoted: M3 began as one</text>
+  <text class="b" x="1066" y="373">file that added findings to an</text>
+  <text class="b" x="1066" y="390">existing screen, and only</text>
+  <text class="b" x="1066" y="407">later became a module with</text>
+  <text class="b" x="1066" y="424">its own contracts.</text>
+  <text class="b" x="1066" y="450">The kernel is deliberately</text>
+  <text class="b" x="1066" y="467">small. The moment it knows</text>
+  <text class="b" x="1066" y="484">what a finding is, plugins</text>
+  <text class="b" x="1066" y="501">stop being deletable.</text>
+
+  <text class="cap" x="60" y="630">Consensus check: do you want separateness that a stranger could break by accident (this), or separateness enforced by a dependency rule (variation C)?</text>
+  <text class="cap" x="60" y="650">This arrangement is the smallest change from the code that exists: the discovery mechanism is already there and already used by every slide.</text>
+</svg>

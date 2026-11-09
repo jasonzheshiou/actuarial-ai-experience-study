@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="720" viewBox="0 0 1360 720" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/></marker>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:13px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#6b7889; }
+      .lbl { font-size:12.5px; font-weight:700; fill:#39434f; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .lead { stroke:#9aa7b6; stroke-width:1.1; fill:none; }
+      .blade { fill:none; stroke:#4c8f5f; stroke-linecap:round; }
+      .shrub { fill:none; stroke:#3f7d4f; stroke-linecap:round; }
+    </style>
+  </defs>
+  <rect width="1360" height="720" fill="#f7f6f2"/>
+
+  <text class="t" x="60" y="46">Variation Z — succession: each module makes the soil for the next</text>
+  <text class="s" x="60" y="72">This is an order of building, not a diagram of parts. Nobody plants trees on bare rock; the grass arrives first, dies, and turns into the ground the trees need.</text>
+
+  <path d="M 60 470 C 300 462 620 476 900 458 V 470 H 60 Z" fill="#cbbda2"/>
+  <path d="M 60 470 L 900 458 L 900 604 L 60 604 Z" fill="#d8c9ad"/>
+  <path d="M 60 470 L 900 458 L 900 486 L 60 498 Z" fill="#8b6b45"/>
+  <path d="M 60 498 L 900 486 L 900 520 L 60 532 Z" fill="#6f5334"/>
+  <path d="M 60 532 L 900 520 L 900 604 L 60 604 Z" fill="#5b4529"/>
+  <path d="M 60 498 C 260 488 260 540 460 528 C 660 516 700 470 900 486" fill="none" stroke="#cbbda2" stroke-width="0"/>
+  <path d="M 60 532 C 220 526 320 556 480 546 C 660 534 740 528 900 520" fill="none" stroke="#7d5f3b" stroke-width="2.5"/>
+
+  <text class="lbl" x="60" y="566">the soil profile · this is M6</text>
+  <text class="k" x="60" y="582">every stage that ever grew here, composted: dark, deep, and the only part that keeps water</text>
+
+  <rect x="70" y="386" width="130" height="84" rx="10" fill="#9aa0a6"/>
+  <path d="M 78 396 C 100 388 120 400 140 392" fill="none" stroke="#7d838a" stroke-width="2"/>
+  <text class="k" x="84" y="420" fill="#f2f4f6">bare rock</text>
+  <text class="k" x="84" y="436" fill="#f2f4f6">M1 + M2</text>
+  <text class="k" x="84" y="452" fill="#f2f4f6">first crust</text>
+
+  <path class="blade" stroke-width="3" d="M 250 466 C 246 440 250 424 248 408"/>
+  <path class="blade" stroke-width="3" d="M 266 466 C 268 442 262 426 268 410"/>
+  <path class="blade" stroke-width="3" d="M 282 466 C 278 444 284 428 280 412"/>
+  <path class="blade" stroke-width="3" d="M 298 466 C 300 442 294 428 300 414"/>
+  <path class="blade" stroke-width="3" d="M 314 466 C 310 446 316 430 312 416"/>
+  <rect x="240" y="372" width="130" height="42" rx="10" fill="#b8761f"/>
+  <text class="h" x="254" y="392">M3 · statistics</text>
+  <text class="k" x="254" y="406" fill="#f6e7cf">the pioneer</text>
+
+  <path class="shrub" stroke-width="5" d="M 470 462 C 468 428 470 404 470 380"/>
+  <path class="shrub" stroke-width="3.5" d="M 470 410 C 450 396 440 388 428 376"/>
+  <path class="shrub" stroke-width="3.5" d="M 470 400 C 490 386 500 378 512 366"/>
+  <ellipse cx="424" cy="370" rx="22" ry="10" fill="#7f6bb0" transform="rotate(-24 424 370)"/>
+  <ellipse cx="516" cy="360" rx="22" ry="10" fill="#5a6674" transform="rotate(22 516 360)"/>
+  <rect x="410" y="316" width="180" height="42" rx="10" fill="#7a4fa3"/>
+  <text class="h" x="424" y="336">M4 · insight model</text>
+  <text class="k" x="604" y="336">and M5 · chat, beside it</text>
+
+  <path class="shrub" stroke-width="8" d="M 700 456 C 698 410 700 366 700 320"/>
+  <path class="shrub" stroke-width="4.5" d="M 700 360 C 668 340 650 330 630 318"/>
+  <path class="shrub" stroke-width="4.5" d="M 700 344 C 730 326 748 316 768 304"/>
+  <ellipse cx="618" cy="312" rx="30" ry="13" fill="#0f766e" transform="rotate(-20 618 312)"/>
+  <ellipse cx="780" cy="298" rx="30" ry="13" fill="#0f766e" transform="rotate(18 780 298)"/>
+  <ellipse cx="700" cy="298" rx="34" ry="14" fill="#12897f"/>
+  <rect x="620" y="250" width="180" height="42" rx="10" fill="#0f766e"/>
+  <text class="h" x="636" y="270">M7 · reports</text>
+  <text class="k" x="636" y="284" fill="#d3ece9">canopy: needs deep soil</text>
+
+  <rect x="820" y="398" width="80" height="60" rx="10" fill="none" stroke="#a33b3b" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <text class="k" x="830" y="424" fill="#a33b3b">a plot</text>
+  <text class="k" x="830" y="438" fill="#a33b3b">left open</text>
+  <text class="k" x="830" y="452" fill="#a33b3b">for M6</text>
+  <path class="lead" d="M 860 460 V 466" marker-end="url(#a)"/>
+
+  <rect class="p" x="940" y="100" width="360" height="500" rx="10"/>
+  <text class="p2" x="956" y="128">Why this order and not another</text>
+  <text class="b" x="956" y="150">Statistics went first because a</text>
+  <text class="b" x="956" y="167">model with nothing verified to</text>
+  <text class="b" x="956" y="184">say is weather, not insight. That</text>
+  <text class="b" x="956" y="201">was not a plan: it was that the</text>
+  <text class="b" x="956" y="218">pioneer was the only thing that</text>
+  <text class="b" x="956" y="235">could grow on bare rock at all.</text>
+  <text class="g" x="956" y="264">What each stage leaves behind</text>
+  <text class="b" x="956" y="286">Grass dies and becomes soil.</text>
+  <text class="b" x="956" y="303">Every finished run, every cor-</text>
+  <text class="b" x="956" y="320">rected claim and every report</text>
+  <text class="b" x="956" y="337">is humus in waiting — but only</text>
+  <text class="b" x="956" y="354">if something is set aside to</text>
+  <text class="b" x="956" y="371">compost it, which is M6.</text>
+  <text class="w" x="956" y="400">Cost</text>
+  <text class="b" x="956" y="422">Succession is slow and cannot</text>
+  <text class="b" x="956" y="439">be hurried by planting: a model</text>
+  <text class="b" x="956" y="456">grafted onto rock will look iden-</text>
+  <text class="b" x="956" y="473">tical to a model in a forest for</text>
+  <text class="b" x="956" y="490">exactly one quarter, and then</text>
+  <text class="b" x="956" y="507">fall over in front of an auditor.</text>
+  <text class="w" x="956" y="536">Where it breaks</text>
+  <text class="b" x="956" y="558">Landscapes do not get rolled</text>
+  <text class="b" x="956" y="575">back. This one must survive a</text>
+  <text class="b" x="956" y="592">regression suite, not a season.</text>
+
+  <text class="cap" x="60" y="640">The point of this one is the ground, not the trees: the record is not another module standing beside the others, it is what all the others eventually become.</text>
+  <text class="cap" x="60" y="662">A thin soil is why "worse than last quarter" cannot be said today — there is one season of humus, and it is the cache.</text>
+</svg>

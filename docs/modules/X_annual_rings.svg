@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="720" viewBox="0 0 1360 720" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/></marker>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:13px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#6b7889; }
+      .lbl { font-size:12.5px; font-weight:700; fill:#39434f; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .m { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:11px; fill:#39434f; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .lead { stroke:#9aa7b6; stroke-width:1.1; fill:none; }
+    </style>
+  </defs>
+  <rect width="1360" height="720" fill="#f7f6f2"/>
+
+  <text class="t" x="60" y="46">Variation X — a core sample: the record as annual rings</text>
+  <text class="s" x="60" y="72">This is module 6 drawn properly: laid down once, dated by its neighbours, impossible to move without being noticed.</text>
+
+  <rect x="60" y="196" width="840" height="180" rx="16" fill="#e8d5b3" stroke="#c8a878" stroke-width="1.6"/>
+  <path d="M 96 196 C 108 240 108 330 96 376" fill="none" stroke="#a9793c" stroke-width="3"/>
+  <path d="M 150 196 C 164 240 164 330 150 376" fill="none" stroke="#8d5f28" stroke-width="6"/>
+  <path d="M 206 196 C 218 240 218 330 206 376" fill="none" stroke="#a9793c" stroke-width="2.5"/>
+  <path d="M 262 196 C 276 240 276 330 262 376" fill="none" stroke="#8d5f28" stroke-width="7"/>
+  <path d="M 320 196 C 332 240 332 330 320 376" fill="none" stroke="#a9793c" stroke-width="3"/>
+  <path d="M 372 196 C 384 240 384 330 372 376" fill="none" stroke="#8d5f28" stroke-width="5"/>
+  <path d="M 430 196 C 442 240 442 330 430 376" fill="none" stroke="#a9793c" stroke-width="2"/>
+  <path d="M 500 196 C 512 240 512 330 500 376" fill="none" stroke="#8d5f28" stroke-width="6"/>
+  <path d="M 566 196 C 578 240 578 330 566 376" fill="none" stroke="#a9793c" stroke-width="3"/>
+  <path d="M 640 196 C 652 240 652 330 640 376" fill="none" stroke="#8d5f28" stroke-width="7"/>
+  <path d="M 700 196 C 712 240 712 330 700 376" fill="none" stroke="#a9793c" stroke-width="2.5"/>
+  <path d="M 742 196 C 754 240 754 330 742 376" fill="none" stroke="#a9793c" stroke-width="2"/>
+
+  <path d="M 430 196 C 470 236 470 336 430 376 L 462 376 C 502 336 502 236 462 196 Z" fill="#6b3f22" opacity=".55"/>
+  <path d="M 858 196 C 872 240 872 330 858 376" fill="none" stroke="#5d4433" stroke-width="10"/>
+
+  <text class="k" x="86" y="182">2024 Q3</text>
+  <text class="k" x="196" y="182">2025 Q1</text>
+  <text class="k" x="310" y="182">2025 Q3</text>
+  <text class="k" x="424" y="182">2026 Q1</text>
+  <text class="k" x="560" y="182">2026 Q3</text>
+  <text class="k" x="694" y="182">now</text>
+
+  <text class="lbl" x="60" y="418">one ring = one run</text>
+  <text class="m" x="60" y="434">bundle · study window · config hash · method version</text>
+  <path class="lead" d="M 150 412 V 380" marker-end="url(#a)"/>
+
+  <text class="lbl" x="330" y="418">a thick ring is not a good year</text>
+  <text class="m" x="330" y="434">it is thick exposure: read width as volume</text>
+  <path class="lead" d="M 420 412 V 380" marker-end="url(#a)"/>
+
+  <text class="w" x="600" y="418">a fire scar, kept</text>
+  <text class="m" x="600" y="434">the quarter the basis was wrong: still here</text>
+  <path class="lead" d="M 640 412 C 600 404 520 392 470 340" marker-end="url(#a)"/>
+
+  <text class="lbl" x="60" y="468">bark at the outside = the live run</text>
+  <text class="m" x="60" y="484">still wet: it is the cache, and it is not the record yet</text>
+  <path class="lead" d="M 250 462 C 600 460 780 440 852 384" marker-end="url(#a)"/>
+
+  <text class="lbl" x="520" y="468">a forged ring is obvious</text>
+  <text class="m" x="520" y="484">it cannot match the two beside it</text>
+  <path class="lead" d="M 640 462 V 380" marker-end="url(#a)"/>
+
+  <rect class="p" x="940" y="100" width="360" height="500" rx="10"/>
+  <text class="p2" x="956" y="128">Separation</text>
+  <text class="b" x="956" y="150">The record is not a module the</text>
+  <text class="b" x="956" y="167">others depend on; it is what</text>
+  <text class="b" x="956" y="184">they leave behind. Nothing</text>
+  <text class="b" x="956" y="201">reads it to decide an answer in</text>
+  <text class="b" x="956" y="218">this arrangement, so nothing</text>
+  <text class="b" x="956" y="235">can be corrupted by it.</text>
+  <text class="g" x="956" y="264">Growth</text>
+  <text class="b" x="956" y="286">Rings are only ever added at</text>
+  <text class="b" x="956" y="303">the outside. Append-only is not</text>
+  <text class="b" x="956" y="320">a storage choice here, it is the</text>
+  <text class="b" x="956" y="337">definition of the thing: a ring</text>
+  <text class="b" x="956" y="354">you can edit is not a record,</text>
+  <text class="b" x="956" y="371">it is an opinion with a date.</text>
+  <text class="w" x="956" y="400">Cost</text>
+  <text class="b" x="956" y="422">Rings are dense and mute: read-</text>
+  <text class="b" x="956" y="439">ing them needs a core, an oc-</text>
+  <text class="b" x="956" y="456">casional boring cross-check, and</text>
+  <text class="b" x="956" y="473">patience. An audit trail nobody</text>
+  <text class="b" x="956" y="490">has ever read back is a ring</text>
+  <text class="b" x="956" y="507">count, not a memory.</text>
+  <text class="w" x="956" y="536">Where the metaphor breaks</text>
+  <text class="b" x="956" y="558">A tree cannot date itself. This</text>
+  <text class="b" x="956" y="575">record is only as good as the</text>
+  <text class="b" x="956" y="592">timestamp and id stamped on</text>
+  <text class="b" x="956" y="609">each ring at the moment it forms.</text>
+
+  <text class="cap" x="60" y="640">This is the honest version of "like RAG": the memory is not a brain, it is a core sample, written once by the thing that did the work.</text>
+  <text class="cap" x="60" y="662">Today the project has the outermost ring only: caches and a session, shed every restart. Everything called history starts by letting one ring harden.</text>
+</svg>

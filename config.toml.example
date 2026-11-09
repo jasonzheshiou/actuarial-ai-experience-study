@@ -1,0 +1,80 @@
+# Local dashboard configuration (machine-specific paths — not committed).
+# Copy to config.toml and edit the path. bundle_dir may point at a generated bundle
+# directory or at any parent of one (the dashboard descends up to two levels to find
+# the newest complete bundle). Use an ABSOLUTE path: relative paths resolve against the
+# working directory Streamlit was launched from, not this repo.
+# The DASHBOARD_BUNDLE_DIR environment variable overrides this file.
+[data]
+bundle_dir = "/absolute/path/to/Experience_Investigation_Dashboard/data"
+
+# Extra directories scanned by the bundle picker, os.pathsep-separated. The generator
+# project's own data/ and artifacts/ trees are already searched by default.
+search_roots = ""
+
+# LLM insight layer, used by the Statistical Screen / Recommendations / Ask the Data /
+# Report Builder slides. Any OpenAI-compatible server works.
+#
+# max_tokens = "cap" and context_length = "auto" read the server's own reported limits at
+# runtime (GET /v1/models) and use them as the upper limit, so a server restarted with a
+# different --max-tokens-cap is picked up without a code change. Set integers to override.
+# API keys are read from the environment only (api_key_env), never from this file.
+#
+# timeout_s is deliberately large: with the full completion ceiling, one analyst call on a
+# 250k-policy bundle runs to roughly 18k prompt tokens and 9k completion tokens, which a
+# local reasoning model takes about three minutes to produce.
+[llm]
+# Prompt size is counted by the server (/v1/messages/count_tokens) before each request,
+# so the limit below is the real ceiling and not a guess; docs/TOKEN_BUDGET.md has the
+# measurements.
+enabled        = true    # false disables the layer; the slides show a notice
+provider       = "local_openai"          # local_openai | stub
+base_url       = "http://192.168.1.59:8080"
+model          = "auto"                  # "auto" = the server's first listed model
+api_key_env    = "INSIGHTS_LLM_API_KEY"
+timeout_s      = 600
+temperature    = 0.0
+max_tokens     = "cap"
+context_length = "auto"
+max_facts      = 240    # fact-sheet line budget per prompt
+max_retries    = 1      # retries on unparseable JSON only
+max_workers    = 1      # analysts issued together; >1 only helps a batching server
+thinking       = "off"  # "on" asks the model to reason first: ~6x slower, similar answers
+allow_tools    = false  # the model may not query data itself
+# Which analysts one run calls, and what it is shown. The single "reading" pass covers what
+# the material findings mean, what not to conclude and what to do next; the framing analysts
+# (explanation, limits, next_steps, priorities, questions) stay on disk and can be listed
+# here again. "prompt_findings" narrows the statistics block the model reads — "all",
+# "material+watch" or "material" — which changes what comes back, so it is recorded with every
+# call and runs under different scopes are not comparable.
+analysts        = "reading"
+prompt_findings = "material+watch"
+
+# The record (layer 6): runs, findings, conversations and decisions kept on disk so a
+# later review can say what moved since the last one. "path" is relative to this repo.
+# Set enabled = false to run the dashboard without writing anything anywhere.
+# Work already done, kept between sessions so the same question is not paid for twice.
+# This file holds the frames the loaders and transforms produced and the statistical
+# screens calculated, each keyed to the exact inputs that produced it — the bundle's bytes,
+# the analysis window, the code doing the arithmetic and the library versions it ran on.
+# A matching key means the same question, not a stale answer, because nothing here is
+# updated in place: old entries are old, never wrong. Nothing is authoritative and nothing
+# is deleted automatically; removal happens on the Records and Purging screen, and each
+# removal is written into the audit trail as it happens. Delete this file by hand and the
+# only cost is the next pass being slow.
+[derived]
+enabled = true
+path     = "records/derived.sqlite3"
+
+
+[records]
+enabled = true
+path     = "records/history.sqlite3"
+
+
+# What is presented. Lapse is computed and kept in the transforms, but not shown while
+# the bundle carries no assumed lapse basis: there is no A/E to test it against, so a
+# lapse figure beside a priced A/E view would look like the same kind of evidence and is
+# not. Set true to bring back the termination screen, the lapse detector and the
+# fact-sheet line together. Nothing about lapse is deleted by leaving this off.
+[features]
+show_lapse = false

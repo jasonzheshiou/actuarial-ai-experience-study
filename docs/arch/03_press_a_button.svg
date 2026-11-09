@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="810" viewBox="0 0 1280 810" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/>
+    </marker>
+    <style>
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .h { font-size:15px; font-weight:700; fill:#1b2430; }
+      .b { font-size:13px; fill:#39434f; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .lane { font-size:14px; font-weight:700; fill:#fff; }
+      .n { font-size:15px; font-weight:700; fill:#8795a8; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+    </style>
+  </defs>
+  <rect width="1280" height="810" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">Architecture of record — what happens when you press a button</text>
+  <rect x="60" y="56" width="196" height="22" rx="11" fill="#1f7a5c"/>
+  <text x="72" y="72" font-size="12" font-weight="700" fill="#fff">the preferred drawing</text>
+  <text class="s" x="270" y="72">One run of the app, in time order, by who does it. Nothing here happens by itself.</text>
+
+  <rect x="270" y="94" width="236" height="36" rx="6" fill="#2f6f8f"/>
+  <text class="lane" x="360" y="118">You, the actuary</text>
+  <rect x="520" y="94" width="236" height="36" rx="6" fill="#7a4fa3"/>
+  <text class="lane" x="620" y="118">app.py</text>
+  <rect x="770" y="94" width="236" height="36" rx="6" fill="#1f7a5c"/>
+  <text class="lane" x="856" y="118">Statistics engine</text>
+  <rect x="1020" y="94" width="236" height="36" rx="6" fill="#4a5568"/>
+  <text class="lane" x="1096" y="118">Model and guard</text>
+
+  <line x1="505" y1="94" x2="505" y2="736" stroke="#dbe3ec" stroke-width="1.3" stroke-dasharray="5 5"/>
+  <line x1="755" y1="94" x2="755" y2="736" stroke="#dbe3ec" stroke-width="1.3" stroke-dasharray="5 5"/>
+  <line x1="1005" y1="94" x2="1005" y2="736" stroke="#dbe3ec" stroke-width="1.3" stroke-dasharray="5 5"/>
+
+  <text class="n" x="176" y="140">time ↓</text>
+
+  <text class="n" x="196" y="196">1</text>
+  <rect class="p" x="270" y="156" width="236" height="64" rx="8"/>
+  <text class="b" x="286" y="180">Choose the bundle, the</text>
+  <text class="b" x="286" y="198">window and the factor view.</text>
+
+  <path d="M 388 220 V 224 H 638 V 228" fill="none" stroke="#5b6b7f" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <text class="n" x="196" y="268">2</text>
+  <rect class="p" x="520" y="228" width="236" height="64" rx="8"/>
+  <text class="b" x="536" y="252">Loaders and transforms run</text>
+  <text class="b" x="536" y="270">once; the result is cached.</text>
+
+  <path d="M 638 292 V 296 H 388 V 300" fill="none" stroke="#5b6b7f" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <text class="n" x="196" y="340">3</text>
+  <rect class="p" x="270" y="300" width="236" height="64" rx="8"/>
+  <text class="b" x="286" y="324">Open the Statistical Screen</text>
+  <text class="b" x="286" y="342">and press Calculate.</text>
+
+  <path d="M 388 364 V 368 H 888 V 372" fill="none" stroke="#5b6b7f" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <text class="n" x="196" y="412">4</text>
+  <rect class="p" x="770" y="372" width="236" height="64" rx="8"/>
+  <text class="b" x="786" y="396">Dispersion, twelve detectors,</text>
+  <text class="b" x="786" y="414">folds, then worth-acting gates.</text>
+
+  <path d="M 888 436 V 440 H 638 V 444" fill="none" stroke="#5b6b7f" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <text class="n" x="196" y="484">5</text>
+  <rect class="p" x="520" y="444" width="236" height="64" rx="8"/>
+  <text class="b" x="536" y="468">Cards render: claim, evidence,</text>
+  <text class="b" x="536" y="486">floors beaten, things withheld.</text>
+
+  <path d="M 638 508 V 512 H 388 V 516" fill="none" stroke="#5b6b7f" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <text class="n" x="196" y="556">6</text>
+  <rect class="p" x="270" y="516" width="236" height="64" rx="8"/>
+  <text class="b" x="286" y="540">Open LLM Recommendations</text>
+  <text class="b" x="286" y="558">and ask in plain words.</text>
+
+  <path d="M 388 580 V 584 H 1138 V 588" fill="none" stroke="#5b6b7f" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <text class="n" x="196" y="628">7</text>
+  <rect class="p" x="1020" y="588" width="236" height="64" rx="8"/>
+  <text class="b" x="1036" y="612">Five analysts, one question</text>
+  <text class="b" x="1036" y="630">each, cached on its own.</text>
+
+  <path d="M 1138 652 V 660" fill="none" stroke="#5b6b7f" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <text class="n" x="196" y="700">8</text>
+  <rect class="p" x="1020" y="660" width="236" height="64" rx="8"/>
+  <text class="b" x="1036" y="684">Every answer is checked: any</text>
+  <text class="b" x="1036" y="702">new figure is named on the card.</text>
+
+  <rect class="p" x="270" y="596" width="725" height="132" rx="8"/>
+  <text class="h" x="286" y="622">The model side is modular too — five analysts, not one prompt</text>
+  <text class="b" x="286" y="644">Slide 06 asks five independent questions of the same finished findings. Each is its own file,</text>
+  <text class="b" x="286" y="662">with its own prompt version and cache key: editing one re-runs only that one, and a broken</text>
+  <text class="b" x="286" y="680">one costs a single panel, not the page. Five questions take about two and a half minutes.</text>
+  <text class="b" x="286" y="704">a0 what to look at first · a1 explain the main deviation · a2 what the data will not support</text>
+  <text class="b" x="286" y="722">a3 next steps in order · a4 questions for the business — and slide 07 asks your question instead</text>
+
+  <text class="cap" x="60" y="762">Steps 2 and 5 are the only places anything is computed for you; everything else is a click or a check.</text>
+  <text class="cap" x="60" y="784">Nothing here is scheduled, watched or polled — no module decides to look at data by itself. Step 4 takes about eleven seconds.</text>
+</svg>

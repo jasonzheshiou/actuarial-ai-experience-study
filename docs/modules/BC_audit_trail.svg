@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="760" viewBox="0 0 1240 760" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:13.5px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#6b7889; }
+      .w { font-size:12px; font-weight:700; fill:#a33b3b; }
+      .m { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:10.5px; fill:#5b6b7f; }
+      .em { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:10.5px; fill:#7a4fa3; }
+      .num { font-size:16px; font-weight:700; fill:#ffffffd9; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .lead { stroke:#8fa0b4; stroke-width:1.6; }
+      .box { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .band { fill:#eef2f6; stroke:#c7d2de; stroke-width:1.2; }
+      .refuse { fill:#fdf3f3; stroke:#d9b3b3; stroke-width:1.2; }
+    </style>
+  </defs>
+  <rect width="1240" height="760" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="44">The audit trail · one line from the file on disk to the paragraph in the document</text>
+  <text class="s" x="60" y="68">Downward, a cohort and everything that became of it. Upward, a figure in a stored report tied back to the rows that produced it.</text>
+
+  <g>
+    <path class="lead" d="M 415 128 L 415 604" marker-end="none"/>
+    <path d="M 409 132 L 421 132 L 415 120 Z" fill="#8fa0b4"/>
+    <path d="M 409 600 L 421 600 L 415 612 Z" fill="#8fa0b4"/>
+    <text class="cap" x="392" y="368" transform="rotate(-90 392 368)">follow it either way</text>
+  </g>
+
+  <g>
+    <path d="M 70 104 L 88 90 L 470 90 L 452 104 Z" fill="#2f6f8f"/>
+    <rect x="70" y="104" width="382" height="66" rx="6" fill="#2f6f8f"/>
+    <text class="num" x="82" y="136">1</text><text class="h" x="104" y="128">SOURCE DATA</text>
+    <text class="k" x="104" y="146" fill="#dbe9f2">which file, how many rows in it, which module</text>
+    <text class="k" x="104" y="160" fill="#dbe9f2">published which frame, ran or came from cache</text>
+    <rect class="box" x="470" y="104" width="700" height="66" rx="6"/>
+    <text class="b" x="486" y="126">Counted as the files are opened — 250,000 policy rows from exposure.parquet,</text>
+    <text class="b" x="486" y="142">17,243 IP claims from ip_claims.parquet, and the eight frames built from them.</text>
+    <text class="m" x="486" y="160">helpers/_audit_census.py · counted in app.py::_run_step · kept in runs.inputs</text>
+  </g>
+
+  <g>
+    <path d="M 70 184 L 88 170 L 470 170 L 452 184 Z" fill="#1f7a5c"/>
+    <rect x="70" y="184" width="382" height="66" rx="6" fill="#1f7a5c"/>
+    <text class="num" x="82" y="216">2</text><text class="h" x="104" y="208">COHORT AND SETTINGS</text>
+    <text class="k" x="104" y="226" fill="#d7ece4">the selection on screen, plus every exclusion</text>
+    <text class="k" x="104" y="240" fill="#d7ece4">with its reason, and every cell withheld by a rule</text>
+    <rect class="box" x="470" y="184" width="700" height="66" rx="6"/>
+    <text class="b" x="486" y="206">Counted where the rows disappear, not differenced afterwards: 287,707 policies not</text>
+    <text class="b" x="486" y="222">attached, 7,737 with no exposure inside the window, 0 cells under min_cohort_size.</text>
+    <text class="m" x="486" y="240">transform_00_ae · _exposure_basis.build_cells · withheld cells are named, not hidden</text>
+  </g>
+
+  <g>
+    <path d="M 70 264 L 88 250 L 470 250 L 452 264 Z" fill="#b8761f"/>
+    <rect x="70" y="264" width="382" height="66" rx="6" fill="#b8761f"/>
+    <text class="num" x="82" y="296">3</text><text class="h" x="104" y="288">STATISTICAL SCREEN</text>
+    <text class="k" x="104" y="306" fill="#f6e7cf">which test, on which cells, under which method</text>
+    <text class="k" x="104" y="320" fill="#f6e7cf">version, and the statistics it returned</text>
+    <rect class="box" x="470" y="264" width="700" height="66" rx="6"/>
+    <text class="b" x="486" y="286">49 findings from 373 tests, each carrying its own numbers and its detector's method.</text>
+    <text class="b" x="486" y="302">A finding keeps one identity across runs — <tspan class="em">level|IP</tspan> — so a later</text>
+    <text class="b" x="486" y="318">review can say what moved, and a citation can be checked against something real.</text>
+  </g>
+
+  <g>
+    <path d="M 70 344 L 88 330 L 470 330 L 452 344 Z" fill="#7a4fa3"/>
+    <rect x="70" y="344" width="382" height="66" rx="6" fill="#7a4fa3"/>
+    <text class="num" x="82" y="376">4</text><text class="h" x="104" y="368">MODEL JUDGEMENT</text>
+    <text class="k" x="104" y="386" fill="#e6dcf2">what each analyst concluded, and what it said</text>
+    <text class="k" x="104" y="400" fill="#e6dcf2">it was relying on; silence recorded as silence</text>
+    <rect class="box" x="470" y="344" width="700" height="66" rx="6"/>
+    <text class="b" x="486" y="366">Written the moment the answers arrive, appended: re-running adds a second pass</text>
+    <text class="b" x="486" y="382">beside the first rather than overwriting it. Citations are the model's own account</text>
+    <text class="b" x="486" y="398">of its evidence and are checked for existence — <tspan class="em">level|IP</tspan>, <tspan class="em">YEAR IP|2019</tspan>.</text>
+  </g>
+
+  <g>
+    <path d="M 70 424 L 88 410 L 470 410 L 452 424 Z" fill="#4a5568"/>
+    <rect x="70" y="424" width="382" height="66" rx="6" fill="#4a5568"/>
+    <text class="num" x="82" y="456">5</text><text class="h" x="104" y="448">QUESTIONS ASKED</text>
+    <text class="k" x="104" y="466" fill="#dfe4ea">what anyone challenged afterwards, and</text>
+    <text class="k" x="104" y="480" fill="#dfe4ea">which stored document the answer quoted</text>
+    <rect class="box" x="470" y="424" width="700" height="66" rx="6"/>
+    <text class="b" x="486" y="446">Every turn is kept with its references, so a challenge raised in March can be read</text>
+    <text class="b" x="486" y="462">against the report it was about. Matching here is keyword matching, and is</text>
+    <text class="b" x="486" y="478">labelled as that — it finds an exchange by word, it does not understand one.</text>
+  </g>
+
+  <g>
+    <path d="M 70 504 L 88 490 L 470 490 L 452 504 Z" fill="#0f766e"/>
+    <rect x="70" y="504" width="382" height="66" rx="6" fill="#0f766e"/>
+    <text class="num" x="82" y="536">6</text><text class="h" x="104" y="528">ISSUED REPORT</text>
+    <text class="k" x="104" y="546" fill="#d5ece9">which section printed which finding, and</text>
+    <text class="k" x="104" y="560" fill="#d5ece9">which findings were left out, with the reason</text>
+    <rect class="box" x="470" y="504" width="700" height="66" rx="6"/>
+    <text class="b" x="486" y="526">Each section reports its own usage as it writes, so used and not-used is arithmetic.</text>
+    <text class="b" x="486" y="542">The document itself is kept byte for byte under the download's own name and is</text>
+    <text class="b" x="486" y="558">quoted from, never re-rendered. Its address is <tspan class="em">sha12:index:heading</tspan>.</text>
+  </g>
+
+  <g>
+    <rect class="band" x="70" y="596" width="560" height="140" rx="6"/>
+    <text class="h" x="86" y="620" fill="#1b2430">What holds the line together</text>
+    <text class="b" x="86" y="642">Three stable identities: a cohort is bundle fingerprint + measure + factor +</text>
+    <text class="b" x="86" y="660">window + settings; a finding is detector|subject; a document is the sha256 of</text>
+    <text class="b" x="86" y="678">its own bytes. Every count is stamped with the basis it was measured under, so</text>
+    <text class="b" x="86" y="696">a frame cached from the previous window is marked, not quietly reused.</text>
+    <text class="k" x="86" y="716">The trail lives in the record, so a refresh costs it nothing.</text>
+
+    <rect class="refuse" x="650" y="596" width="520" height="140" rx="6"/>
+    <text class="w" x="666" y="620">What the trail will not do</text>
+    <text class="b" x="666" y="640">Nothing is inferred from similar wording. A link exists because the</text>
+    <text class="b" x="666" y="656">component wrote it, or it is shown as a gap.</text>
+    <text class="b" x="666" y="676">Runs from before the trail keep their gaps. Nothing is back-filled:</text>
+    <text class="b" x="666" y="692">a plausible history is not evidence, and this is for evidence.</text>
+    <text class="b" x="666" y="712">A citation is checked for existence, not for honesty. That a finding</text>
+    <text class="b" x="666" y="728">was left out is arithmetic, not criticism of the finding.</text>
+  </g>
+</svg>

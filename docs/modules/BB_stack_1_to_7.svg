@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="760" viewBox="0 0 1240 760" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:13.5px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#6b7889; }
+      .p2 { font-size:13px; font-weight:700; fill:#1b2430; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .m { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:10.5px; fill:#5b6b7f; }
+      .num { font-size:16px; font-weight:700; fill:#ffffffd9; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .top { fill:#e9eef3; stroke:#b8c4d2; stroke-width:1.2; }
+      .lead { stroke:#8fa0b4; stroke-width:1.6; }
+    </style>
+  </defs>
+  <rect width="1360" height="760" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">The seven layers, top to bottom · 1 feeds 2 feeds 3, and so on</text>
+  <text class="s" x="60" y="72">Layers 1 to 3 run by themselves in about twelve seconds. 4 and 5 only when you ask. 6 keeps all of it, and 7 puts it into a document with its charts.</text>
+
+  <g>
+    <path class="top" d="M 70 146 L 88 130 L 388 130 L 370 146 Z"/><rect x="70" y="146" width="300" height="58" rx="6" fill="#2f6f8f"/>
+    <text class="num" x="82" y="182">1</text><text class="h" x="104" y="172">INPUT AND DATA TRANSFORM</text>
+    <text class="k" x="104" y="190" fill="#dbe9f2">built · automatic · about 0.5 s</text>
+
+    <path class="top" d="M 70 218 L 88 202 L 388 202 L 370 218 Z"/><rect x="70" y="218" width="300" height="58" rx="6" fill="#1f7a5c"/>
+    <text class="num" x="82" y="254">2</text><text class="h" x="104" y="244">A/E GRAPHS, BY VIEW</text>
+    <text class="k" x="104" y="262" fill="#d7ece4">built · automatic · four views</text>
+
+    <path class="top" d="M 70 290 L 88 274 L 388 274 L 370 290 Z"/><rect x="70" y="290" width="300" height="58" rx="6" fill="#b8761f"/>
+    <text class="num" x="82" y="326">3</text><text class="h" x="104" y="316">STATISTICAL SCREEN</text>
+    <text class="k" x="104" y="334" fill="#f6e7cf">built · automatic · 12 checks · 11.5 s</text>
+
+    <path class="top" d="M 70 362 L 88 346 L 388 346 L 370 362 Z"/><rect x="70" y="362" width="300" height="58" rx="6" fill="#7a4fa3"/>
+    <text class="num" x="82" y="398">4</text><text class="h" x="104" y="388">LLM: FIND THE INSIGHTS</text>
+    <text class="k" x="104" y="406" fill="#e7dcf1">built · on request · about 2.5 min</text>
+
+    <path class="top" d="M 70 434 L 88 418 L 388 418 L 370 434 Z"/><rect x="70" y="434" width="300" height="58" rx="6" fill="#4a5568"/>
+    <text class="num" x="82" y="470">5</text><text class="h" x="104" y="460">LLM: CHAT WITH THE DATA</text>
+    <text class="k" x="104" y="478" fill="#dde3ea">built · on request · about 8 s a question</text>
+
+    <path class="top" d="M 70 506 L 88 490 L 388 490 L 370 506 Z"/><rect x="70" y="506" width="300" height="58" rx="6" fill="#a33b3b"/>
+    <text class="num" x="82" y="542">6</text><text class="h" x="104" y="532">RECORDS AND HISTORY</text>
+    <text class="k" x="104" y="550" fill="#f3dcdc">built · runs, judgements, chats, every report</text>
+
+    <path class="top" d="M 70 578 L 88 562 L 388 562 L 370 578 Z"/><rect x="70" y="578" width="300" height="58" rx="6" fill="#0f766e"/>
+    <text class="num" x="82" y="614">7</text><text class="h" x="104" y="604">REPORT WRITER</text>
+    <text class="k" x="104" y="622" fill="#d3ece9">built · charts, history, audit trail, files</text>
+  </g>
+
+  <g class="lead">
+    <path d="M 372 175 H 430"/><path d="M 372 247 H 430"/><path d="M 372 319 H 430"/><path d="M 372 391 H 430"/>
+    <path d="M 372 463 H 430"/><path d="M 372 535 H 430" stroke-dasharray="5 4"/><path d="M 372 607 H 430"/>
+  </g>
+
+  <g>
+    <text class="p2" x="440" y="168">Reads the claims, exposure and benchmark files and lines them up on one basis.</text>
+    <text class="b" x="440" y="186">It builds the exposure and claim figures every other layer uses, so nothing downstream re-derives them.</text>
+
+    <text class="p2" x="440" y="240">Turns those figures into actual-to-expected views: by factor and year, termination,</text>
+    <text class="b" x="440" y="258">recovery, and actual against assumption. One definition of A/E behind all four, so two screens cannot disagree.</text>
+
+    <text class="p2" x="440" y="312">Twelve statistical checks over the A/E views: outliers, trends, dispersion, shape,</text>
+    <text class="b" x="440" y="330">and calibration against the line's own experience. Each finding shows its evidence and the bar it was judged against.</text>
+
+    <text class="p2" x="440" y="384">Writes plain-English interpretation of what the screen found, in five short pieces.</text>
+    <text class="b" x="440" y="402">Today it reads the statistical findings rather than the raw data, so every claim it makes can be traced to a check.</text>
+
+    <text class="p2" x="440" y="456">Answers questions you type. The figures are matched from the numbers first, then</text>
+    <text class="b" x="440" y="474">worded, so an answer quotes the screen rather than inventing. The thread is forgotten when you close it.</text>
+
+    <text class="p2" x="440" y="528">Keeps what was found, what was asked and what was decided, each with the date it</text>
+    <text class="b" x="440" y="546">happened, in one file beside the app. So the next review can be compared with this one.</text>
+
+    <text class="p2" x="440" y="600">Puts the deliverable together from everything above: findings, interpretation,</text>
+    <text class="b" x="440" y="618">charts and history, with the method and version printed on it. The download carries the charts as files.</text>
+  </g>
+
+  <g>
+    <rect x="70" y="662" width="250" height="34" rx="17" fill="#e4f2ea" stroke="#1f7a5c"/>
+    <text class="g" x="86" y="683">1 · 2 · 3 — run by themselves</text>
+    <rect x="336" y="662" width="290" height="34" rx="17" fill="#fdf1de" stroke="#b8761f"/>
+    <text class="b" x="352" y="683" fill="#8a5a17">4 · 5 — only when you press, cost shown</text>
+    <rect x="642" y="662" width="330" height="34" rx="17" fill="#fbe9e9" stroke="#a33b3b"/>
+    <text class="w" x="658" y="683">6 · 7 — recorded and traceable: file to report</text>
+  </g>
+
+  <text class="cap" x="60" y="730">Read down the left column for the seven pieces, and down the right column for what each one is for. Nothing here is a wish: as of 2026-11-07 all seven exist and are tested.</text>
+</svg>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="740" viewBox="0 0 1260 740" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .h { font-size:15.5px; font-weight:700; fill:#1b2430; }
+      .b { font-size:13px; fill:#39434f; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .m { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:13.5px; fill:#1b2430; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+    </style>
+  </defs>
+  <rect width="1260" height="740" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">Variation 2 — the project by folder</text>
+  <text class="s" x="60" y="72">Where to look when you need to change something. Names are real; counts are as they stand today.</text>
+
+  <rect class="p" x="60" y="96" width="1140" height="580" rx="10"/>
+  <line x1="470" y1="96" x2="470" y2="676" stroke="#e2e8ef" stroke-width="1.3"/>
+
+  <g>
+    <text class="m" x="86" y="132">app.py</text>
+    <text class="b" x="494" y="132">One Streamlit process. Finds loaders, transforms and screens by folder,</text>
+    <text class="b" x="494" y="149">owns the cache key and the session state, and nothing else.</text>
+
+    <text class="m" x="86" y="176">pipeline/loaders/</text>
+    <text class="b" x="494" y="176">4 modules — bundle, exposure, claims, benchmarks. Raw frames onto the store.</text>
+
+    <text class="m" x="86" y="216">pipeline/transforms/</text>
+    <text class="b" x="494" y="216">4 modules — A/E, termination, recovery, assumption rates. The tables</text>
+    <text class="b" x="494" y="233">every screen reads. These are the only places a derived number is made.</text>
+
+    <text class="m" x="86" y="260">pipeline/helpers/</text>
+    <text class="b" x="494" y="260">14 modules — config, bundle layout, exposure basis, benefit and measure</text>
+    <text class="b" x="494" y="277">naming, chart styles, caching, logging. Imported by everyone; imports no one.</text>
+
+    <text class="m" x="86" y="304">pipeline/insights/_store.py</text>
+    <text class="b" x="494" y="304">The boundary: turns the store into what statistics may read.</text>
+
+    <text class="m" x="86" y="344">pipeline/insights/stats/</text>
+    <text class="b" x="494" y="344">12 detectors, and 9 method modules beside them — dispersion, shape contest,</text>
+    <text class="b" x="494" y="361">null calibration, materiality, ownership, cell test, pockets, engine, schema.</text>
+
+    <text class="m" x="86" y="388">pipeline/insights/provider/</text>
+    <text class="b" x="494" y="388">The local model client, plus a stub so tests never need a GPU or a network.</text>
+
+    <text class="m" x="86" y="428">pipeline/insights/_ledger.py</text>
+    <text class="b" x="494" y="428">The figures the model is allowed to say out loud. Anything else gets flagged.</text>
+
+    <text class="m" x="86" y="468">pipeline/slides/</text>
+    <text class="b" x="494" y="468">8 screens, ordered by an ORDER constant, discovered at import. A new file</text>
+    <text class="b" x="494" y="485">in this folder is a new screen; nothing in app.py has to know about it.</text>
+
+    <text class="m" x="86" y="512">evaluation/</text>
+    <text class="b" x="494" y="512">score_screen, the planted-truth keys and the claim matcher. The only place</text>
+    <text class="b" x="494" y="529">the answer key is opened, and the only source of every measured figure here.</text>
+
+    <text class="m" x="86" y="556">scripts/</text>
+    <text class="b" x="494" y="556">The generators: the shipped mixed-signals book and the 19-book corpus.</text>
+
+    <text class="m" x="86" y="596">tests/</text>
+    <text class="b" x="494" y="596">11 files, 183 tests — including the ones that fail if the screen reaches for</text>
+    <text class="b" x="494" y="613">the answer key, or if a card cannot be rendered by the slide formatter.</text>
+
+    <text class="m" x="86" y="644">data/  corpus/</text>
+    <text class="b" x="494" y="644">The shipped book, and the validation books with their planted controls.</text>
+  </g>
+
+  <text class="cap" x="60" y="706">Use this one when the question is "where do I change this?" — the answer is never a screen and a statistic at once.</text>
+  <text class="cap" x="60" y="726">docs/ holds one write-up per method layer: what it bought, what it cost, and what it deliberately left broken.</text>
+</svg>

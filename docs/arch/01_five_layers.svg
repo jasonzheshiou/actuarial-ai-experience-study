@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/>
+    </marker>
+    <style>
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .h { font-size:16px; font-weight:700; fill:#1b2430; }
+      .b { font-size:13.5px; fill:#39434f; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .tag { font-size:11.5px; font-weight:700; fill:#fff; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+    </style>
+  </defs>
+  <rect width="1200" height="700" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">Variation 1 — the project as five layers</text>
+  <text class="s" x="60" y="72">Read bottom-up: each layer only uses the one below it, and only through a named shape.</text>
+
+  <rect class="p" x="60" y="502" width="780" height="92" rx="10"/>
+  <rect x="60" y="502" width="9" height="92" fill="#2f6f8f"/>
+  <text class="tag" x="86" y="528">LAYER 1</text>
+  <text class="h" x="86" y="550">Data — a bundle on disk</text>
+  <text class="b" x="86" y="572">One folder per book: exposure, claims by benefit, benchmarks,</text>
+  <text class="b" x="86" y="590">assumption rates, and the metadata that says what the study window is.</text>
+
+  <path d="M 450 502 V 482" stroke="#5b6b7f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <rect class="p" x="60" y="390" width="780" height="92" rx="10"/>
+  <rect x="60" y="390" width="9" height="92" fill="#1f7a5c"/>
+  <text class="tag" x="86" y="416">LAYER 2</text>
+  <text class="h" x="86" y="438">Loaders then transforms</text>
+  <text class="b" x="86" y="460">Four loaders attach raw frames; four transforms turn them into A/E,</text>
+  <text class="b" x="86" y="478">termination, recovery and assumption tables. Found by filename, run in order.</text>
+
+  <path d="M 450 390 V 370" stroke="#5b6b7f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <rect class="p" x="60" y="278" width="780" height="92" rx="10"/>
+  <rect x="60" y="278" width="9" height="92" fill="#7a4fa3"/>
+  <text class="tag" x="86" y="304">LAYER 3</text>
+  <text class="h" x="86" y="326">data_store — one dictionary, the whole contract</text>
+  <text class="b" x="86" y="348">Keys, not classes. Anything a screen shows and anything a detector reads</text>
+  <text class="b" x="86" y="366">is a key in this one dict, which is why two views can never disagree.</text>
+
+  <path d="M 450 278 V 258" stroke="#5b6b7f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <rect class="p" x="60" y="166" width="780" height="92" rx="10"/>
+  <rect x="60" y="166" width="9" height="92" fill="#b8761f"/>
+  <text class="tag" x="86" y="192">LAYER 4</text>
+  <text class="h" x="86" y="214">Nine screens</text>
+  <text class="b" x="86" y="236">Experience vs Assumption · Termination · Actual Rate · Assumption Rate ·</text>
+  <text class="b" x="86" y="254">Statistical Screen · LLM Recommendations · Ask the Data · Report Builder · Audit Trail</text>
+
+  <path d="M 450 166 V 146" stroke="#5b6b7f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <rect class="p" x="60" y="96" width="780" height="50" rx="10" fill="#eef3f8" stroke="#9fb4c8"/>
+  <text class="h" x="86" y="127">…and everything you see is the insight layer's doing</text>
+
+  <rect x="860" y="96" width="280" height="498" rx="10" fill="#fdf2f2" stroke="#d9a7a7" stroke-width="1.3"/>
+  <text class="h" x="880" y="124">Offline, never in the app</text>
+  <text class="b" x="880" y="150">evaluation/ runs the same</text>
+  <text class="b" x="880" y="167">screen code over 19 generated</text>
+  <text class="b" x="880" y="184">books and marks it against</text>
+  <text class="b" x="880" y="201">what the generator planted.</text>
+  <text class="b" x="880" y="227">It is the only place the</text>
+  <text class="b" x="880" y="244">answer key is opened, and a</text>
+  <text class="b" x="880" y="261">test fails if the screen</text>
+  <text class="b" x="880" y="278">reaches for it.</text>
+  <text class="b" x="880" y="304">Every number quoted in these</text>
+  <text class="b" x="880" y="321">drawings came from that</text>
+  <text class="b" x="880" y="338">harness, not from a guess.</text>
+  <text class="b" x="880" y="374">scripts/ makes the books:</text>
+  <text class="b" x="880" y="391">shape, line, window and size</text>
+  <text class="b" x="880" y="408">of each control, recorded as</text>
+  <text class="b" x="880" y="425">JSON at the same time.</text>
+  <text class="b" x="880" y="461">So a method change can be</text>
+  <text class="b" x="880" y="478">measured instead of argued</text>
+  <text class="b" x="880" y="495">about — 148 claims became 83.</text>
+
+  <text class="cap" x="60" y="636">Use this one when someone asks "where does a number come from?" — it is always the layer below.</text>
+  <text class="cap" x="60" y="658">The insight layer sits across the top because the screens and the statistics are the same work.</text>
+</svg>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="740" viewBox="0 0 1360 740" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .h { font-size:13.5px; font-weight:700; fill:#fff; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#6b7889; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .id { font-size:10.5px; font-weight:700; fill:#fff; opacity:.85; }
+      .no { font-size:13px; font-weight:700; fill:#a33b3b; }
+      .en { font-size:11.5px; fill:#5b6b7f; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+    </style>
+  </defs>
+  <rect width="1360" height="740" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">Variation T — what "fully separate" actually forbids</text>
+  <text class="s" x="60" y="72">A bolt-on system is defined by its prohibitions. Each line below is either already enforced by a test or is the test that should be written next.</text>
+
+  <rect class="p" x="60" y="112" width="920" height="48" rx="9"/>
+  <text class="no" x="76" y="142">✗</text>
+  <text class="b" x="110" y="142">A bolt-on may not write a foundation key — only its own namespace.</text>
+  <text class="en" x="650" y="142">namespaced writes · store test to write</text>
+
+  <rect class="p" x="60" y="166" width="920" height="48" rx="9"/>
+  <text class="no" x="76" y="196">✗</text>
+  <text class="b" x="110" y="196">No module may define its own A/E, credibility or exposure basis.</text>
+  <text class="en" x="650" y="196">one definition in helpers · oracle parity tests</text>
+
+  <rect class="p" x="60" y="220" width="920" height="48" rx="9"/>
+  <text class="no" x="76" y="250">✗</text>
+  <text class="b" x="110" y="250">A bolt-on may not import another bolt-on; they meet in the store.</text>
+  <text class="en" x="650" y="250">backflow import scan · already enforced</text>
+
+  <rect class="p" x="60" y="274" width="920" height="48" rx="9"/>
+  <text class="no" x="76" y="304">✗</text>
+  <text class="b" x="110" y="304">The foundation may not import a bolt-on, not even to be helpful.</text>
+  <text class="en" x="650" y="304">folder discovery · the lint still to write</text>
+
+  <rect class="p" x="60" y="328" width="920" height="48" rx="9"/>
+  <text class="no" x="76" y="358">✗</text>
+  <text class="b" x="110" y="358">A model may not introduce a figure that was not published.</text>
+  <text class="en" x="650" y="358">the ledger · enforced on every answer</text>
+
+  <rect class="p" x="60" y="382" width="920" height="48" rx="9"/>
+  <text class="no" x="76" y="412">✗</text>
+  <text class="b" x="110" y="412">No bolt-on may change a verdict: it may explain it, never edit it.</text>
+  <text class="en" x="650" y="412">ownership and gates live inside the engine</text>
+
+  <rect class="p" x="60" y="436" width="920" height="48" rx="9"/>
+  <text class="no" x="76" y="466">✗</text>
+  <text class="b" x="110" y="466">The plinth is not edited to please a module. It grows a socket, or waits.</text>
+  <text class="en" x="650" y="466">the review question, every time</text>
+
+  <rect x="60" y="500" width="920" height="98" rx="10" fill="#1b2430"/>
+  <text class="h" x="80" y="528" font-size="15">FOUNDATION · these prohibitions exist to protect one property only</text>
+  <text class="b" x="80" y="554" fill="#dbe3ec" style="fill:#dbe3ec">A number on the page means the same thing however many modules are plugged in — so the plinth can be extended for years without the</text>
+  <text class="b" x="80" y="572" fill="#c8d3e0" style="fill:#c8d3e0">meaning drifting. Every other rule in this drawing follows from that one, including the refusal to let a model argue with a verdict.</text>
+
+  <rect class="p" x="1000" y="112" width="300" height="486" rx="10"/>
+  <text class="p2" x="1016" y="140">Separation</text>
+  <text class="b" x="1016" y="162">Prohibitions are the only sep-</text>
+  <text class="b" x="1016" y="179">aration that survives contact</text>
+  <text class="b" x="1016" y="196">with a deadline: folders drift,</text>
+  <text class="b" x="1016" y="213">imports creep, and a rule with</text>
+  <text class="b" x="1016" y="230">a failing test behind it does not.</text>
+  <text class="g" x="1016" y="260">Built over time</text>
+  <text class="b" x="1016" y="282">Four of the seven are already</text>
+  <text class="b" x="1016" y="299">enforced, which is why five at-</text>
+  <text class="b" x="1016" y="316">tachments left the plinth alone.</text>
+  <text class="b" x="1016" y="333">The two that are not are the</text>
+  <text class="b" x="1016" y="350">cheap ones: a store-write test</text>
+  <text class="b" x="1016" y="367">and a one-file import lint.</text>
+  <text class="w" x="1016" y="396">Cost</text>
+  <text class="b" x="1016" y="418">A prohibition you decline to</text>
+  <text class="b" x="1016" y="435">enforce is worse than none, be-</text>
+  <text class="b" x="1016" y="452">cause it teaches everyone that</text>
+  <text class="b" x="1016" y="469">the list is decoration. Write</text>
+  <text class="b" x="1016" y="486">only the rules you intend to</text>
+  <text class="b" x="1016" y="503">fail a build on — which for one</text>
+  <text class="b" x="1016" y="520">person means very few, and</text>
+  <text class="b" x="1016" y="537">each of them cheap.</text>
+
+  <text class="cap" x="60" y="630">Read this one as the fine print on K, Q and S: those three say where a module may touch; T is what stops "touching" from becoming "changing the meaning".</text>
+  <text class="cap" x="60" y="650">Note what is not forbidden: a bolt-on may be wrong, slow, expensive or absent. Separateness is about blast radius, not about being right.</text>
+</svg>

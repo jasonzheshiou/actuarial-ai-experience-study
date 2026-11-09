@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="720" viewBox="0 0 1360 720" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/></marker>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:13px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#6b7889; }
+      .lbl { font-size:12.5px; font-weight:700; fill:#39434f; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .lead { stroke:#9aa7b6; stroke-width:1.1; fill:none; }
+      .drop { fill:none; stroke:#3f7d4f; stroke-width:2.2; stroke-dasharray="2 5" stroke-linecap:round; }
+      .read { fill:none; stroke:#5b8fae; stroke-width:2.2; stroke-dasharray="8 6" stroke-linecap:round; }
+      .trail { fill:none; stroke:#a8763f; stroke-width:2.4; stroke-dasharray="3 6" stroke-linecap:round; }
+    </style>
+  </defs>
+  <rect width="1360" height="720" fill="#f7f6f2"/>
+
+  <text class="t" x="60" y="46">Variation AD — stigmergy: they never speak, they edit the same mound</text>
+  <text class="s" x="60" y="72">Termites build a cathedral with no architect and no conversation: each one responds to the structure as it now stands. The record is the structure.</text>
+
+  <path d="M 150 600 C 170 500 230 420 330 388 C 420 358 540 360 630 396 C 720 432 770 512 790 604 Z" fill="#d8c6a4"/>
+  <path d="M 190 600 C 210 520 260 458 340 430 C 420 402 520 406 596 438 C 672 470 716 530 736 600 Z" fill="#cbb693"/>
+  <ellipse cx="300" cy="520" rx="42" ry="26" fill="#b69f78"/>
+  <ellipse cx="430" cy="470" rx="52" ry="30" fill="#b69f78"/>
+  <ellipse cx="560" cy="520" rx="44" ry="26" fill="#b69f78"/>
+  <ellipse cx="430" cy="560" rx="60" ry="26" fill="#a8906a"/>
+
+  <path class="trail" d="M 300 520 C 350 500 390 486 430 470"/>
+  <path class="trail" d="M 430 470 C 480 486 520 504 560 520"/>
+  <path class="trail" d="M 300 520 C 350 546 390 556 430 560"/>
+  <path class="trail" d="M 430 560 C 480 552 520 540 560 520"/>
+  <path d="M 560 520 C 620 540 660 560 690 580" fill="none" stroke="#c9b693" stroke-width="3" stroke-dasharray="3 6"/>
+  <text class="w" x="612" y="556">a stale trail</text>
+  <text class="k" x="612" y="570">leads to a chamber that is no longer there</text>
+
+  <rect x="120" y="150" width="170" height="52" rx="11" fill="#b8761f"/>
+  <text class="h" x="134" y="172">M3 · statistics</text>
+  <text class="k" x="134" y="190" fill="#f6e7cf">deposits claims</text>
+  <rect x="330" y="120" width="170" height="52" rx="11" fill="#7a4fa3"/>
+  <text class="h" x="344" y="142">M4 · insight model</text>
+  <text class="k" x="344" y="160" fill="#e7dcf1">deposits advice</text>
+  <rect x="540" y="150" width="170" height="52" rx="11" fill="#4a5568"/>
+  <text class="h" x="554" y="172">M5 · chat</text>
+  <text class="k" x="554" y="190" fill="#dde3ea">deposits questions asked</text>
+  <rect x="700" y="216" width="170" height="52" rx="11" fill="#0f766e"/>
+  <text class="h" x="714" y="238">M7 · reports</text>
+  <text class="k" x="714" y="256" fill="#d3ece9">deposits what it cited</text>
+
+  <path class="drop" d="M 205 202 C 250 300 280 400 300 500" marker-end="url(#a)"/>
+  <path class="drop" d="M 415 172 C 420 260 424 360 428 448" marker-end="url(#a)"/>
+  <path class="drop" d="M 625 202 C 600 300 580 420 566 500" marker-end="url(#a)"/>
+  <path class="drop" d="M 785 268 C 720 350 640 440 590 500" marker-end="url(#a)"/>
+
+  <path class="read" d="M 340 434 C 330 360 330 250 342 176" marker-end="url(#a)"/>
+  <path class="read" d="M 556 490 C 590 400 610 300 620 206" marker-end="url(#a)"/>
+
+  <text class="lbl" x="60" y="128">no arrow between the modules</text>
+  <text class="k" x="60" y="142">there is no such arrow in this design</text>
+  <text class="lbl" x="230" y="424">deposits</text>
+  <text class="lbl" x="352" y="300" fill="#5b8fae">reads what is there now</text>
+
+  <text class="lbl" x="150" y="628">the mound · M6 · the only thing any of them share</text>
+
+  <rect class="p" x="940" y="100" width="360" height="500" rx="10"/>
+  <text class="p2" x="956" y="128">Separation</text>
+  <text class="b" x="956" y="150">Total: no module knows another</text>
+  <text class="b" x="956" y="167">exists. Each reads the structure</text>
+  <text class="b" x="956" y="184">and adds to it, which is exactly</text>
+  <text class="b" x="956" y="201">the store-as-contract rule, and</text>
+  <text class="b" x="956" y="218">the strongest version of it.</text>
+  <text class="g" x="956" y="248">Growth</text>
+  <text class="b" x="956" y="270">The mound is the sum of every</text>
+  <text class="b" x="956" y="287">deposit and nothing else, so it</text>
+  <text class="b" x="956" y="304">grows at exactly the rate the</text>
+  <text class="b" x="956" y="321">work is done — no schema evo-</text>
+  <text class="b" x="956" y="338">lution ceremony, no backlog.</text>
+  <text class="w" x="956" y="366">Cost · the stale trail</text>
+  <text class="b" x="956" y="388">Stigmergy amplifies whatever is</text>
+  <text class="b" x="956" y="405">deposited, including last year's</text>
+  <text class="b" x="956" y="423">error. A trail must evaporate:</text>
+  <text class="b" x="956" y="440">retrieval needs a date on it and</text>
+  <text class="b" x="956" y="457">an expiry in the ranking, or the</text>
+  <text class="b" x="956" y="474">colony marches to a dead chamber.</text>
+  <text class="w" x="956" y="502">Where it breaks</text>
+  <text class="b" x="956" y="524">Nobody is answerable for the</text>
+  <text class="b" x="956" y="541">mound. Emergent quality is fine</text>
+  <text class="b" x="956" y="558">for arches and not for an audit:</text>
+  <text class="b" x="956" y="575">keep one author of the shape of</text>
+  <text class="b" x="956" y="592">a claim, and that is you.</text>
+
+  <text class="cap" x="60" y="640">The least romantic of the ten and the most accurate about module 6: coordination without contact, memory as residue.</text>
+  <text class="cap" x="60" y="662">Quality here comes from the deposit rule, not from anybody being in charge — and nobody is ever in charge.</text>
+  <text class="cap" x="60" y="684">It is also the only metaphor that names the failure to fear: not a missing module, a stale one everyone keeps following.</text>
+</svg>

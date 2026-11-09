@@ -1,0 +1,12 @@
+streamlit>=1.40
+pandas>=2.2
+numpy>=1.26
+plotly>=5.20
+pyarrow>=15.0
+# scipy is imported lazily inside _scoring.oe_table_with_ci for the normal quantile
+# used by Byar's confidence interval, so a top-level grep for it finds nothing.
+scipy>=1.11
+# The suite and the scoring harness run as `python -m pytest`. The harness itself needs
+# nothing beyond the above; `scripts/generate_corpus.py` needs the generator repo and runs
+# under uv instead — see docs/SCREEN_SCORING.md.
+pytest>=8.0

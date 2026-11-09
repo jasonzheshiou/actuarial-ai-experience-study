@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="760" viewBox="0 0 1360 760" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a33b3b"/></marker>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9eef3"/><stop offset="1" stop-color="#d3dbe4"/>
+    </linearGradient>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:13.5px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#6b7889; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .m { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:10.5px; fill:#5b6b7f; }
+      .id { font-size:10.5px; font-weight:700; fill:#fff; opacity:.85; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .bay { fill:#f7f9fb; stroke:#b8c4d2; stroke-width:1.4; }
+      .pin { fill:#c8a878; stroke:#a3865a; stroke-width:1; }
+      .screw { fill:#c3ccd6; stroke:#9aa7b6; stroke-width:1.2; }
+    </style>
+  </defs>
+  <rect width="1360" height="760" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">Variation AE — endoskeleton: a core frame, and bays that take anything</text>
+  <text class="s" x="60" y="72">The frame owns the screen, the power and the bus. Every other capability is a cartridge that clips into a numbered bay and can be pulled out live.</text>
+
+  <rect x="170" y="104" width="560" height="580" rx="22" fill="url(#metal)" stroke="#9aa7b6" stroke-width="2"/>
+  <circle class="screw" cx="190" cy="124" r="6"/><circle class="screw" cx="710" cy="124" r="6"/>
+  <circle class="screw" cx="190" cy="664" r="6"/><circle class="screw" cx="710" cy="664" r="6"/>
+  <text class="m" x="196" y="130">ENDOSKELETON · rev 4 · not a module</text>
+
+  <rect x="196" y="146" width="508" height="86" rx="12" fill="#1b2430"/>
+  <text class="h" x="212" y="176">CORE · M1 intake + M2 A/E views</text>
+  <text class="m" x="212" y="196" fill="#c8d3e0">screen · power · the one definition of A/E · the bus driver</text>
+  <text class="m" x="212" y="212" fill="#c8d3e0">if this is wrong, no cartridge can be right</text>
+
+  <line x1="196" y1="252" x2="704" y2="252" stroke="#5b6b7f" stroke-width="2"/>
+  <text class="m" x="196" y="268">SYSTEM BUS · frames, views, config hash, run id in one direction</text>
+
+  <g>
+    <rect class="bay" x="196" y="286" width="246" height="128" rx="10"/>
+    <rect x="196" y="286" width="246" height="6" fill="#b8761f"/>
+    <text class="p2" x="212" y="316">BAY 01 · M3 statistics</text>
+    <text class="k" x="212" y="336">12 detectors · null-calibrated</text>
+    <text class="k" x="212" y="352">34 of 38 controls, 41% precision</text>
+    <text class="m" x="212" y="372">P/N STAT-1200 · 12 s · hot-swap</text>
+    <circle class="pin" cx="212" cy="404" r="4"/><circle class="pin" cx="226" cy="404" r="4"/>
+    <circle class="pin" cx="240" cy="404" r="4"/><circle class="pin" cx="254" cy="404" r="4"/>
+
+    <rect class="bay" x="458" y="286" width="246" height="128" rx="10"/>
+    <rect x="458" y="286" width="246" height="6" fill="#7a4fa3"/>
+    <text class="p2" x="474" y="316">BAY 02 · M4 insight model</text>
+    <text class="k" x="474" y="336">5 analysts, own prompts, own key</text>
+    <text class="k" x="474" y="352">reads findings · never the frames</text>
+    <text class="m" x="474" y="372">P/N LANG-0500 · 150 s · hot-swap</text>
+    <circle class="pin" cx="474" cy="404" r="4"/><circle class="pin" cx="488" cy="404" r="4"/>
+    <circle class="pin" cx="502" cy="404" r="4"/><circle class="pin" cx="516" cy="404" r="4"/>
+
+    <rect class="bay" x="196" y="430" width="246" height="128" rx="10"/>
+    <rect x="196" y="430" width="246" height="6" fill="#4a5568"/>
+    <text class="p2" x="212" y="460">BAY 03 · M5 chat</text>
+    <text class="k" x="212" y="480">retriever then answer, on click</text>
+    <text class="k" x="212" y="496">threads kept in session only</text>
+    <text class="m" x="212" y="516">P/N ASK-0200 · 8 s · hot-swap</text>
+    <circle class="pin" cx="212" cy="548" r="4"/><circle class="pin" cx="226" cy="548" r="4"/>
+    <circle class="pin" cx="240" cy="548" r="4"/><circle class="pin" cx="254" cy="548" r="4"/>
+
+    <rect class="bay" x="458" y="430" width="246" height="128" rx="10"/>
+    <rect x="458" y="430" width="246" height="6" fill="#0f766e"/>
+    <text class="p2" x="474" y="460">BAY 04 · M7 report writer</text>
+    <text class="k" x="474" y="480">six sections, each removable</text>
+    <text class="k" x="474" y="496">figures omitted: no figure bus</text>
+    <text class="m" x="474" y="516">P/N DOC-0600 · DEGRADED</text>
+    <circle class="pin" cx="474" cy="548" r="4"/><circle class="pin" cx="488" cy="548" r="4"/>
+    <circle class="pin" cx="502" cy="548" r="4"/><circle class="pin" cx="516" cy="548" r="4"/>
+
+    <rect class="bay" x="196" y="574" width="246" height="94" rx="10" stroke-dasharray="7 5"/>
+    <text class="w" x="212" y="604">BAY 05 · empty</text>
+    <text class="k" x="212" y="624">M6 record ordered, not delivered:</text>
+    <text class="m" x="212" y="644">needs a persistent store</text>
+
+    <rect class="bay" x="458" y="574" width="246" height="94" rx="10" stroke-dasharray="7 5"/>
+    <text class="p2" x="474" y="604">BAY 06 · spare</text>
+    <text class="k" x="474" y="624">reserve view, pricing comparison,</text>
+    <text class="m" x="474" y="644">reads the bus, writes its own</text>
+  </g>
+
+  <path d="M 450 232 V 250" stroke="#5b6b7f" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M 450 252 V 284" stroke="#5b6b7f" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M 319 414 V 428" stroke="#5b6b7f" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M 581 414 V 428" stroke="#5b6b7f" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <path d="M 704 342 H 790 V 300 H 860" stroke="#a33b3b" stroke-width="1.8" fill="none" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+  <text class="w" x="800" y="336">a cartridge leaves live</text>
+
+  <rect class="p" x="940" y="104" width="360" height="580" rx="10"/>
+  <text class="p2" x="956" y="132">The core, and why it is not a bay</text>
+  <text class="b" x="956" y="154">The frame carries the screen, the</text>
+  <text class="b" x="956" y="171">power and the bus. In this project</text>
+  <text class="b" x="956" y="188">that is the loaders, the trans-</text>
+  <text class="b" x="956" y="205">forms, and the single definition</text>
+  <text class="b" x="956" y="222">of A/E: it is not a bay because</text>
+  <text class="b" x="956" y="239">every bay is measured against it.</text>
+  <text class="g" x="956" y="268">Swap test, per bay</text>
+  <text class="b" x="956" y="290">Pull a cartridge: the frame keeps</text>
+  <text class="b" x="956" y="307">serving the screen, and the bay</text>
+  <text class="b" x="956" y="324">prints "empty" where the module</text>
+  <text class="b" x="956" y="341">was. If pulling it takes the screen</text>
+  <text class="b" x="956" y="358">with it, it was never a cartridge —</text>
+  <text class="b" x="956" y="375">it was part of the frame.</text>
+  <text class="w" x="956" y="404">What the pins must carry</text>
+  <text class="b" x="956" y="426">Twelve contacts is all Ara had, and</text>
+  <text class="b" x="956" y="443">four are enough here: the frames,</text>
+  <text class="b" x="956" y="460">the views, the run id and config</text>
+  <text class="b" x="956" y="477">hash, and a place to write only</text>
+  <text class="b" x="956" y="494">your own output. Anything more</text>
+  <text class="b" x="956" y="511">is a cartridge reaching into the frame.</text>
+  <text class="w" x="956" y="540">The honest cost</text>
+  <text class="b" x="956" y="562">Bays are thick: Ara lost capacity</text>
+  <text class="b" x="956" y="579">to the connectors and died of it.</text>
+  <text class="b" x="956" y="596">Every socket here costs real work</text>
+  <text class="b" x="956" y="613">to keep stable, so open a bay only</text>
+  <text class="b" x="956" y="630">when a module is waiting for it.</text>
+
+  <text class="cap" x="60" y="712">Bays 01 to 04 exist and run today; bay 04 is fitted but reports degraded because the figure bus was never wired.</text>
+  <text class="cap" x="60" y="734">Bay 05 is left visibly empty rather than hidden, which is the whole point of a frame with numbered slots.</text>
+</svg>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="720" viewBox="0 0 1360 720" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/></marker>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:13px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#6b7889; }
+      .lbl { font-size:12.5px; font-weight:700; fill:#39434f; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .lead { stroke:#9aa7b6; stroke-width:1.1; fill:none; }
+      .wood { fill:#8a6a4a; stroke:#6d5238; stroke-width:1.4; }
+      .branch { fill:none; stroke:#7a5c3e; stroke-linecap:round; }
+    </style>
+  </defs>
+  <rect width="1360" height="720" fill="#f7f6f2"/>
+
+  <text class="t" x="60" y="46">Variation Y — pruning: how a module is removed without killing the tree</text>
+  <text class="s" x="60" y="72">Separateness is proven at removal, not at birth. A tree does not heal a wound; it builds a wall around it and keeps growing. That wall is the blast radius.</text>
+
+  <path d="M 60 566 C 300 552 620 578 900 560 V 604 H 60 Z" fill="#e7dcc9"/>
+  <path class="wood" d="M 268 566 C 276 480 274 380 280 296 L 320 296 C 326 380 324 480 332 566 Z"/>
+  <path class="branch" stroke-width="15" d="M 322 340 C 380 316 420 300 470 288"/>
+  <ellipse cx="500" cy="282" rx="26" ry="13" fill="#b8761f"/>
+  <text class="k" x="532" y="286">still growing: M3</text>
+
+  <path class="wood" d="M 320 404 C 344 400 356 404 366 410 C 356 420 340 422 320 420 Z"/>
+  <text class="lbl" x="410" y="414">a cut at the collar · correct</text>
+  <text class="k" x="410" y="430">the branch is gone; the trunk was not scored</text>
+  <path class="lead" d="M 406 410 H 372" marker-end="url(#a)"/>
+
+  <path class="wood" d="M 276 466 L 236 456 L 226 470 L 232 484 L 274 486 Z"/>
+  <path d="M 276 470 C 268 500 270 524 276 548" fill="none" stroke="#5d3a20" stroke-width="3" stroke-dasharray="5 4"/>
+  <path d="M 262 452 C 236 448 224 468 236 492" fill="none" stroke="#c79a6a" stroke-width="2.4"/>
+  <path d="M 254 444 C 220 438 206 474 224 504" fill="none" stroke="#c79a6a" stroke-width="2.4"/>
+  <path d="M 246 436 C 202 428 186 480 212 516" fill="none" stroke="#c79a6a" stroke-width="2.4"/>
+  <text class="w" x="60" y="410">a flush cut and a leaving stub · wrong</text>
+  <text class="k" x="60" y="426">code deleted but the socket still written to</text>
+  <text class="k" x="60" y="440">decays inward, and the trunk rots from there</text>
+  <path class="lead" d="M 200 444 C 216 452 226 456 236 462" marker-end="url(#a)"/>
+
+  <text class="lbl" x="60" y="524">the three walls</text>
+  <text class="k" x="60" y="540">the tree walls off what it cannot fix</text>
+
+  <path class="wood" d="M 700 566 C 706 500 704 440 708 396 L 744 396 C 748 440 746 500 752 566 Z"/>
+  <path d="M 708 396 L 744 396 L 746 388 L 706 388 Z" fill="#6d5238"/>
+  <path class="branch" stroke-width="6" d="M 716 396 C 706 360 700 344 692 322"/>
+  <path class="branch" stroke-width="6" d="M 726 396 C 726 362 726 344 726 320"/>
+  <path class="branch" stroke-width="6" d="M 736 396 C 744 362 750 346 758 324"/>
+  <text class="w" x="656" y="300">topping · the worst thing you can do</text>
+  <text class="k" x="656" y="316">cutting the trunk to suit the limbs:</text>
+  <text class="k" x="656" y="330">it regrows weaker, everywhere</text>
+  <path class="lead" d="M 726 340 V 384" marker-end="url(#a)"/>
+
+  <rect class="p" x="940" y="100" width="360" height="500" rx="10"/>
+  <text class="p2" x="956" y="128">The pruning rules</text>
+  <text class="b" x="956" y="150">1 · Cut at the collar. Remove the</text>
+  <text class="b" x="980" y="167">module and its socket togeth-</text>
+  <text class="b" x="980" y="184">er; leave the trunk wall intact.</text>
+  <text class="b" x="956" y="211">2 · Never leave a stub. A socket</text>
+  <text class="b" x="980" y="228">nobody writes to is a stub, and</text>
+  <text class="b" x="980" y="245">stubs are where rot enters.</text>
+  <text class="b" x="956" y="272">3 · Disinfect the shears. A mod-</text>
+  <text class="b" x="980" y="289">ule may not carry an import</text>
+  <text class="b" x="980" y="306">from its neighbour to its own</text>
+  <text class="b" x="980" y="323">tree: that is how disease moves.</text>
+  <text class="b" x="956" y="350">4 · Never top the tree. The foun-</text>
+  <text class="b" x="980" y="367">dation is not reshaped to suit</text>
+  <text class="b" x="980" y="384">a limb that grew in the wrong way.</text>
+  <text class="g" x="956" y="412">What the wall is for</text>
+  <text class="b" x="956" y="434">Compartmentalisation is not</text>
+  <text class="b" x="956" y="451">healing and not hiding: the</text>
+  <text class="b" x="956" y="468">wound stays in the wood for-</text>
+  <text class="b" x="956" y="485">ever, visible in the rings, and</text>
+  <text class="b" x="956" y="502">simply cannot spread. A failed</text>
+  <text class="b" x="956" y="519">detector reported as a row of</text>
+  <text class="b" x="956" y="536">errors, on purpose, is that wall.</text>
+  <text class="w" x="956" y="564">Where it breaks</text>
+  <text class="b" x="956" y="586">A tree has centuries. You have</text>
+  <text class="b" x="956" y="603">a release: prune while small.</text>
+
+  <text class="cap" x="60" y="640">Every module you delete in a year is one you will not have to delete in a hurry: the collar cut is easy on a two-inch branch and dangerous on a trunk-wide limb.</text>
+  <text class="cap" x="60" y="662">The tree does not remove its scars, it walls them off and keeps growing — which is the same rule that keeps a null result on the page instead of tidying it away.</text>
+</svg>

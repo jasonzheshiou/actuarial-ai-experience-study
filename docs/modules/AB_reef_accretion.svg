@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="720" viewBox="0 0 1360 720" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/></marker>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:13px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#6b7889; }
+      .lbl { font-size:12.5px; font-weight:700; fill:#39434f; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .lead { stroke:#9aa7b6; stroke-width:1.1; fill:none; }
+      .flow { fill:none; stroke:#5b8fae; stroke-width:2; }
+    </style>
+  </defs>
+  <rect width="1360" height="720" fill="#f3f6f8"/>
+
+  <text class="t" x="60" y="46">Variation AB — a reef: a thin living film on a mountain of yesterday</text>
+  <text class="s" x="60" y="72">Almost all of a reef is dead skeleton laid down by polyps that are not here any more. Insight accretes the same way: the living layer is thin, and it stands on runs.</text>
+
+  <path d="M 60 604 C 120 520 160 420 260 366 C 360 312 460 330 540 386 C 620 442 660 520 700 604 Z" fill="#e6ddcf"/>
+  <path d="M 100 604 C 150 536 190 452 274 406 C 358 360 440 376 508 424 C 576 472 616 536 650 604 Z" fill="#d8ccb6"/>
+  <path d="M 140 604 C 182 550 216 484 290 446 C 362 410 424 424 480 464 C 536 504 568 552 596 604 Z" fill="#c9bb9f"/>
+  <path d="M 186 604 C 220 566 246 516 304 486 C 360 458 408 470 452 502 C 496 534 520 570 542 604 Z" fill="#bcac8c"/>
+
+  <path d="M 240 384 C 268 368 300 356 336 352 C 372 348 404 356 430 372" fill="none" stroke="#1f7a5c" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#3fa287">
+    <circle cx="246" cy="380" r="6"/><circle cx="266" cy="368" r="6"/><circle cx="288" cy="360" r="6"/>
+    <circle cx="312" cy="354" r="6"/><circle cx="336" cy="352" r="6"/><circle cx="360" cy="352" r="6"/>
+    <circle cx="384" cy="356" r="6"/><circle cx="406" cy="362" r="6"/><circle cx="426" cy="370" r="6"/>
+  </g>
+  <path d="M 366 352 C 388 352 408 358 426 368" fill="none" stroke="#f2f0e8" stroke-width="7" stroke-linecap="round"/>
+
+  <path class="flow" d="M 60 300 C 150 288 210 300 250 320" marker-end="url(#a)"/>
+  <path class="flow" d="M 60 336 C 160 326 226 340 268 356" marker-end="url(#a)"/>
+  <path class="flow" d="M 60 372 C 150 366 206 380 246 396" marker-end="url(#a)"/>
+  <text class="lbl" x="60" y="284">the current · M1 + M2</text>
+  <text class="k" x="60" y="404">nothing builds where the current does not reach</text>
+
+  <path d="M 470 400 V 596" stroke="#5b6b7f" stroke-width="2" stroke-dasharray="7 5"/>
+  <text class="lbl" x="486" y="470">the core · M6</text>
+  <text class="k" x="486" y="486">bore it, read the layers in order</text>
+  <text class="k" x="486" y="500">a layer is a run, and it is undisturbed</text>
+
+  <rect x="120" y="248" width="150" height="46" rx="10" fill="#b8761f"/>
+  <text class="h" x="134" y="270">M3 · statistics</text>
+  <text class="k" x="134" y="286" fill="#f6e7cf">lays the stone</text>
+  <rect x="430" y="248" width="180" height="46" rx="10" fill="#7a4fa3"/>
+  <text class="h" x="446" y="270">M4 · insight model</text>
+  <text class="k" x="446" y="286" fill="#e7dcf1">grows at the lit edge only</text>
+  <rect x="700" y="332" width="150" height="46" rx="10" fill="#a33b3b" stroke-dasharray="7 5"/>
+  <text class="h" x="716" y="354">M6 · record</text>
+  <text class="k" x="716" y="370" fill="#f2dcdc">not yet bored</text>
+
+  <path class="lead" d="M 270 272 C 300 300 300 330 300 350" marker-end="url(#a)"/>
+  <path class="lead" d="M 520 294 C 500 320 470 336 440 348" marker-end="url(#a)"/>
+
+  <rect class="p" x="940" y="100" width="360" height="500" rx="10"/>
+  <text class="p2" x="956" y="128">Separation</text>
+  <text class="b" x="956" y="150">Each polyp builds on stone, not</text>
+  <text class="b" x="956" y="167">on another polyp: modules build</text>
+  <text class="b" x="956" y="184">on published output, never on a</text>
+  <text class="b" x="956" y="201">living neighbour's insides.</text>
+  <text class="g" x="956" y="230">Growth</text>
+  <text class="b" x="956" y="252">The reef thickens outward and</text>
+  <text class="b" x="956" y="269">upward, one small deposit at a</text>
+  <text class="b" x="956" y="286">time, and the structure beneath</text>
+  <text class="b" x="956" y="303">is made of everything already</text>
+  <text class="b" x="956" y="320">finished. This is the version of</text>
+  <text class="b" x="956" y="337">"built over time" with receipts.</text>
+  <text class="w" x="956" y="366">Bleaching · the warning</text>
+  <text class="b" x="956" y="388">Warm water and a coral starves</text>
+  <text class="b" x="956" y="405">white while still looking intact.</text>
+  <text class="b" x="956" y="422">A model with no verified data</text>
+  <text class="b" x="956" y="439">is that: fluent, white, and doing</text>
+  <text class="b" x="956" y="456">no work — it keeps the shape of</text>
+  <text class="b" x="956" y="473">an insight panel and nothing else.</text>
+  <text class="w" x="956" y="502">Where it breaks</text>
+  <text class="b" x="956" y="524">A reef cannot be unbuilt. A</text>
+  <text class="b" x="956" y="541">layer of this can be: that is</text>
+  <text class="b" x="956" y="558">why every deposit must carry</text>
+  <text class="b" x="956" y="575">the run id that laid it, or the</text>
+  <text class="b" x="956" y="592">core is unreadable.</text>
+
+  <text class="cap" x="60" y="640">The white patch is deliberate: it marks what an insight layer looks like when the statistics current is switched off — still on the reef, still shaped like one, and starving.</text>
+  <text class="cap" x="60" y="662">And the core is the only part that tells you whether a thick layer was a good year or just a lot of water.</text>
+</svg>

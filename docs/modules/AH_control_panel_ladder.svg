@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="760" viewBox="0 0 1360 760" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/></marker>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:12px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:10.5px; fill:#6b7889; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .m { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:10.5px; fill:#5b6b7f; }
+      .rl { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:11px; fill:#1b2430; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .dev { fill:#f2f5f8; stroke:#b0becd; stroke-width:1.4; }
+      .term { fill:#c3ccd6; stroke:#8fa0b4; stroke-width:1.2; }
+      .wire { fill:none; stroke:#5b6b7f; stroke-width:1.6; }
+      .ladder { stroke:#5b6b7f; stroke-width:2; }
+    </style>
+  </defs>
+  <rect width="1360" height="760" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">Variation AH — a control panel: rail-mounted blocks and ladder logic</text>
+  <text class="s" x="60" y="72">Industrial modularity, and it is the most literal flowchart of the set: blocks on a rail, numbered terminals between them, and rungs that decide what gets printed.</text>
+
+  <rect x="60" y="140" width="840" height="16" rx="3" fill="#cfd8e0" stroke="#a3b1c1" stroke-width="1.4"/>
+  <path d="M 120 140 v 16 M 220 140 v 16 M 320 140 v 16 M 420 140 v 16 M 520 140 v 16 M 620 140 v 16 M 720 140 v 16 M 820 140 v 16" stroke="#a3b1c1" stroke-width="1.4"/>
+  <text class="m" x="60" y="130">DIN RAIL · TS35 · the mounting, not the wiring</text>
+
+  <rect class="dev" x="60" y="156" width="96" height="112" rx="6"/>
+  <rect x="60" y="156" width="96" height="20" fill="#1b2430"/><text class="h" x="70" y="171">PSU · CORE</text>
+  <text class="k" x="70" y="196">24 V rail</text>
+  <text class="k" x="70" y="210">to all blocks</text>
+  <text class="m" x="70" y="232">M1 + M2</text>
+  <rect class="term" x="72" y="248" width="16" height="12"/><rect class="term" x="96" y="248" width="16" height="12"/>
+  <text class="m" x="72" y="278">X0:1 X0:2</text>
+
+  <rect class="dev" x="166" y="156" width="128" height="112" rx="6"/>
+  <rect x="166" y="156" width="128" height="20" fill="#1b2430"/><text class="h" x="176" y="171">CPU · CORE</text>
+  <text class="k" x="176" y="196">loaders+transforms</text>
+  <text class="k" x="176" y="210">one A/E basis</text>
+  <text class="m" x="176" y="232">RUN 11.5 s/book</text>
+  <rect class="term" x="178" y="248" width="16" height="12"/><rect class="term" x="202" y="248" width="16" height="12"/><rect class="term" x="226" y="248" width="16" height="12"/>
+  <text class="m" x="178" y="278">X1:1 X1:2 X1:3</text>
+
+  <rect class="dev" x="304" y="156" width="128" height="112" rx="6"/>
+  <rect x="304" y="156" width="128" height="20" fill="#b8761f"/><text class="h" x="314" y="171">BLOCK M3</text>
+  <text class="k" x="314" y="196">12 detectors</text>
+  <text class="k" x="314" y="210">nulls simulated</text>
+  <text class="m" x="314" y="232">OUT: findings</text>
+  <rect class="term" x="316" y="248" width="16" height="12"/><rect class="term" x="340" y="248" width="16" height="12"/><rect class="term" x="364" y="248" width="16" height="12"/>
+  <text class="m" x="316" y="278">X2:1 X2:2 X2:3</text>
+
+  <rect class="dev" x="442" y="156" width="112" height="112" rx="6"/>
+  <rect x="442" y="156" width="112" height="20" fill="#7a4fa3"/><text class="h" x="452" y="171">BLOCK M4</text>
+  <text class="k" x="452" y="196">5 analysts</text>
+  <text class="k" x="452" y="210">on click</text>
+  <text class="m" x="452" y="232">OUT: advice</text>
+  <rect class="term" x="454" y="248" width="16" height="12"/><rect class="term" x="478" y="248" width="16" height="12"/>
+  <text class="m" x="454" y="278">X3:1 X3:2</text>
+
+  <rect class="dev" x="564" y="156" width="100" height="112" rx="6"/>
+  <rect x="564" y="156" width="100" height="20" fill="#4a5568"/><text class="h" x="574" y="171">BLOCK M5</text>
+  <text class="k" x="574" y="196">ask, retrieve</text>
+  <text class="k" x="574" y="210">then answer</text>
+  <text class="m" x="574" y="232">OUT: answers</text>
+  <rect class="term" x="576" y="248" width="16" height="12"/><rect class="term" x="600" y="248" width="16" height="12"/>
+  <text class="m" x="576" y="278">X4:1 X4:2</text>
+
+  <rect class="dev" x="674" y="156" width="100" height="112" rx="6"/>
+  <rect x="674" y="156" width="100" height="20" fill="#0f766e"/><text class="h" x="684" y="171">BLOCK M7</text>
+  <text class="k" x="684" y="196">6 sections</text>
+  <text class="k" x="684" y="210">no figures</text>
+  <text class="m" x="684" y="232">OUT: report</text>
+  <rect class="term" x="686" y="248" width="16" height="12"/><rect class="term" x="710" y="248" width="16" height="12"/>
+  <text class="m" x="686" y="278">X5:1 X5:2</text>
+
+  <rect x="784" y="156" width="116" height="112" rx="6" fill="#e6ebf1" stroke="#b0becd" stroke-dasharray="7 5"/>
+  <text class="w" x="794" y="196">SPARE · M6</text>
+  <text class="k" x="794" y="216">rail space</text>
+  <text class="k" x="794" y="230">block delivered</text>
+  <text class="m" x="794" y="252">X6:? unfitted</text>
+
+  <path class="wire" d="M 80 268 V 300 H 186"/><path class="wire" d="M 210 268 V 300 H 322"/>
+  <path class="wire" d="M 348 268 V 300 H 462"/><path class="wire" d="M 486 268 V 300 H 582"/>
+  <path class="wire" d="M 608 268 V 300 H 694"/><path class="wire" d="M 718 268 V 300 H 800"/>
+  <text class="m" x="60" y="316">terminal strip · every wire numbered · X1:2 → X2:1 carries frames · X2:3 → X3:1 carries findings · X3:2 → X5:1 carries the run</text>
+
+  <text class="p2" x="60" y="356">LADDER · evaluated top to bottom, and this is what already decides publication</text>
+  <line class="ladder" x1="88" y1="372" x2="88" y2="596"/>
+  <line class="ladder" x1="872" y1="372" x2="872" y2="596"/>
+
+  <g>
+    <line class="ladder" x1="88" y1="400" x2="872" y2="400"/>
+    <g stroke="#39434f" stroke-width="2">
+      <line x1="160" y1="386" x2="160" y2="414"/><line x1="176" y1="386" x2="176" y2="414"/>
+      <line x1="290" y1="386" x2="290" y2="414"/><line x1="306" y1="386" x2="306" y2="414"/>
+      <line x1="420" y1="386" x2="420" y2="414"/><line x1="436" y1="386" x2="436" y2="414"/>
+    </g>
+    <text class="rl" x="130" y="378">published</text><text class="rl" x="272" y="378">material</text><text class="rl" x="410" y="378">owned</text>
+    <text class="rl" x="700" y="396">( PRINT )</text><text class="k" x="668" y="416">three in series: all must close</text>
+  </g>
+  <g>
+    <line class="ladder" x1="88" y1="456" x2="872" y2="456"/>
+    <g stroke="#39434f" stroke-width="2">
+      <line x1="160" y1="442" x2="160" y2="470"/><line x1="176" y1="442" x2="176" y2="470"/>
+    </g>
+    <text class="rl" x="120" y="434">figure in the ledger</text>
+    <text class="rl" x="700" y="452">( ALLOW )</text><text class="k" x="640" y="472">a model may only quote what is here</text>
+  </g>
+  <g>
+    <line class="ladder" x1="88" y1="512" x2="872" y2="512"/>
+    <g stroke="#39434f" stroke-width="2">
+      <line x1="160" y1="498" x2="160" y2="526"/><line x1="176" y1="498" x2="176" y2="526"/>
+    </g>
+    <text class="rl" x="120" y="490">detector raised</text>
+    <text class="rl" x="686" y="508">( SHOW )</text><text class="k" x="612" y="528">one block cannot stop the scan cycle</text>
+  </g>
+  <g>
+    <line class="ladder" x1="88" y1="568" x2="872" y2="568"/>
+    <g stroke="#a33b3b" stroke-width="2">
+      <line x1="160" y1="554" x2="160" y2="582"/><line x1="176" y1="554" x2="176" y2="582"/>
+      <line x1="164" y1="568" x2="216" y2="552"/>
+    </g>
+    <text class="rl" x="120" y="546">data missing</text>
+    <text class="rl" x="640" y="564">( DEMOTE INFO )</text><text class="k" x="588" y="584">a gate that deletes on missing data is a fault, not a filter</text>
+  </g>
+
+  <rect class="p" x="940" y="104" width="360" height="500" rx="10"/>
+  <text class="p2" x="956" y="132">What this drawing gets right</text>
+  <text class="b" x="956" y="154">Blocks on a rail are cheap to</text>
+  <text class="b" x="956" y="171">add and obvious to remove, and</text>
+  <text class="b" x="956" y="188">the only coupling is a numbered</text>
+  <text class="b" x="956" y="205">terminal. Spare positions are</text>
+  <text class="b" x="956" y="222">left on the rail with a label, so</text>
+  <text class="b" x="956" y="239">absence is planned, not guessed.</text>
+  <text class="g" x="956" y="268">The rungs are the real design</text>
+  <text class="b" x="956" y="290">Four rungs, evaluated in order,</text>
+  <text class="b" x="956" y="307">decide what a reader is allowed</text>
+  <text class="b" x="956" y="324">to see: published and material</text>
+  <text class="b" x="956" y="341">and owned, figures present in</text>
+  <text class="b" x="956" y="358">the ledger, faults shown as</text>
+  <text class="b" x="956" y="375">faults, and missing data demoted</text>
+  <text class="b" x="956" y="392">to info rather than dropped.</text>
+  <text class="w" x="956" y="420">The cost of terminals</text>
+  <text class="b" x="956" y="442">Numbered wires are paperwork:</text>
+  <text class="b" x="956" y="459">each terminal pair is a name two</text>
+  <text class="b" x="956" y="476">blocks must agree on forever, so</text>
+  <text class="b" x="956" y="493">the discipline is to run fewer</text>
+  <text class="b" x="956" y="510">wires with more on each, and to</text>
+  <text class="b" x="956" y="527">never add a terminal to suit one</text>
+  <text class="b" x="956" y="544">block's convenience.</text>
+  <text class="cap" x="940" y="566" style="font-size:12px">The red rung is the one to keep: a fault</text>
+  <text class="cap" x="940" y="584" style="font-size:12px">must never masquerade as a clean result.</text>
+
+  <text class="cap" x="60" y="640">The spare position is the whole argument of this style: the panel shows where M6 belongs and states that nothing is fitted there.</text>
+  <text class="cap" x="60" y="662">And the rungs are not decoration — they are the publication rules already in the engine, drawn where an auditor can read them.</text>
+</svg>

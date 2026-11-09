@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="760" viewBox="0 0 1360 760" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:12.5px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#6b7889; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .m { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:11px; fill:#39434f; }
+      .hd { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:10.5px; fill:#8fa0b4; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .row { fill:#fff; stroke:#dbe3ec; stroke-width:1.2; }
+      .badge { font-size:10.5px; font-weight:700; }
+    </style>
+  </defs>
+  <rect width="1360" height="760" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">Variation AX — the catalogue: what ships, what is optional, what is only on the website</text>
+  <text class="s" x="60" y="72">A modular product line is forced to write down shipping status per plate. That single column is the most useful architecture document a project can own.</text>
+
+  <g>
+    <text class="hd" x="100" y="130">PLATE</text><text class="hd" x="230" y="130">DRIVES</text><text class="hd" x="420" y="130">NEEDS</text><text class="hd" x="610" y="130">COST</text><text class="hd" x="730" y="130">SHIPPING</text>
+    <line x1="100" y1="138" x2="900" y2="138" stroke="#c7d2de" stroke-width="1.4"/>
+
+    <rect class="row" x="100" y="144" width="800" height="36" rx="4"/>
+    <text class="m" x="108" y="167">M1 base</text><text class="m" x="230" y="167">frames</text><text class="m" x="420" y="167">a bundle on disk</text><text class="m" x="610" y="167">0.4 s</text>
+    <rect x="730" y="152" width="96" height="20" rx="10" fill="#e4f2ea" stroke="#1f7a5c"/><text class="badge" x="742" y="166" fill="#1f7a5c">IN THE BOX</text>
+
+    <rect class="row" x="100" y="184" width="800" height="36" rx="4"/>
+    <text class="m" x="108" y="207">M2 core</text><text class="m" x="230" y="207">views · the screen</text><text class="m" x="420" y="207">frames</text><text class="m" x="610" y="207">0.1 s</text>
+    <rect x="730" y="192" width="96" height="20" rx="10" fill="#e4f2ea" stroke="#1f7a5c"/><text class="badge" x="742" y="206" fill="#1f7a5c">IN THE BOX</text>
+
+    <rect class="row" x="100" y="224" width="800" height="36" rx="4"/>
+    <text class="m" x="108" y="247">M3 stats</text><text class="m" x="230" y="247">findings · nulls</text><text class="m" x="420" y="247">views</text><text class="m" x="610" y="247">11.5 s</text>
+    <rect x="730" y="232" width="96" height="20" rx="10" fill="#e4f2ea" stroke="#1f7a5c"/><text class="badge" x="742" y="246" fill="#1f7a5c">IN THE BOX</text>
+
+    <rect class="row" x="100" y="264" width="800" height="36" rx="4"/>
+    <text class="m" x="108" y="287">M4 model</text><text class="m" x="230" y="287">advice text</text><text class="m" x="420" y="287">findings · model slot</text><text class="m" x="610" y="287">150 s</text>
+    <rect x="730" y="272" width="110" height="20" rx="10" fill="#fdf1de" stroke="#b8761f"/><text class="badge" x="742" y="286" fill="#8a5a17">ON A CABLE</text>
+
+    <rect class="row" x="100" y="304" width="800" height="36" rx="4"/>
+    <text class="m" x="108" y="327">M5 ask</text><text class="m" x="230" y="327">answers</text><text class="m" x="420" y="327">facts · model slot</text><text class="m" x="610" y="327">8 s</text>
+    <rect x="730" y="312" width="110" height="20" rx="10" fill="#fdf1de" stroke="#b8761f"/><text class="badge" x="742" y="326" fill="#8a5a17">ON A CABLE</text>
+
+    <rect class="row" x="100" y="344" width="800" height="36" rx="4" stroke="#b8761f"/>
+    <text class="m" x="108" y="367">M7 report</text><text class="m" x="230" y="367">a document</text><text class="m" x="420" y="367">findings · figures</text><text class="m" x="610" y="367">0.2 s</text>
+    <rect x="730" y="352" width="130" height="20" rx="10" fill="#fdf1de" stroke="#b8761f"/><text class="badge" x="740" y="366" fill="#8a5a17">SHIPS · DEGRADED</text>
+
+    <rect class="row" x="100" y="384" width="800" height="36" rx="4" stroke="#a33b3b" stroke-dasharray="6 4"/>
+    <text class="m" x="108" y="407">M6 record</text><text class="m" x="230" y="407">nothing yet</text><text class="m" x="420" y="407">a persistent store</text><text class="m" x="610" y="407">—</text>
+    <rect x="730" y="392" width="150" height="20" rx="10" fill="#fbe9e9" stroke="#a33b3b" stroke-dasharray="5 4"/><text class="badge" x="740" y="406" fill="#a33b3b">ON THE WEBSITE</text>
+  </g>
+
+  <g>
+    <rect x="100" y="446" width="380" height="196" rx="10" fill="#e6ebf1" stroke="#b0becd" stroke-width="1.6"/>
+    <text class="p2" x="116" y="472">BOX CONTENTS · as packed today</text>
+    <g>
+      <rect x="118" y="486" width="104" height="40" rx="5" fill="#2f6f8f"/><text class="badge" x="130" y="510" fill="#fff">M1 fitted</text>
+      <rect x="232" y="486" width="104" height="40" rx="5" fill="#1f7a5c"/><text class="badge" x="244" y="510" fill="#fff">M2 fitted</text>
+      <rect x="346" y="486" width="116" height="40" rx="5" fill="#b8761f"/><text class="badge" x="358" y="510" fill="#fff">M3 fitted</text>
+      <rect x="118" y="536" width="104" height="40" rx="5" fill="#7a4fa3"/><text class="badge" x="130" y="560" fill="#fff">M4 cabled</text>
+      <rect x="232" y="536" width="104" height="40" rx="5" fill="#4a5568"/><text class="badge" x="244" y="560" fill="#fff">M5 cabled</text>
+      <rect x="346" y="536" width="116" height="40" rx="5" fill="#0f766e"/><text class="badge" x="358" y="560" fill="#fff">M7 no charts</text>
+      <rect x="118" y="586" width="344" height="40" rx="5" fill="#f3f6f9" stroke="#a33b3b" stroke-dasharray="6 4"/>
+      <text class="w" x="132" y="611">empty cut-out · M6 record · never manufactured</text>
+    </g>
+  </g>
+
+  <g>
+    <rect class="p" x="500" y="446" width="400" height="196" rx="10" stroke="#a33b3b"/>
+    <text class="w" x="516" y="472">The two rows that make this drawing worth keeping</text>
+    <text class="b" x="516" y="494">M7 ships degraded, and says so on every</text>
+    <text class="b" x="516" y="511">page it writes: the figures line it needs was</text>
+    <text class="b" x="516" y="528">never driven, so the document has no charts.</text>
+    <text class="b" x="516" y="545">M6 does not ship at all, and every memory,</text>
+    <text class="b" x="516" y="562">recall, audit and RAG sentence in the roadmap</text>
+    <text class="b" x="516" y="579">is that one row waiting to change status.</text>
+    <text class="b" x="516" y="602">Fix the column and the marketing writes itself:</text>
+    <text class="b" x="516" y="619">two rows to change, one plate to cast first.</text>
+  </g>
+
+  <rect class="p" x="940" y="104" width="360" height="538" rx="10"/>
+  <text class="p2" x="956" y="132">A shipping column is architecture</text>
+  <text class="b" x="956" y="154">It refuses three comfortable</text>
+  <text class="b" x="956" y="171">stories: that everything works,</text>
+  <text class="b" x="956" y="188">that the model is nearly doing</text>
+  <text class="b" x="956" y="205">data questions, and that memory</text>
+  <text class="b" x="956" y="222">is one prompt away.</text>
+  <text class="g" x="956" y="252">Degraded is a real status</text>
+  <text class="b" x="956" y="274">Not broken, not hidden: shipped,</text>
+  <text class="b" x="956" y="291">used, and printed with its limit</text>
+  <text class="b" x="956" y="308">stated beside the output. That is</text>
+  <text class="b" x="956" y="325">the same rule as demote to info</text>
+  <text class="b" x="956" y="342">rather than delete, applied to a</text>
+  <text class="b" x="956" y="359">catalogue instead of a screen.</text>
+  <text class="w" x="956" y="388">On the website is the danger row</text>
+  <text class="b" x="956" y="410">The row everyone assumes is</text>
+  <text class="b" x="956" y="427">fitted is the one with no plate.</text>
+  <text class="b" x="956" y="444">It costs nothing to print it today</text>
+  <text class="b" x="956" y="461">as ON THE WEBSITE, and it costs</text>
+  <text class="b" x="956" y="478">a great deal to discover it at the</text>
+  <text class="b" x="956" y="495">point someone asks for last</text>
+  <text class="b" x="956" y="512">quarter's conclusions.</text>
+  <text class="w" x="956" y="540">Cost of keeping the column</text>
+  <text class="b" x="956" y="562">It has to be true, so every plate</text>
+  <text class="b" x="956" y="579">needs a version and a test that</text>
+  <text class="b" x="956" y="596">proves its status: 34 of 38 strict</text>
+  <text class="b" x="956" y="613">for the statistics plate is exactly</text>
+  <text class="b" x="956" y="630">that kind of proof.</text>
+
+  <text class="cap" x="60" y="676">The catalogue is the shortest route from this drawing to a decision: two rows to change, and only one of them needs engineering before it can be honest.</text>
+  <text class="cap" x="60" y="700">Everything the roadmap calls intelligence is sitting in that empty cut-out, waiting for a persistent store.</text>
+</svg>

@@ -1,0 +1,32 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Machine-specific paths and UI-picked state
+config.toml
+.dashboard_state.json
+
+# Generated bundles are large (tens of MB each) and reproducible from
+# scripts/generate_mixed_signals.py
+data/
+*.zip
+records/
+
+# The scoring corpus: ~900 MB of generated scenario bundles, rebuilt by
+# scripts/generate_corpus.py. Each one holds book-shaped exposure and claims, so it stays
+# on the machine it was generated on regardless of size.
+corpus/
+
+# Chromium renders of the SVG mock-ups, and the tool's own derived index. The PNGs are one
+# command away (scripts/render_previews.py <folder>) and the SVGs beside them are the
+# authored artefacts, so only the sources belong in history.
+docs/mockups/**/*.png
+.ua/
+
+# Tooling and scratch
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.log
+

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="720" viewBox="0 0 1360 720" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/></marker>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:13px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#6b7889; }
+      .lbl { font-size:12.5px; font-weight:700; fill:#39434f; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .lead { stroke:#9aa7b6; stroke-width:1.1; fill:none; }
+      .vine { fill:none; stroke:#3f7d4f; stroke-linecap:round; }
+      .mortar { stroke:#c3ab8c; stroke-width:2; }
+    </style>
+  </defs>
+  <rect width="1360" height="720" fill="#f7f6f2"/>
+
+  <text class="t" x="60" y="46">Variation AC — ivy on a wall: it climbs, it never holds anything up</text>
+  <text class="s" x="60" y="72">The wall was built first and stands without the vine. The vine reaches further than the wall ever will, and it attaches at a number of points you can count.</text>
+
+  <rect x="60" y="150" width="440" height="410" fill="#ddc8ab" stroke="#c3ab8c" stroke-width="2"/>
+  <path class="mortar" d="M 60 205 H 500 M 60 260 H 500 M 60 315 H 500 M 60 370 H 500 M 60 425 H 500 M 60 480 H 500"/>
+  <path class="mortar" d="M 170 150 V 205 M 390 150 V 205 M 60 260 V 315 M 280 205 V 260 M 500 260 V 315 M 170 315 V 370 M 390 315 V 370 M 280 370 V 425 M 60 425 V 480 M 500 425 V 480 M 170 480 V 560 M 390 480 V 560"/>
+  <text class="lbl" x="60" y="140">the wall · M1 + M2 · built first, stands on its own</text>
+
+  <path class="vine" stroke-width="7" d="M 96 560 C 130 470 150 400 200 340 C 250 280 300 240 360 200 C 400 174 440 162 470 152"/>
+  <path class="vine" stroke-width="4" d="M 200 340 C 160 320 140 300 130 270"/>
+  <path class="vine" stroke-width="4" d="M 360 200 C 340 240 330 268 330 300"/>
+  <path class="vine" stroke-width="4" d="M 262 268 C 300 250 326 240 356 236"/>
+  <g fill="#4c8f5f">
+    <ellipse cx="130" cy="500" rx="17" ry="10" transform="rotate(-20 130 500)"/>
+    <ellipse cx="152" cy="440" rx="17" ry="10" transform="rotate(15 152 440)"/>
+    <ellipse cx="176" cy="386" rx="17" ry="10" transform="rotate(-18 176 386)"/>
+    <ellipse cx="230" cy="316" rx="17" ry="10" transform="rotate(20 230 316)"/>
+    <ellipse cx="286" cy="266" rx="17" ry="10" transform="rotate(-16 286 266)"/>
+    <ellipse cx="336" cy="224" rx="17" ry="10" transform="rotate(18 336 224)"/>
+    <ellipse cx="400" cy="188" rx="17" ry="10" transform="rotate(-14 400 188)"/>
+    <ellipse cx="452" cy="166" rx="17" ry="10" transform="rotate(12 452 166)"/>
+    <ellipse cx="124" cy="266" rx="15" ry="9" transform="rotate(-24 124 266)"/>
+    <ellipse cx="332" cy="302" rx="15" ry="9" transform="rotate(22 332 302)"/>
+    <ellipse cx="358" cy="232" rx="15" ry="9" transform="rotate(-10 358 232)"/>
+  </g>
+  <g fill="#3f7d4f">
+    <circle cx="118" cy="470" r="5"/><circle cx="160" cy="414" r="5"/><circle cx="200" cy="340" r="5"/>
+    <circle cx="262" cy="268" r="5"/><circle cx="360" cy="200" r="5"/><circle cx="440" cy="164" r="5"/>
+  </g>
+  <text class="lbl" x="60" y="588">the holdfasts · six of them · the sockets</text>
+  <text class="k" x="60" y="602">countable, and the only place the vine and the wall touch</text>
+
+  <rect x="560" y="150" width="340" height="410" fill="#e8ddcb" stroke="#c3ab8c" stroke-width="2"/>
+  <path class="mortar" d="M 560 205 H 900 M 560 260 H 900 M 560 315 H 900 M 560 370 H 900 M 560 425 H 900 M 560 480 H 900"/>
+  <g fill="#c9b596">
+    <circle cx="618" cy="470" r="5"/><circle cx="660" cy="414" r="5"/><circle cx="700" cy="340" r="5"/>
+    <circle cx="762" cy="268" r="5"/><circle cx="860" cy="200" r="5"/><circle cx="860" cy="440" r="5"/>
+  </g>
+  <text class="lbl" x="560" y="140">the wall after stripping the vine</text>
+  <text class="k" x="560" y="588">the marks remain: that is the archaeology of a socket</text>
+  <path class="lead" d="M 500 540 H 556" marker-end="url(#a)"/>
+
+  <rect class="p" x="940" y="100" width="360" height="500" rx="10"/>
+  <text class="p2" x="956" y="128">Separation</text>
+  <text class="b" x="956" y="150">Strip the vine and the wall is</text>
+  <text class="b" x="956" y="167">unharmed, holding nothing.</text>
+  <text class="b" x="956" y="184">The vine gained height it could</text>
+  <text class="b" x="956" y="201">never build and gave the wall</text>
+  <text class="b" x="956" y="218">nothing but a slightly damper</text>
+  <text class="b" x="956" y="235">mortar: an honest trade.</text>
+  <text class="g" x="956" y="264">Growth</text>
+  <text class="b" x="956" y="286">A vine grows toward light, not</text>
+  <text class="b" x="956" y="303">to a drawing: modules extend</text>
+  <text class="b" x="956" y="320">where the data is bright, which</text>
+  <text class="b" x="956" y="337">is why the screens grew toward</text>
+  <text class="b" x="956" y="354">exposure and not toward the</text>
+  <text class="b" x="956" y="371">recovery side of the book.</text>
+  <text class="w" x="956" y="400">The one danger</text>
+  <text class="b" x="956" y="422">Leave ivy ten years and it is</text>
+  <text class="b" x="956" y="439">load-bearing: roots in the mor-</text>
+  <text class="b" x="956" y="456">tar, weight on the parapet, and</text>
+  <text class="b" x="956" y="473">stripping it takes the wall with</text>
+  <text class="b" x="956" y="490">it. That is coupling creep, and</text>
+  <text class="b" x="956" y="507">it is measured in years, not days.</text>
+  <text class="w" x="956" y="536">Where it breaks</text>
+  <text class="b" x="956" y="558">Ivy is a weed with no plan. A</text>
+  <text class="b" x="956" y="575">module without a stated purpose</text>
+  <text class="b" x="956" y="592">is the same, and pruning it is</text>
+  <text class="b" x="956" y="609">the only remedy.</text>
+
+  <text class="cap" x="60" y="640">Six holdfasts on this wall, and the right-hand drawing is the point: after a module is removed, the socket marks are the only honest record that it was ever bolted on.</text>
+  <text class="cap" x="60" y="662">The vine also explains why the plinth cannot be a plugin: you do not train ivy on a vine. Something has to be masonry.</text>
+</svg>

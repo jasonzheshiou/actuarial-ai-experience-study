@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="760" viewBox="0 0 1360 760" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:13px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#6b7889; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .m { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:10.5px; fill:#5b6b7f; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .pin { fill:#c9a25e; }
+      .top { fill:#e9eef3; stroke:#b8c4d2; stroke-width:1.2; }
+    </style>
+  </defs>
+  <rect width="1360" height="760" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">Variation AO — stack and play: one plate per module, one bus through all of them</text>
+  <text class="s" x="60" y="72">Every plate is the same size and the same 5 × 5 cm footprint, so the only thing that distinguishes a module is what it claims on the header.</text>
+
+  <g>
+    <rect x="452" y="150" width="26" height="470" fill="#39434f"/>
+    <g class="pin">
+      <rect x="456" y="176" width="4" height="440"/><rect x="463" y="176" width="4" height="440"/><rect x="470" y="176" width="4" height="440"/>
+    </g>
+    <text class="m" x="426" y="640">COM.BUS · 2×16 · the whole contract</text>
+  </g>
+
+  <g>
+    <path class="top" d="M 120 214 L 144 196 L 444 196 L 420 214 Z"/>
+    <rect x="120" y="214" width="300" height="48" rx="6" fill="#a33b3b" stroke-dasharray="7 5"/>
+    <text class="h" x="136" y="234">M6 · RECORD PLATE</text>
+    <text class="k" x="136" y="252" fill="#f2dcdc">claims record.* · plate not cast</text>
+
+    <path class="top" d="M 120 280 L 144 262 L 444 262 L 420 280 Z"/>
+    <rect x="120" y="280" width="300" height="48" rx="6" fill="#0f766e"/>
+    <text class="h" x="136" y="300">M7 · REPORT WRITER</text>
+    <text class="k" x="136" y="318" fill="#d3ece9">claims facts.in · doc.out · no figures</text>
+
+    <path class="top" d="M 120 346 L 144 328 L 444 328 L 420 346 Z"/>
+    <rect x="120" y="346" width="300" height="48" rx="6" fill="#4a5568"/>
+    <text class="h" x="136" y="366">M5 · ASK</text>
+    <text class="k" x="136" y="384" fill="#dde3ea">claims facts.in, answer.out · press-to-enable</text>
+
+    <path class="top" d="M 120 412 L 144 394 L 444 394 L 420 412 Z"/>
+    <rect x="120" y="412" width="300" height="48" rx="6" fill="#7a4fa3"/>
+    <text class="h" x="136" y="432">M4 · INSIGHT MODEL</text>
+    <text class="k" x="136" y="450" fill="#e7dcf1">claims findings.in, advice.out · five analysts</text>
+
+    <path class="top" d="M 120 478 L 144 460 L 444 460 L 420 478 Z"/>
+    <rect x="120" y="478" width="300" height="48" rx="6" fill="#b8761f"/>
+    <text class="h" x="136" y="498">M3 · STATISTICS</text>
+    <text class="k" x="136" y="516" fill="#f6e7cf">claims views.in, findings.out · 12 detectors</text>
+
+    <path class="top" d="M 120 544 L 144 526 L 444 526 L 420 544 Z"/>
+    <rect x="120" y="544" width="300" height="48" rx="6" fill="#1f7a5c"/>
+    <text class="h" x="136" y="564">M2 · CORE PLATE · THE SCREEN</text>
+    <rect x="352" y="552" width="52" height="30" rx="3" fill="#0f2b22"/>
+    <text class="k" x="136" y="582" fill="#d7ece4">claims views.out · the one definition of A/E</text>
+
+    <path class="top" d="M 120 610 L 144 592 L 444 592 L 420 610 Z"/>
+    <rect x="120" y="610" width="300" height="48" rx="6" fill="#2f6f8f"/>
+    <text class="h" x="136" y="630">M1 · BASE PLATE · POWER IN</text>
+    <text class="k" x="136" y="648" fill="#dbe9f2">claims frames.out · nothing wakes without it</text>
+  </g>
+
+  <text class="m" x="500" y="230">M6 · claims record.* — no such lines on this bus</text>
+  <text class="m" x="500" y="296">M7 · claims figures.in — the line was never wired</text>
+  <text class="m" x="500" y="362">M5 · facts.in · answer.out</text>
+  <text class="m" x="500" y="428">M4 · findings.in · advice.out</text>
+  <text class="m" x="500" y="494">M3 · views.in · findings.out</text>
+  <text class="m" x="500" y="560">M2 · views.out · the screen</text>
+  <text class="m" x="500" y="626">M1 · frames.out · the bundle</text>
+
+  <text class="p2" x="60" y="700">SIGNAL ORDER ON A STACK · it can only travel up, so a plate can only use what is already made below it</text>
+
+  <rect class="p" x="940" y="104" width="360" height="552" rx="10"/>
+  <text class="p2" x="956" y="132">Why a stack beats a web of wires</text>
+  <text class="b" x="956" y="154">A stack has no routing to design:</text>
+  <text class="b" x="956" y="171">every plate sees the same bus and</text>
+  <text class="b" x="956" y="188">the order of the stack is the only</text> <text class="b" x="956" y="205">architecture left to argue about.</text>
+  <text class="b" x="956" y="222">That is exactly a store of named</text>
+  <text class="b" x="956" y="239">frames: nobody cables to anybody,</text>
+  <text class="b" x="956" y="256">everyone reads the same names.</text>
+  <text class="g" x="956" y="286">The rule the sticker teaches</text>
+  <text class="b" x="956" y="308">An M5 module prints the pins it</text>
+  <text class="b" x="956" y="325">takes, like a label reading G13:</text>
+  <text class="b" x="956" y="342">RST. Two plates claiming one pin</text>
+  <text class="b" x="956" y="359">is a brownout, not a debate. Here</text>
+  <text class="b" x="956" y="376">that is one writer per name, and</text>
+  <text class="b" x="956" y="393">the engine already owns every</text>
+  <text class="b" x="956" y="410">name that decides a verdict.</text>
+  <text class="w" x="956" y="440">Two missing lines on this bus</text>
+  <text class="b" x="956" y="462">figures.in is on M7's label and</text>
+  <text class="b" x="956" y="479">not on the bus: the report ships</text>
+  <text class="b" x="956" y="496">without charts, and the label</text>
+  <text class="b" x="956" y="513">says so rather than inventing</text>
+  <text class="b" x="956" y="530">them at the reader's expense.</text>
+  <text class="b" x="956" y="553">record.* has no plate at all, and</text>
+  <text class="b" x="956" y="570">that single absent plate is the</text>
+  <text class="b" x="956" y="587">whole distance between a run and</text>
+  <text class="b" x="956" y="604">a history: everything called RAG</text>
+  <text class="b" x="956" y="621">stacks on top of that one plate.</text>
+
+  <text class="cap" x="60" y="730">Stack bottom to top: intake powers the bus, the core plate defines A/E and draws the screen, and memory would sit on top of everything, reading all of it.</text>
+</svg>

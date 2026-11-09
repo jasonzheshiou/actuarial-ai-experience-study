@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="760" viewBox="0 0 1360 760" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/></marker>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:12px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:10.5px; fill:#6b7889; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .m { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:10.5px; fill:#5b6b7f; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .foil { stroke:#a3865a; stroke-width:1.2; }
+      .cell { stroke:#2b4a6b; stroke-width:1.2; }
+    </style>
+  </defs>
+  <rect width="1360" height="760" fill="#0e1520"/>
+
+  <text x="60" y="46" font-size="22" font-weight="700" fill="#eaf0f6">Variation AM — a spacecraft: a bus that must survive every instrument</text>
+  <text x="60" y="72" font-size="13.5" fill="#93a5b8">A bus carries power, pointing and a clock. Instruments bolt to a deck with a written interface document, and the mission survives losing any single one of them.</text>
+
+  <rect x="170" y="300" width="470" height="200" rx="10" fill="#c9a25e" stroke="#8f7440" stroke-width="2"/>
+  <g class="foil"><path d="M 210 300 V 500"/><path d="M 250 300 V 500"/><path d="M 290 300 V 500"/><path d="M 330 300 V 500"/><path d="M 370 300 V 500"/><path d="M 410 300 V 500"/><path d="M 450 300 V 500"/><path d="M 490 300 V 500"/><path d="M 530 300 V 500"/><path d="M 570 300 V 500"/><path d="M 170 350 H 640"/><path d="M 170 400 H 640"/><path d="M 170 450 H 640"/></g>
+  <text x="186" y="330" font-size="13" font-weight="700" fill="#2a2110">BUS · CORE · M1 + M2</text>
+  <text x="186" y="352" font-size="10.5" fill="#4a3a1a">power · pointing · the one clock · the one definition of exposure</text>
+  <text x="186" y="470" font-size="10.5" fill="#4a3a1a">every instrument is measured against the bus</text>
+
+  <rect x="170" y="264" width="470" height="30" fill="#4b5b6b"/>
+  <text class="m" x="186" y="284" fill="#c8d3e0">PAYLOAD DECK · the rails are the interface</text>
+
+  <g>
+    <rect x="180" y="180" width="110" height="76" rx="8" fill="#b8761f"/>
+    <text class="h" x="190" y="206">M3</text><text class="k" x="190" y="224" fill="#f6e7cf">statistics</text><text class="m" x="190" y="242" fill="#f6e7cf">ICD-1</text>
+    <rect x="300" y="180" width="110" height="76" rx="8" fill="#7a4fa3"/>
+    <text class="h" x="310" y="206">M4</text><text class="k" x="310" y="224" fill="#e7dcf1">language</text><text class="m" x="310" y="242" fill="#e7dcf1">ICD-2</text>
+    <rect x="420" y="180" width="100" height="76" rx="8" fill="#4a5568"/>
+    <text class="h" x="430" y="206">M5</text><text class="k" x="430" y="224" fill="#dde3ea">ask</text><text class="m" x="430" y="242" fill="#dde3ea">ICD-3</text>
+    <rect x="530" y="180" width="100" height="76" rx="8" fill="#0f766e"/>
+    <text class="h" x="540" y="206">M7</text><text class="k" x="540" y="224" fill="#d3ece9">document</text><text class="m" x="540" y="242" fill="#d3ece9">ICD-4</text>
+  </g>
+  <rect x="660" y="180" width="120" height="76" rx="8" fill="none" stroke="#a33b3b" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="670" y="206" font-size="12" font-weight="700" fill="#e39a9a">M6 · no rail</text>
+  <text x="670" y="224" font-size="10.5" fill="#e39a9a">rail kept,</text>
+  <text x="670" y="238" font-size="10.5" fill="#e39a9a">not built</text>
+
+  <rect x="60" y="340" width="100" height="120" fill="#1d3350" stroke="#3d5f8c" stroke-width="2"/>
+  <g class="cell"><path d="M 85 340 V 460"/><path d="M 110 340 V 460"/><path d="M 135 340 V 460"/><path d="M 60 370 H 160"/><path d="M 60 400 H 160"/><path d="M 60 430 H 160"/></g>
+  <rect x="160" y="392" width="12" height="16" fill="#8fa0b4"/>
+  <rect x="648" y="340" width="100" height="120" fill="#1d3350" stroke="#3d5f8c" stroke-width="2"/>
+  <g class="cell"><path d="M 673 340 V 460"/><path d="M 698 340 V 460"/><path d="M 723 340 V 460"/><path d="M 648 370 H 748"/><path d="M 648 400 H 748"/><path d="M 648 430 H 748"/></g>
+  <rect x="636" y="392" width="12" height="16" fill="#8fa0b4"/>
+  <text class="m" x="60" y="480" fill="#93a5b8">arrays · the budget</text>
+  <text class="m" x="648" y="480" fill="#93a5b8">11.5 s a book, on click</text>
+
+  <ellipse cx="405" cy="530" rx="70" ry="26" fill="#4b5b6b"/>
+  <rect x="395" y="500" width="20" height="30" fill="#4b5b6b"/>
+  <text class="m" x="336" y="576" fill="#93a5b8">high-gain antenna · the one way anything leaves the spacecraft: the page</text>
+
+  <text x="60" y="616" font-size="12" font-weight="700" fill="#eaf0f6">MISSION PHASES · a payload may be silenced at any point without ending the mission</text>
+  <g>
+    <rect x="60" y="630" width="180" height="44" rx="8" fill="#16202e" stroke="#2f4055"/><text class="b" x="74" y="658" fill="#c8d3e0">integrate · load</text>
+    <rect x="272" y="630" width="180" height="44" rx="8" fill="#16202e" stroke="#2f4055"/><text class="b" x="286" y="658" fill="#c8d3e0">launch · run the engine</text>
+    <rect x="484" y="630" width="180" height="44" rx="8" fill="#16202e" stroke="#2f4055"/><text class="b" x="498" y="658" fill="#c8d3e0">deploy · publish findings</text>
+    <rect x="696" y="630" width="204" height="44" rx="8" fill="#16202e" stroke="#2f4055"/><text class="b" x="710" y="658" fill="#c8d3e0">operate · a reader asks</text>
+  </g>
+  <g stroke="#5b6b7f" stroke-width="2">
+    <path d="M 240 652 H 270" marker-end="url(#a)"/><path d="M 452 652 H 482" marker-end="url(#a)"/><path d="M 664 652 H 694" marker-end="url(#a)"/>
+  </g>
+
+  <rect x="940" y="100" width="360" height="520" rx="10" fill="#16202e" stroke="#2f4055" stroke-width="1.3"/>
+  <text x="956" y="128" font-size="12" font-weight="700" fill="#eaf0f6">An instrument is separate because of the ICD</text>
+  <text x="956" y="150" font-size="12.5" fill="#c8d3e0">A written document fixes the</text>
+  <text x="956" y="167" font-size="12.5" fill="#c8d3e0">mechanical, the electrical and the</text>
+  <text x="956" y="184" font-size="12.5" fill="#c8d3e0">data contract before anything is</text>
+  <text x="956" y="201" font-size="12.5" fill="#c8d3e0">machined. Here the ICD is the</text>
+  <text x="956" y="218" font-size="12.5" fill="#c8d3e0">shape of a finding: what fields</text>
+  <text x="956" y="235" font-size="12.5" fill="#c8d3e0">exist, and what each one means.</text>
+  <text x="956" y="264" font-size="12" font-weight="700" fill="#7fd6a8">Survivability, the useful part</text>
+  <text x="956" y="286" font-size="12.5" fill="#c8d3e0">Every instrument can go silent</text>
+  <text x="956" y="303" font-size="12.5" fill="#c8d3e0">and the bus flies on. That is the</text>
+  <text x="956" y="320" font-size="12.5" fill="#c8d3e0">rule behind a detector that fails</text>
+  <text x="956" y="337" font-size="12.5" fill="#c8d3e0">into an error row while the rest</text>
+  <text x="956" y="354" font-size="12.5" fill="#c8d3e0">of the run still publishes: no</text>
+  <text x="956" y="371" font-size="12.5" fill="#c8d3e0">instrument is allowed to ground</text>
+  <text x="956" y="388" font-size="12.5" fill="#c8d3e0">the whole mission.</text>
+  <text x="956" y="416" font-size="12" font-weight="700" fill="#e39a9a">The unbuilt instrument</text>
+  <text x="956" y="438" font-size="12.5" fill="#c8d3e0">M6 is kept a deck position, a</text>
+  <text x="956" y="455" font-size="12.5" fill="#c8d3e0">harness and a slot in the power</text>
+  <text x="956" y="472" font-size="12.5" fill="#c8d3e0">budget, and is not on the launch</text>
+  <text x="956" y="489" font-size="12.5" fill="#c8d3e0">manifest. Every other instrument</text>
+  <text x="956" y="506" font-size="12.5" fill="#c8d3e0">is built as though it will one day</text>
+  <text x="956" y="523" font-size="12.5" fill="#c8d3e0">be there: that is what reserving</text>
+  <text x="956" y="540" font-size="12.5" fill="#c8d3e0">a rail actually costs, and it is</text>
+  <text x="956" y="557" font-size="12.5" fill="#c8d3e0">cheap compared with re-drilling</text>
+  <text x="956" y="574" font-size="12.5" fill="#c8d3e0">the deck later.</text>
+  <text x="956" y="600" font-size="12" font-weight="700" fill="#e39a9a">Cost</text>
+
+  <text x="60" y="712" font-size="13" fill="#7f93a8" font-style="italic">The bus never learns what an instrument found. It only keeps power, pointing and time honest — which is precisely the plinth's job.</text>
+</svg>

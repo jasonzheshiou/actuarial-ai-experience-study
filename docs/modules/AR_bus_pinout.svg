@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="760" viewBox="0 0 1360 760" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:12.5px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#6b7889; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .m { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:11px; fill:#39434f; }
+      .hd { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:10.5px; fill:#8fa0b4; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .row { fill:#fff; stroke:#dbe3ec; stroke-width:1.2; }
+      .pinbar { stroke-width:10; stroke-linecap="round"; }
+    </style>
+  </defs>
+  <rect width="1360" height="760" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">Variation AR — the pin map: every name on the bus has exactly one writer</text>
+  <text class="s" x="60" y="72">A modular board dies of pin conflicts, not of bad ideas. The bus pinout is the datasheet, and a name with two writers is a silent bug wearing a feature's clothes.</text>
+
+  <g>
+    <text class="hd" x="80" y="152">PIN</text><text class="hd" x="130" y="152">NAME ON THE BUS</text><text class="hd" x="400" y="152">WRITER · one</text><text class="hd" x="600" y="152">READERS</text><text class="hd" x="800" y="152">STATE</text>
+    <line x1="80" y1="160" x2="900" y2="160" stroke="#c7d2de" stroke-width="1.4"/>
+
+    <g>
+      <rect class="row" x="80" y="166" width="820" height="38" rx="4"/>
+      <text class="m" x="88" y="190">X1</text><text class="m" x="130" y="190">claims · exposure · benchmarks · bundle</text>
+      <text class="m" x="400" y="190">M1 loaders · 4 of them</text><text class="m" x="600" y="190">M2 · M3</text><text class="g" x="800" y="190">ok</text>
+    </g>
+    <g>
+      <rect class="row" x="80" y="208" width="820" height="38" rx="4"/>
+      <text class="m" x="88" y="232">X2</text><text class="m" x="130" y="232">ae_by_factor_year · the one A/E</text>
+      <text class="m" x="400" y="232">M2 transform_00</text><text class="m" x="600" y="232">M3 · screen · M7</text><text class="g" x="800" y="232">ok</text>
+    </g>
+    <g>
+      <rect class="row" x="80" y="250" width="820" height="38" rx="4"/>
+      <text class="m" x="88" y="274">X3</text><text class="m" x="130" y="274">termination · recovery · assumption</text>
+      <text class="m" x="400" y="274">M2 transforms</text><text class="m" x="600" y="274">screen</text><text class="g" x="800" y="274">ok</text>
+    </g>
+    <g>
+      <rect class="row" x="80" y="292" width="820" height="38" rx="4" stroke="#b8761f"/>
+      <text class="m" x="88" y="316">X4</text><text class="m" x="130" y="316">findings · refutations · nulls</text>
+      <text class="m" x="400" y="316">M3 engine only</text><text class="m" x="600" y="316">M4 · M7 · screen</text><text class="g" x="800" y="316">ok</text>
+    </g>
+    <g>
+      <rect class="row" x="80" y="334" width="820" height="38" rx="4"/>
+      <text class="m" x="88" y="358">X5</text><text class="m" x="130" y="358">advice text · five analysts</text>
+      <text class="m" x="400" y="358">M4 slide 06</text><text class="m" x="600" y="358">M7 · screen</text><text class="g" x="800" y="358">ok</text>
+    </g>
+    <g>
+      <rect class="row" x="80" y="376" width="820" height="38" rx="4"/>
+      <text class="m" x="88" y="400">X6</text><text class="m" x="130" y="400">facts retrieved for a question</text>
+      <text class="m" x="400" y="400">M5 retriever</text><text class="m" x="600" y="400">M5 answer</text><text class="g" x="800" y="400">ok</text>
+    </g>
+    <g>
+      <rect class="row" x="80" y="418" width="820" height="38" rx="4" stroke="#a33b3b" stroke-dasharray="6 4"/>
+      <text class="m" x="88" y="442">X7</text><text class="m" x="130" y="442">figures · stored charts</text>
+      <text class="m" x="400" y="442">nobody drives this line</text><text class="m" x="600" y="442">M7 wants it</text><text class="w" x="800" y="442">dead pin</text>
+    </g>
+    <g>
+      <rect class="row" x="80" y="460" width="820" height="38" rx="4" stroke="#a33b3b" stroke-dasharray="6 4"/>
+      <text class="m" x="88" y="484">X8</text><text class="m" x="130" y="484">record · runs · chats · history</text>
+      <text class="m" x="400" y="484">nobody drives this line</text><text class="m" x="600" y="484">nobody</text><text class="w" x="800" y="484">dead pin</text>
+    </g>
+
+    <g class="pinbar">
+      <path stroke="#1f7a5c" d="M 96 130 H 176"/><path stroke="#1f7a5c" d="M 190 130 H 300"/>
+      <path stroke="#1f7a5c" d="M 314 130 H 400"/><path stroke="#b8761f" d="M 414 130 H 520"/>
+      <path stroke="#7a4fa3" d="M 534 130 H 620"/><path stroke="#4a5568" d="M 634 130 H 700"/>
+      <path stroke="#c58f8f" d="M 714 130 H 760"/><path stroke="#c58f8f" d="M 774 130 H 820"/>
+    </g>
+    <text class="hd" x="80" y="118">THE HEADER · one colour per driver · grey with red hatch means wired, never driven</text>
+  </g>
+
+  <g>
+    <rect class="p" x="80" y="516" width="820" height="112" rx="10" stroke="#a33b3b"/>
+    <text class="w" x="96" y="542">The bug this table exists to prevent · imagine X2 with two writers</text>
+    <text class="b" x="96" y="564">If a slide were allowed to write ae_by_factor_year as well as the transform, whichever ran last would win, the</text>
+    <text class="b" x="96" y="581">screen would look plausible, and the statistics plate would grade a number nobody agreed to. One writer per</text>
+    <text class="b" x="96" y="598">name is not tidiness: it is the only way a swap can be safe and a result can be reproduced a year later.</text>
+  </g>
+
+  <rect class="p" x="940" y="104" width="360" height="564" rx="10"/>
+  <text class="p2" x="956" y="132">A bus is a datasheet or a rumour</text>
+  <text class="b" x="956" y="154">Eight pins, eight names, one</text>
+  <text class="b" x="956" y="171">driver each. Write the table</text>
+  <text class="b" x="956" y="188">down and a stranger can fit a</text>
+  <text class="b" x="956" y="205">plate without asking anyone;</text>
+  <text class="b" x="956" y="222">keep it in somebody's head and</text>
+  <text class="b" x="956" y="239">the system has one maintainer</text>
+  <text class="b" x="956" y="256">and no future.</text>
+  <text class="g" x="956" y="286">Dead pins are honest</text>
+  <text class="b" x="956" y="308">X7 and X8 are wired on the</text>
+  <text class="b" x="956" y="325">schematic and driven by nobody.</text>
+  <text class="b" x="956" y="342">That is the truthful state of the</text>
+  <text class="b" x="956" y="359">figures line and the record line:</text>
+  <text class="b" x="956" y="376">not absent, not pretend, just</text>
+  <text class="b" x="956" y="393">unconnected, and printed as such.</text>
+  <text class="w" x="956" y="422">Why it decides the roadmap</text>
+  <text class="b" x="956" y="444">Two features are blocked on</text>
+  <text class="b" x="956" y="461">dead pins, not on ideas: the</text>
+  <text class="b" x="956" y="478">report cannot pull the graphs it</text>
+  <text class="b" x="956" y="495">was asked to write, and nothing</text>
+  <text class="b" x="956" y="512">can be remembered between runs.</text>
+  <text class="b" x="956" y="529">Drive X7 and X8 and the record</text>
+  <text class="b" x="956" y="546">plate, the audit trail and every</text>
+  <text class="b" x="956" y="563">claim about RAG become real.</text>
+  <text class="w" x="956" y="588">Cost</text>
+  <text class="b" x="956" y="610">A pinout is paperwork forever:</text>
+  <text class="b" x="956" y="627">a name once published can never</text>
+  <text class="b" x="956" y="644">mean something else again.</text>
+
+  <text class="cap" x="60" y="666">Reading the table is the whole onboarding: a new module can only ever ask for a pin that exists, and can never take one already driven.</text>
+  <text class="cap" x="60" y="690">Where a module needs a new pin, that is a board revision — a conversation about the contract, not a quiet edit inside one file.</text>
+</svg>

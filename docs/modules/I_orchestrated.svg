@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="728" viewBox="0 0 1360 728" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7a4fa3"/></marker>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .h { font-size:13.5px; font-weight:700; fill:#fff; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#6b7889; }
+      .id { font-size:11px; font-weight:700; fill:#fff; opacity:.85; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+    </style>
+  </defs>
+  <rect width="1360" height="728" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">Variation I — an orchestrator wakes the modules, and the model may ask</text>
+  <text class="s" x="60" y="72">The only arrangement where anything happens without a click, and the only one where the insight model can go looking for something.</text>
+
+  <rect x="480" y="104" width="400" height="92" rx="11" fill="#1b2430"/>
+  <text class="h" x="500" y="132" font-size="14">M0 — orchestrator</text>
+  <text class="k" x="500" y="154" fill="#c8d3e0">runs what is due, on load, on schedule, on demand</text>
+  <text class="k" x="500" y="170" fill="#c8d3e0">knows which outputs are stale and what must rerun</text>
+  <text class="k" x="500" y="186" fill="#9fb0c4">spends a budget: model calls are rationed</text>
+
+  <rect x="920" y="104" width="380" height="92" rx="11" fill="#fff" stroke="#c7d2de" stroke-width="1.3"/>
+  <text class="b" x="936" y="130"><tspan font-weight="700" fill="#1b2430">What is due</tspan></text>
+  <text class="k" x="936" y="152">a new bundle arrived · findings older than the data</text>
+  <text class="k" x="936" y="168">a line that moved since the last run · a report due</text>
+  <text class="k" x="936" y="184">a question the chat could not answer last time</text>
+
+  <rect x="70" y="244" width="200" height="86" rx="9" fill="#2f6f8f"/>
+  <text class="id" x="84" y="266">M1</text><text class="h" x="84" y="286">Intake</text>
+  <text class="k" x="84" y="306" fill="#dbe9f2">woken when a bundle changes</text>
+  <rect x="300" y="244" width="200" height="86" rx="9" fill="#1f7a5c"/>
+  <text class="id" x="314" y="266">M2</text><text class="h" x="314" y="286">A/E views</text>
+  <text class="k" x="314" y="306" fill="#d7ece4">re-cut when the window moves</text>
+  <rect x="530" y="244" width="200" height="86" rx="9" fill="#b8761f"/>
+  <text class="id" x="544" y="266">M3</text><text class="h" x="544" y="286">Inference</text>
+  <text class="k" x="544" y="306" fill="#f6e7cf">rerun when the views move</text>
+
+  <rect x="70" y="380" width="280" height="96" rx="9" fill="#a33b3b"/>
+  <text class="id" x="84" y="402">M6</text><text class="h" x="84" y="422">Memory and history</text>
+  <text class="k" x="84" y="442" fill="#f2dcdc">the orchestrator's own memory of what it</text>
+  <text class="k" x="84" y="457" fill="#f2dcdc">already looked at, and what changed</text>
+  <rect x="390" y="380" width="250" height="96" rx="9" fill="#7a4fa3"/>
+  <text class="id" x="404" y="402">M4</text><text class="h" x="404" y="422">Insight model</text>
+  <text class="k" x="404" y="442" fill="#e7dcf1">given read-only queries into M2/M3,</text>
+  <text class="k" x="404" y="457" fill="#e7dcf1">it can dig: "split that level by year"</text>
+  <rect x="680" y="380" width="220" height="96" rx="9" fill="#4a5568"/>
+  <text class="id" x="694" y="402">M5</text><text class="h" x="694" y="422">Chat</text>
+  <text class="k" x="694" y="442" fill="#dde3ea">same tools, same guard,</text>
+  <text class="k" x="694" y="457" fill="#dde3ea">but only while you are asking</text>
+  <rect x="940" y="380" width="220" height="96" rx="9" fill="#0f766e"/>
+  <text class="id" x="954" y="402">M7</text><text class="h" x="954" y="422">Reports</text>
+  <text class="k" x="954" y="442" fill="#d3ece9">assembles on a date,</text>
+  <text class="k" x="954" y="457" fill="#d3ece9">pulling stored figures</text>
+
+  <path d="M 560 196 V 216 H 170 V 242" stroke="#5b6b7f" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#a)" fill="none"/>
+  <path d="M 600 196 V 242" stroke="#5b6b7f" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#a)" fill="none"/>
+  <path d="M 700 196 V 242" stroke="#5b6b7f" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#a)" fill="none"/>
+  <path d="M 660 196 V 216 H 515 V 378" stroke="#5b6b7f" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#a)" fill="none"/>
+  <path d="M 750 196 V 216 H 1050 V 378" stroke="#5b6b7f" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#a)" fill="none"/>
+  <path d="M 210 330 V 356 H 630 V 378" stroke="#5b6b7f" stroke-width="1.5" marker-end="url(#a)" fill="none"/>
+  <path d="M 470 380 V 352 H 400 V 332" stroke="#7a4fa3" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#p)" fill="none"/>
+  <text class="k" x="408" y="348" fill="#7a4fa3">read-only query</text>
+
+  <rect class="p" x="60" y="516" width="1240" height="120" rx="10"/>
+  <text class="h" x="80" y="544" fill="#1b2430">Reading this arrangement</text>
+  <text class="b" x="80" y="568">Separation · Every module is still separable, and now they are also independently timed — which is what you asked for when you said the model should</text>
+  <text class="b" y="586" x="80">look at the data and find things. This is the only drawing here where that sentence is literally true.</text>
+  <text class="w" x="80" y="606">The cost · Three hard things at once: a tool that lets the model query data breaks the rule that every figure is one the screen published, so the guard has</text>
+  <text class="w" x="80" y="624">to grow to cover tool results; a scheduler makes cost non-deterministic; and a scheduled finding has no human choosing to look, so its bar must be higher.</text>
+
+  <text class="cap" x="60" y="666">Consensus check: if the model may ask questions of the data, what does it get to ask, and who checks a figure that arrived by tool rather than by table?</text>
+  <text class="cap" x="60" y="686">This is the arrangement to grow into, not to start in: M0 can be as small as "run the statistics when a bundle is new" and never gain model tools at all.</text>
+</svg>

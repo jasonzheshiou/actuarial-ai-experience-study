@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="712" viewBox="0 0 1360 712" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a33b3b"/></marker>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .h { font-size:14px; font-weight:700; fill:#fff; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11.5px; fill:#5b6b7f; }
+      .id { font-size:11px; font-weight:700; fill:#fff; opacity:.85; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+    </style>
+  </defs>
+  <rect width="1360" height="712" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">Variation E — the memory layer is the hub, and the models are its customers</text>
+  <text class="s" x="60" y="72">Your sixth module drawn as the centre of the system: everything writes into it, and M4, M5 and M7 answer by retrieving from it.</text>
+
+  <rect x="440" y="108" width="480" height="390" rx="12" fill="#a33b3b"/>
+  <text class="h" x="460" y="136" font-size="15">M6 — what the project knows</text>
+  <text class="k" x="460" y="154" fill="#f0d7d7">every item keeps the ids it came from, so any sentence traces back</text>
+
+  <rect x="460" y="164" width="440" height="66" rx="8" fill="#fff" opacity=".95"/>
+  <text class="b" x="474" y="188"><tspan font-weight="700" fill="#1b2430">Facts — the ledger of published figures</tspan></text>
+  <text class="k" x="474" y="206">A/E by line, year, factor and level, with intervals and the</text>
+  <text class="k" x="474" y="221">exposure basis each was computed on</text>
+
+  <rect x="460" y="238" width="440" height="66" rx="8" fill="#fff" opacity=".95"/>
+  <text class="b" x="474" y="262"><tspan font-weight="700" fill="#1b2430">Findings — what the statistics concluded</tspan></text>
+  <text class="k" x="474" y="280">test, statistic, interval, verdict, how many tests were run to</text>
+  <text class="k" x="474" y="295">find it, and what was withheld and why</text>
+
+  <rect x="460" y="312" width="440" height="66" rx="8" fill="#fff" opacity=".95"/>
+  <text class="b" x="474" y="336"><tspan font-weight="700" fill="#1b2430">Conversations and decisions</tspan></text>
+  <text class="k" x="474" y="354">questions asked, answers given, recommendations accepted</text>
+  <text class="k" x="474" y="369">or rejected, and by whom</text>
+
+  <rect x="460" y="386" width="440" height="66" rx="8" fill="#fff" opacity=".95"/>
+  <text class="b" x="474" y="410"><tspan font-weight="700" fill="#1b2430">Data history — what changed</tspan></text>
+  <text class="k" x="474" y="428">this book last quarter against this book now: new, persisting,</text>
+  <text class="k" x="474" y="443">resolved, and which figures moved to cause it</text>
+
+  <rect x="70" y="136" width="180" height="76" rx="9" fill="#2f6f8f"/>
+  <text class="id" x="84" y="158">M1</text><text class="h" x="84" y="178">Intake</text>
+  <text class="k" x="84" y="196" fill="#dbe9f2">publishes facts</text>
+  <rect x="70" y="240" width="180" height="76" rx="9" fill="#1f7a5c"/>
+  <text class="id" x="84" y="262">M2</text><text class="h" x="84" y="282">A/E views</text>
+  <text class="k" x="84" y="300" fill="#d7ece4">publishes views</text>
+  <rect x="70" y="344" width="180" height="76" rx="9" fill="#b8761f"/>
+  <text class="id" x="84" y="366">M3</text><text class="h" x="84" y="386">Inference</text>
+  <text class="k" x="84" y="404" fill="#f6e7cf">publishes findings</text>
+
+  <rect x="1030" y="136" width="240" height="76" rx="9" fill="#7a4fa3"/>
+  <text class="id" x="1044" y="158">M4</text><text class="h" x="1044" y="178">Insight model</text>
+  <text class="k" x="1044" y="196" fill="#e7dcf1">retrieves facts + findings</text>
+  <rect x="1030" y="240" width="240" height="76" rx="9" fill="#4a5568"/>
+  <text class="id" x="1044" y="262">M5</text><text class="h" x="1044" y="282">Chat model</text>
+  <text class="k" x="1044" y="300" fill="#dde3ea">retrieves all four shelves</text>
+  <rect x="1030" y="344" width="240" height="76" rx="9" fill="#0f766e"/>
+  <text class="id" x="1044" y="366">M7</text><text class="h" x="1044" y="386">Report writer</text>
+  <text class="k" x="1044" y="404" fill="#d3ece9">retrieves, cites, embeds figures</text>
+
+  <path d="M 250 174 H 438" stroke="#5b6b7f" stroke-width="1.8" marker-end="url(#a)" fill="none"/>
+  <path d="M 250 278 H 438" stroke="#5b6b7f" stroke-width="1.8" marker-end="url(#a)" fill="none"/>
+  <path d="M 250 382 H 438" stroke="#5b6b7f" stroke-width="1.8" marker-end="url(#a)" fill="none"/>
+  <path d="M 920 196 H 1028" stroke="#5b6b7f" stroke-width="1.8" marker-end="url(#a)" fill="none"/>
+  <path d="M 920 278 H 1028" stroke="#5b6b7f" stroke-width="1.8" marker-end="url(#a)" fill="none"/>
+  <path d="M 920 382 H 1028" stroke="#5b6b7f" stroke-width="1.8" marker-end="url(#a)" fill="none"/>
+  <path d="M 1150 136 V 96 H 700 V 106" stroke="#a33b3b" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#r)" fill="none"/>
+
+  <rect class="p" x="60" y="520" width="1240" height="112" rx="10"/>
+  <text class="h" x="80" y="548" fill="#1b2430">Reading this arrangement</text>
+  <text class="b" x="80" y="572">Separation · The models are the most disposable parts of the system, which is exactly what you want: M4 and M5 are retrievers with a voice, and swapping the</text>
+  <text class="b" x="80" y="590">model changes prose only. This is the arrangement that makes your fourth and fifth modules genuinely separate rather than two modes of one thing.</text>
+  <text class="w" x="80" y="610">The cost · Retrieval becomes the product, and retrieval is a discipline of its own: what gets indexed, at what grain, and what counts as a citation.</text>
+  <text class="w" x="80" y="628">A wrong answer here is rarely the model's fault, which makes it harder to debug than the version where the statistics do the arguing.</text>
+
+  <text class="cap" x="60" y="666">Consensus check: this only works if M3's findings are trustworthy enough to be the thing retrieved — which is what the statistical layer's measurement is for.</text>
+</svg>

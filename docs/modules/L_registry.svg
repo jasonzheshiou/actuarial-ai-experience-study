@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="740" viewBox="0 0 1360 740" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/></marker>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .h { font-size:13.5px; font-weight:700; fill:#fff; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#6b7889; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .id { font-size:11px; font-weight:700; fill:#fff; opacity:.85; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .rg { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:11px; fill:#39434f; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+    </style>
+  </defs>
+  <rect width="1360" height="740" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">Variation L — a registry, so a bolt-on announces itself</text>
+  <text class="s" x="60" y="72">The foundation starts blind and asks the folder what is there. Each module states what it needs and what it gives; the foundation decides what can run.</text>
+
+  <rect class="p" x="60" y="120" width="390" height="220" rx="10"/>
+  <text class="p2" x="76" y="146">the registry, as printed at boot</text>
+  <text class="rg" x="76" y="172">m3.statistics   v7 ACTIVE  needs ae_by_factor_year</text>
+  <text class="rg" x="76" y="192">m4.analysts     v3 ACTIVE  needs findings</text>
+  <text class="rg" x="76" y="212">m5.chat         v2 ACTIVE  needs facts</text>
+  <text class="rg" x="76" y="232">m7.reports      v4 DEGRADED needs artifacts</text>
+  <text class="rg" x="76" y="252">m6.memory       —  ABSENT  needs a persistent store</text>
+  <line x1="76" y1="272" x2="434" y2="272" stroke="#e2e8ef" stroke-width="1.3"/>
+  <text class="k" x="76" y="294">An absent module is printed, not hidden, and the</text>
+  <text class="k" x="76" y="310">screen says which capability you are missing and</text>
+  <text class="k" x="76" y="326">why — the same rule the model ledger already follows.</text>
+
+  <rect class="p" x="60" y="356" width="390" height="82" rx="10"/>
+  <text class="p2" x="76" y="382">what resolution decides</text>
+  <text class="b" x="76" y="404">run · run without a sub-capability · refuse to load</text>
+  <text class="b" x="76" y="422">a module whose needs cannot be met, with a reason</text>
+
+  <rect x="490" y="120" width="240" height="96" rx="9" fill="#b8761f"/>
+  <text class="id" x="504" y="142">M3 declares</text>
+  <text class="k" x="504" y="162" fill="#f6e7cf">provides findings and nulls</text>
+  <text class="k" x="504" y="178" fill="#f6e7cf">requires ae_by_factor_year</text>
+  <text class="k" x="504" y="194" fill="#f6e7cf">budget 30 s · may write nothing</text>
+  <rect x="490" y="232" width="240" height="96" rx="9" fill="#a33b3b"/>
+  <text class="id" x="504" y="254">M6 declares</text>
+  <text class="k" x="504" y="274" fill="#f2dcdc">provides retrieval, history, audit</text>
+  <text class="k" x="504" y="290" fill="#f2dcdc">requires a store that outlives</text>
+  <text class="k" x="504" y="306" fill="#f2dcdc">the process · today: unsatisfiable</text>
+  <rect x="490" y="344" width="240" height="96" rx="9" fill="#0f766e"/>
+  <text class="id" x="504" y="366">M7 declares</text>
+  <text class="k" x="504" y="386" fill="#d3ece9">provides a report document</text>
+  <text class="k" x="504" y="402" fill="#d3ece9">requires facts + stored figures</text>
+  <text class="k" x="504" y="418" fill="#d3ece9">today: runs, figures omitted</text>
+
+  <path d="M 450 230 H 488" stroke="#5b6b7f" stroke-width="1.6" marker-end="url(#a)" fill="none"/>
+  <path d="M 450 300 H 488" stroke="#5b6b7f" stroke-width="1.6" marker-end="url(#a)" fill="none"/>
+  <path d="M 450 400 H 488" stroke="#5b6b7f" stroke-width="1.6" marker-end="url(#a)" fill="none"/>
+  <path d="M 730 168 H 830 V 240 H 930 V 440" stroke="#8795a8" stroke-width="1.5" fill="none" stroke-dasharray="5 5"/>
+
+  <rect x="60" y="458" width="920" height="140" rx="10" fill="#1b2430"/>
+  <text class="h" x="80" y="486" font-size="15">FOUNDATION · publishes what it has, asks for nothing</text>
+  <rect x="80" y="500" width="300" height="76" rx="8" fill="#2f6f8f"/>
+  <text class="id" x="94" y="522">M1</text><text class="h" x="94" y="542">Intake &amp; transform</text>
+  <text class="k" x="94" y="560" fill="#dbe9f2">publishes frames</text>
+  <rect x="410" y="500" width="300" height="76" rx="8" fill="#1f7a5c"/>
+  <text class="id" x="424" y="522">M2</text><text class="h" x="424" y="542">A/E views &amp; figures</text>
+  <text class="k" x="424" y="560" fill="#d7ece4">publishes views, on a stated basis</text>
+  <rect x="740" y="500" width="220" height="76" rx="8" fill="#42505f"/>
+  <text class="h" x="754" y="522">published catalogue</text>
+  <text class="k" x="754" y="542" fill="#c8d3e0">the list of names a plugin</text>
+  <text class="k" x="754" y="558" fill="#c8d3e0">may ask for, with versions</text>
+
+  <rect class="p" x="1000" y="120" width="300" height="478" rx="10"/>
+  <text class="p2" x="1016" y="148">Separation</text>
+  <text class="b" x="1016" y="170">The strongest kind of bolt-on:</text>
+  <text class="b" x="1016" y="187">the foundation cannot see a</text>
+  <text class="b" x="1016" y="204">module that is not registered,</text>
+  <text class="b" x="1016" y="221">so a module cannot be half-</text>
+  <text class="b" x="1016" y="238">attached by accident.</text>
+  <text class="g" x="1016" y="268">Built over time</text>
+  <text class="b" x="1016" y="290">The registry is the roadmap.</text>
+  <text class="b" x="1016" y="307">A module becomes real by</text>
+  <text class="b" x="1016" y="324">declaring a need the founda-</text>
+  <text class="b" x="1016" y="341">tion cannot meet yet — M6's</text>
+  <text class="b" x="1016" y="358">line already reads ABSENT,</text>
+  <text class="b" x="1016" y="375">which is an honest backlog.</text>
+  <text class="w" x="1016" y="404">Cost</text>
+  <text class="b" x="1016" y="426">Declarations are bureaucracy</text>
+  <text class="b" x="1016" y="443">that must be maintained, and</text>
+  <text class="b" x="1016" y="460">a stale "ACTIVE" line is worse</text>
+  <text class="b" x="1016" y="477">than no line. Resolution has</text>
+  <text class="b" x="1016" y="494">to be computed at boot from</text>
+  <text class="b" x="1016" y="511">the catalogue, never typed</text>
+  <text class="b" x="1016" y="528">into a config file.</text>
+
+  <text class="cap" x="60" y="630">This is K plus the missing machinery: K says what a socket is, L says how the foundation knows a plug was inserted, and how it notices a plug is missing.</text>
+  <text class="cap" x="60" y="650">The code already discovers by folder and already records per-detector failures; what it does not do is print a refusal with a reason before anything runs.</text>
+</svg>

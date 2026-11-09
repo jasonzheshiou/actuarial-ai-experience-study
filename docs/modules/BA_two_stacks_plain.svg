@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="760" viewBox="0 0 1360 760" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:13px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#6b7889; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .m { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:10.5px; fill:#5b6b7f; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .top { fill:#e9eef3; stroke:#b8c4d2; stroke-width:1.2; }
+    </style>
+  </defs>
+  <rect width="1360" height="760" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">Two stacks: what happens every time, and what only happens when you ask</text>
+  <text class="s" x="60" y="72">The left stack is the part you can rely on and sign your name to. The right stack is judgement, it costs minutes, and it is only allowed to talk about what the left stack found.</text>
+
+  <g>
+    <text class="g" x="70" y="130" font-size="14">RUNS ITSELF · about 12 seconds · the same answer every time</text>
+    <path class="top" d="M 70 148 L 88 134 L 408 134 L 390 148 Z"/><rect x="70" y="148" width="320" height="66" rx="6" fill="#b8761f"/>
+    <text class="h" x="86" y="174">WHAT LOOKS UNEXPECTED</text>
+    <text class="k" x="86" y="192" fill="#f6e7cf">12 checks · each with its evidence</text>
+    <text class="k" x="86" y="206" fill="#f6e7cf">shown beside it · 11.5 s</text>
+
+    <path class="top" d="M 70 226 L 88 212 L 408 212 L 390 226 Z"/><rect x="70" y="226" width="320" height="66" rx="6" fill="#1f7a5c"/>
+    <text class="h" x="86" y="252">THE A/E ANALYSIS</text>
+    <text class="k" x="86" y="270" fill="#d7ece4">four views of one set of figures</text>
+    <text class="k" x="86" y="284" fill="#d7ece4">drawn on screen, then discarded</text>
+
+    <path class="top" d="M 70 304 L 88 290 L 408 290 L 390 304 Z"/><rect x="70" y="304" width="320" height="66" rx="6" fill="#2f6f8f"/>
+    <text class="h" x="86" y="330">THE DATA</text>
+    <text class="k" x="86" y="348" fill="#dbe9f2">claims · exposure · benchmarks</text>
+    <text class="k" x="86" y="362" fill="#dbe9f2">lined up on one basis · 0.4 s</text>
+    <text class="m" x="70" y="392">nothing here waits for a person · deterministic · repeatable</text>
+  </g>
+
+  <g>
+    <text class="w" x="450" y="130" font-size="14">ONLY WHEN YOU PRESS IT · minutes, not seconds</text>
+    <path class="top" d="M 450 148 L 468 134 L 788 134 L 770 148 Z"/><rect x="450" y="148" width="320" height="66" rx="6" fill="#0f766e"/>
+    <text class="h" x="466" y="174">THE REPORT</text>
+    <text class="k" x="466" y="192" fill="#d3ece9">six sections, built from what is</text>
+    <text class="k" x="466" y="206" fill="#d3ece9">already on screen · no charts yet</text>
+
+    <path class="top" d="M 450 226 L 468 212 L 788 212 L 770 226 Z"/><rect x="450" y="226" width="320" height="66" rx="6" fill="#4a5568"/>
+    <text class="h" x="466" y="252">ASK THE DATA</text>
+    <text class="k" x="466" y="270" fill="#dde3ea">about 8 s a question · the thread</text>
+    <text class="k" x="466" y="284" fill="#dde3ea">is forgotten when you close it</text>
+
+    <path class="top" d="M 450 304 L 468 290 L 788 290 L 770 304 Z"/><rect x="450" y="304" width="320" height="66" rx="6" fill="#7a4fa3"/>
+    <text class="h" x="466" y="330">WHAT IT MIGHT MEAN</text>
+    <text class="k" x="466" y="348" fill="#e7dcf1">five plain-English notes · about</text>
+    <text class="k" x="466" y="362" fill="#e7dcf1">2.5 minutes · reads the findings</text>
+    <text class="m" x="450" y="392">each one names its writer, its wording version and its date</text>
+  </g>
+
+  <g>
+    <path d="M 70 424 L 88 410 L 788 410 L 770 424 Z" fill="#f6e3e3" stroke="#a33b3b" stroke-dasharray="6 5"/>
+    <rect x="70" y="424" width="700" height="58" rx="6" fill="#fbe9e9" stroke="#a33b3b" stroke-dasharray="7 5"/>
+    <text class="h" x="86" y="450" fill="#a33b3b">MISSING FROM BOTH STACKS · RECORDS OF PAST REVIEWS</text>
+    <text class="k" x="86" y="468" fill="#a33b3b">what was run · what was concluded · what was asked · what the figures said then — none of it is kept</text>
+  </g>
+
+  <g>
+    <rect class="p" x="70" y="506" width="320" height="172" rx="10"/>
+    <text class="p2" x="86" y="532">The line between them</text>
+    <text class="b" x="86" y="554">The right stack may only</text>
+    <text class="b" x="86" y="571">discuss what the left stack</text>
+    <text class="b" x="86" y="588">found. It never reads the</text>
+    <text class="b" x="86" y="605">claims rows, never recomputes</text>
+    <text class="b" x="86" y="622">a ratio, and every note says</text>
+    <text class="b" x="86" y="639">which finding it is talking</text>
+    <text class="b" x="86" y="656">about, so it can be checked.</text>
+    <rect class="p" x="450" y="506" width="320" height="172" rx="10"/>
+    <text class="p2" x="466" y="532">Why split them at all</text>
+    <text class="b" x="466" y="554">Because they are trusted</text>
+    <text class="b" x="466" y="571">differently. The left stack is</text>
+    <text class="b" x="466" y="588">auditable and reproducible;</text>
+    <text class="b" x="466" y="605">the right stack is an opinion</text>
+    <text class="b" x="466" y="622">with a date on it. Keeping</text>
+    <text class="b" x="466" y="639">them apart is what makes the</text>
+    <text class="b" x="466" y="656">opinion safe to publish.</text>
+  </g>
+
+  <rect class="p" x="940" y="104" width="360" height="580" rx="10"/>
+  <text class="p2" x="956" y="132">How to read the costs</text>
+  <text class="b" x="956" y="154">Twelve seconds is the price</text>
+  <text class="b" x="956" y="171">of looking at a book of experi-</text>
+  <text class="b" x="956" y="188">ence properly, every time, and</text>
+  <text class="b" x="956" y="205">it is charged automatically. The</text>
+  <text class="b" x="956" y="222">two and a half minutes is the</text>
+  <text class="b" x="956" y="239">price of prose, and you choose</text>
+  <text class="b" x="956" y="256">to pay it by pressing a button.</text>
+  <text class="g" x="956" y="286">What is genuinely reliable</text>
+  <text class="b" x="956" y="308">Run the left stack twice and</text>
+  <text class="b" x="956" y="325">you get the same list, in the</text>
+  <text class="b" x="956" y="342">same order, with the same</text>
+  <text class="b" x="956" y="359">numbers. That is the property</text>
+  <text class="b" x="956" y="376">worth defending, and it is why</text>
+  <text class="b" x="956" y="393">the statistics do the counting.</text>
+  <text class="w" x="956" y="422">What you should not lean on</text>
+  <text class="b" x="956" y="444">Notes from the right stack can</text>
+  <text class="b" x="956" y="461">change between two presses if</text>
+  <text class="b" x="956" y="478">the wording or the model moves.</text>
+  <text class="b" x="956" y="495">They are dated and attributed</text>
+  <text class="b" x="956" y="512">for exactly that reason, and</text> <text class="b" x="956" y="529">they quote the finding they</text>
+  <text class="b" x="956" y="546">rest on so you can go and look.</text>
+  <text class="w" x="956" y="576">The gap under both</text>
+  <text class="b" x="956" y="598">Neither stack remembers yes-</text>
+  <text class="b" x="956" y="615">terday: no record of runs, con-</text>
+  <text class="b" x="956" y="632">clusions or questions. Until that</text>
+  <text class="b" x="956" y="649">exists, nothing can be compared</text>
+  <text class="b" x="956" y="666">across reviews, only re-run.</text>
+
+  <text class="cap" x="60" y="700">The split is the design: twelve seconds of arithmetic you can defend, and a separate, slower, clearly-labelled layer of interpretation that is only ever allowed to talk about the arithmetic.</text>
+</svg>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="740" viewBox="0 0 1360 740" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/></marker>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .h { font-size:13.5px; font-weight:700; fill:#fff; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#6b7889; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .id { font-size:11px; font-weight:700; fill:#fff; opacity:.85; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .sock { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:10.5px; fill:#c8d3e0; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+    </style>
+  </defs>
+  <rect width="1360" height="740" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">Variation K — the plinth, and the sockets on its surface</text>
+  <text class="s" x="60" y="72">Your sentence drawn straight: the A/E foundation is permanent; every other module is a plug-in that founds a socket.</text>
+
+  <rect x="60" y="120" width="200" height="82" rx="9" fill="#b8761f"/>
+  <text class="id" x="74" y="142">M3</text><text class="h" x="74" y="162">Statistical inference</text>
+  <text class="k" x="74" y="182" fill="#f6e7cf">reads views · writes findings</text>
+  <rect x="310" y="120" width="200" height="82" rx="9" fill="#7a4fa3"/>
+  <text class="id" x="324" y="142">M4</text><text class="h" x="324" y="162">Insight model</text>
+  <text class="k" x="324" y="182" fill="#e7dcf1">reads findings · writes advice</text>
+  <rect x="560" y="120" width="200" height="82" rx="9" fill="#4a5568"/>
+  <text class="id" x="574" y="142">M5</text><text class="h" x="574" y="162">Chat model</text>
+  <text class="k" x="574" y="182" fill="#dde3ea">reads all · writes answers</text>
+  <rect x="760" y="270" width="200" height="82" rx="9" fill="#0f766e"/>
+  <text class="id" x="774" y="292">M7</text><text class="h" x="774" y="312">Report writer</text>
+  <text class="k" x="774" y="332" fill="#d3ece9">reads all · writes documents</text>
+  <rect x="310" y="270" width="200" height="82" rx="9" fill="#a33b3b"/>
+  <text class="id" x="324" y="292">M6</text><text class="h" x="324" y="312">Memory &amp; history</text>
+  <text class="k" x="324" y="332" fill="#f2dcdc">reads all · writes the record</text>
+  <rect x="60" y="270" width="200" height="82" rx="9" fill="#fff" stroke="#c7d2de" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text class="p2" x="74" y="296">next one, unknown</text>
+  <text class="k" x="74" y="316">a recovery analyst, a reserve</text>
+  <text class="k" x="74" y="331">view, a pricing comparison…</text>
+
+  <rect x="60" y="420" width="920" height="30" rx="6" fill="#dfe7ef"/>
+  <text class="sock" x="72" y="440">sockets:   findings.in      facts.out      artifacts.out      panels.in      record.in      queries.read</text>
+
+  <path d="M 160 202 V 418" stroke="#8795a8" stroke-width="1.6" marker-end="url(#a)" fill="none"/>
+  <path d="M 410 202 V 268" stroke="#8795a8" stroke-width="1.6" marker-end="url(#a)" fill="none"/>
+  <path d="M 660 202 V 418" stroke="#8795a8" stroke-width="1.6" marker-end="url(#a)" fill="none"/>
+  <path d="M 410 352 V 418" stroke="#8795a8" stroke-width="1.6" marker-end="url(#a)" fill="none"/>
+  <path d="M 860 352 V 418" stroke="#8795a8" stroke-width="1.6" marker-end="url(#a)" fill="none"/>
+
+  <rect x="60" y="458" width="920" height="140" rx="10" fill="#1b2430"/>
+  <text class="h" x="80" y="486" font-size="15">FOUNDATION · permanent, and never a plugin</text>
+  <rect x="80" y="500" width="300" height="76" rx="8" fill="#2f6f8f"/>
+  <text class="id" x="94" y="522">M1</text><text class="h" x="94" y="542">Intake &amp; transform</text>
+  <text class="k" x="94" y="560" fill="#dbe9f2">the oldest thing here, and the dumbest</text>
+  <rect x="410" y="500" width="300" height="76" rx="8" fill="#1f7a5c"/>
+  <text class="id" x="424" y="522">M2</text><text class="h" x="424" y="542">A/E views &amp; figures</text>
+  <text class="k" x="424" y="560" fill="#d7ece4">the one definition of A/E in the project</text>
+  <rect x="740" y="500" width="220" height="76" rx="8" fill="#42505f"/>
+  <text class="h" x="754" y="522">the store</text>
+  <text class="k" x="754" y="542" fill="#c8d3e0">namespaced keys; a plugin</text>
+  <text class="k" x="754" y="558" fill="#c8d3e0">writes only in its own</text>
+
+  <rect class="p" x="1000" y="120" width="300" height="478" rx="10"/>
+  <text class="p2" x="1016" y="148">Separation</text>
+  <text class="b" x="1016" y="170">The foundation names sockets,</text>
+  <text class="b" x="1016" y="187">never modules. Nothing above</text>
+  <text class="b" x="1016" y="204">it is imported by anything</text>
+  <text class="b" x="1016" y="221">below it, so unplugging M4 is</text>
+  <text class="b" x="1016" y="238">a folder deletion and a restart.</text>
+  <text class="g" x="1016" y="268">Built over time</text>
+  <text class="b" x="1016" y="290">Each bolt-on adds a socket it</text>
+  <text class="b" x="1016" y="307">needed the day it arrived, and</text>
+  <text class="b" x="1016" y="324">the sockets are the fossil</text>
+  <text class="b" x="1016" y="341">record of the order they came</text>
+  <text class="b" x="1016" y="358">in. Nothing is pre-built for a</text>
+  <text class="b" x="1016" y="375">module that does not exist.</text>
+  <text class="w" x="1016" y="404">Cost</text>
+  <text class="b" x="1016" y="426">Sockets accumulate. After five</text>
+  <text class="b" x="1016" y="443">modules the surface of the</text>
+  <text class="b" x="1016" y="460">foundation is six contracts you</text>
+  <text class="b" x="1016" y="477">must keep stable forever, so</text>
+  <text class="b" x="1016" y="494">the discipline is refusing a</text>
+  <text class="b" x="1016" y="511">socket when a module could</text>
+  <text class="b" x="1016" y="528">read an existing one instead.</text>
+
+  <text class="cap" x="60" y="630">This is the restatement of your words, not an argument: if you confirm it, the letters that matter next are O (how tight a bolt may be) and T (the prohibitions).</text>
+  <text class="cap" x="60" y="650">What today already matches this shape: the statistics engine, the analysts and the report sections are all bolted onto the original four-slide dashboard.</text>
+</svg>

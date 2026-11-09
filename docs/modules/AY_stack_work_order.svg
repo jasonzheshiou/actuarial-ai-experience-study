@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="760" viewBox="0 0 1360 760" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:13px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#6b7889; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .m { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:10.5px; fill:#5b6b7f; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .top { fill:#e9eef3; stroke:#b8c4d2; stroke-width:1.2; }
+      .num { font-size:15px; font-weight:700; fill:#ffffffcc; }
+    </style>
+  </defs>
+  <rect width="1360" height="760" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">The experience review, as a stack · read bottom to top = the order of the work</text>
+  <text class="s" x="60" y="72">Every layer reads the same set of numbers. Nothing below changes what a number means, and the layers you press are marked so you know what they cost.</text>
+
+  <g>
+    <rect x="60" y="150" width="26" height="480" fill="#39434f"/>
+    <g fill="#c9a25e"><rect x="64" y="176" width="4" height="428"/><rect x="71" y="176" width="4" height="428"/><rect x="78" y="176" width="4" height="428"/></g>
+    <text class="m" x="42" y="650">one shared set of figures</text>
+    <text class="m" x="42" y="664">one definition of A/E</text>
+  </g>
+
+  <g>
+    <path class="top" d="M 108 208 L 128 192 L 468 192 L 448 208 Z"/>
+    <rect x="108" y="208" width="340" height="52" rx="6" fill="#0f766e"/>
+    <text class="num" x="120" y="240">6</text><text class="h" x="142" y="232">THE REPORT</text>
+    <text class="k" x="142" y="250" fill="#d3ece9">the deliverable, from everything below · 0.2 s</text>
+
+    <path class="top" d="M 108 274 L 128 258 L 468 258 L 448 274 Z"/>
+    <rect x="108" y="274" width="340" height="52" rx="6" fill="#4a5568"/>
+    <text class="num" x="120" y="306">5</text><text class="h" x="142" y="298">ASK THE DATA</text>
+    <text class="k" x="142" y="316" fill="#dde3ea">only when you type a question · about 8 s</text>
+
+    <path class="top" d="M 108 340 L 128 324 L 468 324 L 448 340 Z"/>
+    <rect x="108" y="340" width="340" height="52" rx="6" fill="#7a4fa3"/>
+    <text class="num" x="120" y="372">4</text><text class="h" x="142" y="364">WHAT IT MIGHT MEAN</text>
+    <text class="k" x="142" y="382" fill="#e7dcf1">five plain-English notes · about 2.5 min</text>
+
+    <path class="top" d="M 108 406 L 128 390 L 468 390 L 448 406 Z"/>
+    <rect x="108" y="406" width="340" height="52" rx="6" fill="#b8761f"/>
+    <text class="num" x="120" y="438">3</text><text class="h" x="142" y="430">WHAT LOOKS UNEXPECTED</text>
+    <text class="k" x="142" y="448" fill="#f6e7cf">12 checks with their evidence shown · 11.5 s</text>
+
+    <path class="top" d="M 108 472 L 128 456 L 468 456 L 448 472 Z"/>
+    <rect x="108" y="472" width="340" height="52" rx="6" fill="#1f7a5c"/>
+    <text class="num" x="120" y="504">2</text><text class="h" x="142" y="496">THE A/E ANALYSIS</text>
+    <text class="k" x="142" y="514" fill="#d7ece4">by factor and year · run-off and lapses</text>
+
+    <path class="top" d="M 108 538 L 128 522 L 468 522 L 448 538 Z"/>
+    <rect x="108" y="538" width="340" height="52" rx="6" fill="#2f6f8f"/>
+    <text class="num" x="120" y="570">1</text><text class="h" x="142" y="562">THE DATA</text>
+    <text class="k" x="142" y="580" fill="#dbe9f2">claims · exposure · benchmarks, lined up together</text>
+
+    <path d="M 108 604 L 128 588 L 468 588 L 448 604 Z" fill="#f6e3e3" stroke="#a33b3b" stroke-dasharray="6 5"/>
+    <rect x="108" y="604" width="340" height="52" rx="6" fill="#fbe9e9" stroke="#a33b3b" stroke-dasharray="7 5"/>
+    <text class="num" x="120" y="636" fill="#a33b3b">0</text><text class="h" x="142" y="628" fill="#a33b3b">RECORDS OF PAST REVIEWS</text>
+    <text class="k" x="142" y="646" fill="#a33b3b">runs · decisions · questions asked — not built</text>
+  </g>
+
+  <g>
+    <text class="b" x="500" y="232">what you hand over</text>
+    <text class="w" x="500" y="249">no graphs in it: charts are not passed down</text>
+    <text class="b" x="500" y="298">answers only questions you type</text>
+    <text class="k" x="500" y="315">nothing is remembered once the window closes</text>
+    <text class="b" x="500" y="364">words the screen, never the numbers</text>
+    <text class="k" x="500" y="381">it reads the findings, it does not read the claims</text>
+    <text class="b" x="500" y="430">runs itself, before you look for anything</text>
+    <text class="k" x="500" y="447">34 of 38 known issues found · 41% of what it printed</text>
+    <text class="b" x="500" y="496">draws every chart on the screen</text>
+    <text class="w" x="500" y="513">and then discards them: nothing keeps a figure</text>
+    <text class="b" x="500" y="562">four sources in, one consistent table out</text>
+    <text class="k" x="500" y="579">0.4 s · identical every time you run it</text>
+    <text class="w" x="500" y="628">the layer an auditor asks for first</text>
+    <text class="k" x="500" y="645">so no review can say: last quarter this was 1.18</text>
+  </g>
+
+  <rect class="p" x="940" y="104" width="360" height="556" rx="10"/>
+  <text class="p2" x="956" y="132">What runs by itself</text>
+  <text class="b" x="956" y="154">Layers 1, 2 and 3: data in,</text>
+  <text class="b" x="956" y="171">A/E analysis, unexpected find-</text>
+  <text class="b" x="956" y="188">ings. About twelve seconds, no</text>
+  <text class="b" x="956" y="205">button, and the same answer</text>
+  <text class="b" x="956" y="222">every single time you run it.</text>
+  <text class="g" x="956" y="252">What only runs when you press</text>
+  <text class="b" x="956" y="274">Layer 4, the plain-English notes,</text>
+  <text class="b" x="956" y="291">costs about two and a half min-</text>
+  <text class="b" x="956" y="308">utes for all five writers, and</text>
+  <text class="b" x="956" y="325">layer 5 costs eight seconds a</text>
+  <text class="b" x="956" y="342">question. The wait is stated on</text>
+  <text class="b" x="956" y="359">the button before you press it.</text>
+  <text class="w" x="956" y="388">Two things that do not exist yet</text>
+  <text class="b" x="956" y="410">The report has no graphs, be-</text>
+  <text class="b" x="956" y="427">cause the screen draws them and</text>
+  <text class="b" x="956" y="444">nothing keeps them. And there</text>
+  <text class="b" x="956" y="461">is no records layer, so nothing</text> <text class="b" x="956" y="478">carries across sittings. Same</text>
+  <text class="b" x="956" y="495">cause both times: nothing stored.</text>
+  <text class="w" x="956" y="524">Rules that do not move</text>
+  <text class="b" x="956" y="546">Numbers come from the checks,</text>
+  <text class="b" x="956" y="563">never from the note writer. A</text>
+  <text class="b" x="956" y="580">weak signal is downgraded to a</text>
+  <text class="b" x="956" y="597">note, not deleted. Every item</text>
+  <text class="b" x="956" y="614">shows the bar it was judged</text>
+  <text class="b" x="956" y="631">against, and the version of the</text>
+  <text class="b" x="956" y="648">method that produced it.</text>
+
+  <text class="cap" x="60" y="690">Read bottom to top for the order of the work. Read top to bottom for what an auditor or a client meets first.</text>
+</svg>

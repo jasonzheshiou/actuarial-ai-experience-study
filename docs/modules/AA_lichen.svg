@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="720" viewBox="0 0 1360 720" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/></marker>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:13px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#6b7889; }
+      .lbl { font-size:12.5px; font-weight:700; fill:#39434f; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .lead { stroke:#9aa7b6; stroke-width:1.1; fill:none; }
+    </style>
+  </defs>
+  <rect width="1360" height="720" fill="#f7f6f2"/>
+
+  <text class="t" x="60" y="46">Variation AA — lichen: two organisms, one visible body</text>
+  <text class="s" x="60" y="72">The model and the record, drawn as the partnership that colonises bare rock: each is lesser alone, and the thing you can see is neither of them.</text>
+
+  <path d="M 60 560 C 120 470 200 430 300 424 C 420 416 520 456 580 520 C 610 552 620 570 620 604 H 60 Z" fill="#b9bcc0"/>
+  <path d="M 100 540 C 160 480 230 452 310 448 C 410 442 490 476 545 528" fill="none" stroke="#9aa0a6" stroke-width="3"/>
+  <ellipse cx="180" cy="480" rx="46" ry="20" fill="#c8792f" opacity=".85" transform="rotate(-16 180 480)"/>
+  <ellipse cx="262" cy="452" rx="38" ry="17" fill="#d99a3f" opacity=".9" transform="rotate(-8 262 452)"/>
+  <ellipse cx="350" cy="450" rx="42" ry="18" fill="#7f9a4f" opacity=".9" transform="rotate(6 350 450)"/>
+  <ellipse cx="440" cy="480" rx="34" ry="15" fill="#c8792f" opacity=".8" transform="rotate(14 440 480)"/>
+  <ellipse cx="520" cy="524" rx="28" ry="13" fill="#7f9a4f" opacity=".85" transform="rotate(20 520 524)"/>
+  <text class="k" x="150" y="512">the crust you can see is the partnership, not either partner</text>
+
+  <circle cx="330" cy="452" r="118" fill="#fff" stroke="#9aa7b6" stroke-width="1.6"/>
+  <path d="M 330 334 a 118 118 0 0 1 0 236 Z" fill="#f2f4f6"/>
+  <rect x="330" y="340" width="118" height="26" fill="#3f7d4f"/>
+  <rect x="330" y="366" width="118" height="12" fill="#cfd8e0"/>
+  <rect x="330" y="378" width="118" height="66" fill="#c9a25e"/>
+  <rect x="330" y="444" width="118" height="16" fill="#8a6a4a"/>
+  <rect x="330" y="460" width="118" height="34" fill="#b9bcc0"/>
+  <circle cx="352" cy="353" r="6" fill="#8fd19a"/><circle cx="374" cy="353" r="6" fill="#8fd19a"/>
+  <circle cx="396" cy="353" r="6" fill="#8fd19a"/><circle cx="418" cy="353" r="6" fill="#8fd19a"/>
+  <path d="M 334 386 C 360 396 386 380 412 392 C 430 400 440 396 446 392" fill="none" stroke="#8a6a4a" stroke-width="2"/>
+  <path d="M 334 404 C 360 414 386 398 412 410 C 430 418 440 414 446 410" fill="none" stroke="#8a6a4a" stroke-width="2"/>
+  <path d="M 334 422 C 360 432 386 416 412 428 C 430 436 440 432 446 428" fill="none" stroke="#8a6a4a" stroke-width="2"/>
+
+  <text class="lbl" x="464" y="352">the algal layer · M4 · the model</text>
+  <text class="k" x="464" y="368">makes sugar out of light: fluent text out of what it is handed</text>
+  <text class="lbl" x="464" y="404">the medulla · M6 · the record</text>
+  <text class="k" x="464" y="420">holds the shape, holds the water, keeps the grip</text>
+  <text class="lbl" x="464" y="474">the holdfast · the socket</text>
+  <text class="k" x="464" y="490">the only place either touches the rock</text>
+
+  <text class="lbl" x="60" y="600">the rock · M1 + M2 · uninterested in all of this</text>
+
+  <rect class="p" x="940" y="100" width="360" height="500" rx="10"/>
+  <text class="p2" x="956" y="128">Separation</text>
+  <text class="b" x="956" y="150">Both partners still live alone in</text>
+  <text class="b" x="956" y="167">a laboratory: the model runs</text>
+  <text class="b" x="956" y="184">stateless today, and a record</text>
+  <text class="b" x="956" y="201">would be useful with no model</text>
+  <text class="b" x="956" y="218">at all. Two modules, one body.</text>
+  <text class="g" x="956" y="248">Growth</text>
+  <text class="b" x="956" y="270">Lichen is the fastest thing on</text>
+  <text class="b" x="956" y="287">bare rock, and still grows a</text>
+  <text class="b" x="956" y="304">millimetre a year. Memory is</text>
+  <text class="b" x="956" y="321">worth nothing on the day you</text>
+  <text class="b" x="956" y="338">start it and everything by the</text>
+  <text class="b" x="956" y="355">fifth quarter: start it early.</text>
+  <text class="w" x="956" y="384">Cost</text>
+  <text class="b" x="956" y="406">You cannot see which partner</text>
+  <text class="b" x="956" y="423">said a thing. A lichen is one</text>
+  <text class="b" x="956" y="440">colour from outside, so every</text>
+  <text class="b" x="956" y="457">sentence has to be stamped at</text>
+  <text class="b" x="956" y="474">birth with who grew it — model</text>
+  <text class="b" x="956" y="491">or record — or the body lies.</text>
+  <text class="w" x="956" y="520">Where it breaks</text>
+  <text class="b" x="956" y="542">The field lichen turned out to</text>
+  <text class="b" x="956" y="559">have a third partner hiding in</text>
+  <text class="b" x="956" y="576">it. Two-part stories are usually</text>
+  <text class="b" x="956" y="593">wrong: watch for the stowaway.</text>
+
+  <text class="cap" x="60" y="640">This is the module-4-and-6 question in one picture: if the model never consults the record, you have algae painted onto a stone — the colour is the same for a quarter and then the honest one fails.</text>
+  <text class="cap" x="60" y="662">And if the record is written by the model's own memory rather than by the run that made it, the medulla is made of the thing it is supposed to hold up.</text>
+</svg>

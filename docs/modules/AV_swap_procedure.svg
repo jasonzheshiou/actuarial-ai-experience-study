@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="760" viewBox="0 0 1360 760" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a33b3b"/></marker>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:12.5px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#6b7889; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .m { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:11px; fill:#39434f; }
+      .step { font-size:13px; font-weight:700; fill:#1b2430; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .dia { fill:#fff7e6; stroke:#b8761f; stroke-width:1.6; }
+    </style>
+  </defs>
+  <rect width="1360" height="760" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">Variation AV — the swap procedure: modular only if you can prove the swap</text>
+  <text class="s" x="60" y="72">Anybody can unplug a plate. A modular system is one where a documented procedure decides whether the new plate stays, and rollback takes two minutes.</text>
+
+  <g>
+    <rect class="p" x="100" y="164" width="300" height="52" rx="8"/>
+    <text class="step" x="116" y="188">1 · stop the run</text>
+    <text class="k" x="116" y="206">nothing is swapped live · the app is closed</text>
+    <rect class="p" x="100" y="240" width="300" height="52" rx="8"/>
+    <text class="step" x="116" y="264">2 · write down the scan</text>
+    <text class="k" x="116" y="282">what is fitted, and at which version</text>
+    <rect class="p" x="100" y="316" width="300" height="52" rx="8"/>
+    <text class="step" x="116" y="340">3 · pull the plate</text>
+    <text class="k" x="116" y="358">keep it within reach · that is the rollback</text>
+    <rect class="p" x="100" y="392" width="300" height="52" rx="8"/>
+    <text class="step" x="116" y="416">4 · bench it off-line</text>
+    <text class="k" x="116" y="434">its own suite runs before it touches the bus</text>
+    <polygon class="dia" points="250,468 400,510 250,552 100,510"/>
+    <text class="step" x="250" y="506" text-anchor="middle">own suite pass?</text>
+    <text class="k" x="250" y="524" text-anchor="middle">183 passed · 1 skipped</text>
+    <rect class="p" x="100" y="568" width="300" height="52" rx="8"/>
+    <text class="step" x="116" y="592">5 · parity run</text>
+    <text class="k" x="116" y="610">same held-out book through both plates</text>
+    <polygon class="dia" points="250,642 400,676 250,710 100,676"/>
+    <text class="step" x="250" y="674" text-anchor="middle">score holds at the floor?</text>
+    <text class="k" x="250" y="690" text-anchor="middle">34 of 38 strict is the floor</text>
+  </g>
+  <g stroke="#5b6b7f" stroke-width="2">
+    <path d="M 250 216 V 238" marker-end="url(#a)"/><path d="M 250 292 V 314" marker-end="url(#a)"/>
+    <path d="M 250 368 V 390" marker-end="url(#a)"/><path d="M 250 444 V 466" marker-end="url(#a)"/>
+    <path d="M 250 552 V 566" marker-end="url(#a)"/><path d="M 250 620 V 640" marker-end="url(#a)"/>
+  </g>
+  <text class="g" x="262" y="548">yes</text><text class="g" x="262" y="616">yes</text>
+
+  <g>
+    <path d="M 100 510 H 66 V 342 H 98" fill="none" stroke="#a33b3b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#r)"/>
+    <path d="M 100 676 H 44 V 342 H 98" fill="none" stroke="#a33b3b" stroke-width="2" stroke-dasharray="6 5"/>
+    <text class="w" x="14" y="430">refit</text>
+    <text class="w" x="14" y="446">the old</text>
+    <text class="w" x="14" y="462">plate</text>
+  </g>
+
+  <g>
+    <rect class="p" x="440" y="164" width="460" height="120" rx="10" stroke="#1f7a5c"/>
+    <text class="g" x="456" y="190">Why steps 1 to 3 are the whole method</text>
+    <text class="b" x="456" y="212">Nothing in this project is hot-swapped and</text>
+    <text class="b" x="456" y="229">nothing should be: a run is a single process,</text>
+    <text class="b" x="456" y="246">the caches are in memory, and a half-replaced</text>
+    <text class="b" x="456" y="263">plate would mix two definitions of the same</text>
+    <text class="b" x="456" y="280">number on one page. Stopping is the cheap part.</text>
+    <rect class="p" x="440" y="300" width="460" height="120" rx="10"/>
+    <text class="p2" x="456" y="326">The floor is published, not argued</text>
+    <text class="b" x="456" y="348">The strict score on the corpus is 34 of 38 at</text>
+    <text class="b" x="456" y="365">41.0% precision, and the shipped book scores</text>
+    <text class="b" x="456" y="382">4 of 4 at 36.4%. Those numbers are pinned by</text>
+    <text class="b" x="456" y="399">tests on purpose: a candidate plate that lowers</text>
+    <text class="b" x="456" y="416">them is not worse in opinion, it fails a check.</text>
+    <rect class="p" x="440" y="436" width="460" height="120" rx="10" stroke="#a33b3b" stroke-dasharray="7 5"/>
+    <text class="w" x="456" y="462">Step 6 cannot be done today</text>
+    <text class="b" x="456" y="484">After a swap the new version should be written</text>
+    <text class="b" x="456" y="501">down beside the results it produced: which</text>
+    <text class="b" x="456" y="518">method, which prompt, which config, on which</text>
+    <text class="b" x="456" y="535">book. Nothing persists between runs, so the</text>
+    <text class="b" x="456" y="552">procedure ends in a shrug instead of a record.</text>
+  </g>
+
+  <rect class="p" x="940" y="104" width="360" height="452" rx="10"/>
+  <text class="p2" x="956" y="132">Rollback is the feature</text>
+  <text class="b" x="956" y="154">Two minutes, because step 2</text>
+  <text class="b" x="956" y="171">wrote something down and step</text>
+  <text class="b" x="956" y="188">3 kept the old plate in hand.</text>
+  <text class="b" x="956" y="205">A swap you cannot undo is not</text>
+  <text class="b" x="956" y="222">modularity, it is a rewrite that</text>
+  <text class="b" x="956" y="239">has not happened yet.</text>
+  <text class="g" x="956" y="268">Two gates, both numeric</text>
+  <text class="b" x="956" y="290">The plate's own suite, then the</text>
+  <text class="b" x="956" y="307">held-out book's score against a</text>
+  <text class="b" x="956" y="325">published floor. No gate asks</text>
+  <text class="b" x="956" y="342">whether the new output reads</text>
+  <text class="b" x="956" y="359">nicely: that judgement belongs</text>
+  <text class="b" x="956" y="376">to a reader, after the numbers.</text>
+  <text class="w" x="956" y="406">What this buys the roadmap</text>
+  <text class="b" x="956" y="428">With a procedure like this, the</text>
+  <text class="b" x="956" y="445">things most worth swapping — a</text>
+  <text class="b" x="956" y="462">new detector, a new writer, a</text>
+  <text class="b" x="956" y="479">bigger model — stop being pre-</text>
+  <text class="b" x="956" y="496">jects and become Tuesday.</text>
+
+  <text class="cap" x="440" y="600">Two diamonds and a dashed red loop: the entire argument for modularity is that the loop costs two minutes instead of a weekend.</text>
+  <text class="cap" x="440" y="624">And the last box is the one that cannot be ticked: no record plate means a swap leaves no trace, which is module 6 wearing a different hat.</text>
+  <text class="cap" x="60" y="740">Procedure is what turns "we can swap it" from a claim on a slide into something that survives being tried at eleven at night.</text>
+</svg>

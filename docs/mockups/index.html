@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Recommendation variation — ten mock-ups</title>
+<style>
+body{font:15px/1.5 Helvetica,Arial,sans-serif;color:#1b2430;background:#f6f8fa;margin:0;padding:34px}
+h1{font-size:23px;margin:0 0 6px}p.lede{color:#6b7889;margin:0 0 10px;max-width:78ch}
+p.facts{color:#6b7889;margin:0 0 26px;max-width:78ch;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(470px,1fr));gap:22px}
+.card{background:#fff;border:1px solid #d8dfe7;border-radius:8px;padding:16px;text-decoration:none;color:inherit}
+.card:hover{border-color:#8fa0b4}.card h3{margin:0 0 10px;font-size:15px}
+.card img{width:100%;height:auto;border:1px solid #eef2f6;border-radius:4px}
+.card p{margin:10px 0 0;font-size:12.5px;color:#6b7889}
+</style></head><body>
+<h1>Ten ways to show how the model's advice varies</h1>
+<p class="lede">Drawn from the 126 judgements recorded across 7 runs
+(runs 1, 2, 11, 15, 16, 17, 18). Pick a letter; more than one can be chosen, since
+they answer different questions.</p>
+<p class="facts">The record: 24 distinct questions, of which 22 never moved
+place; 101 consecutive-run pairs, 5 of them a change;
+5 of 28 recommendation names seen exactly once;
+2 unsourced figures, none since run 2;
+0 failed analyst calls.</p>
+<div class="grid"><a class="card" href="a-recommendation-distribution.svg"><h3>A · One question, seven runs</h3><img src="a-recommendation-distribution.svg" alt="One question, seven runs"><p>Level rows are agreement. The spine of the whole set: variation along a row is nondeterminism.</p></a><a class="card" href="b-recommendation-distribution.svg"><h3>B · Share of runs</h3><img src="b-recommendation-distribution.svg" alt="Share of runs"><p>Each row is 100% of the runs that answered it, split by priority, with the run count named.</p></a><a class="card" href="c-recommendation-distribution.svg"><h3>C · Spread and mode</h3><img src="c-recommendation-distribution.svg" alt="Spread and mode"><p>Circle area is how many times that priority was used, so 35 identical answers cannot hide.</p></a><a class="card" href="d-recommendation-distribution.svg"><h3>D · Coverage grid</h3><img src="d-recommendation-distribution.svg" alt="Coverage grid"><p>Silence is drawn as a dashed blank rather than a low priority; cells count which analysts spoke.</p></a><a class="card" href="e-recommendation-distribution.svg"><h3>E · Marimekko</h3><img src="e-recommendation-distribution.svg" alt="Marimekko"><p>Where the volume of advice sits. Pools the analysts, so it is about weight, not consistency.</p></a><a class="card" href="f-recommendation-distribution.svg"><h3>F · Consensus and deviation</h3><img src="f-recommendation-distribution.svg" alt="Consensus and deviation"><p>The priority most runs agreed on, with every disagreeing run named and drawn.</p></a><a class="card" href="g-recommendation-distribution.svg"><h3>G · Naming churn</h3><img src="g-recommendation-distribution.svg" alt="Naming churn"><p>The names the model gives its own advice change, and one-off items appear: why keys matter.</p></a><a class="card" href="h-recommendation-distribution.svg"><h3>H · Transition matrix</h3><img src="h-recommendation-distribution.svg" alt="Transition matrix"><p>What changed between consecutive runs, with the small number of pairs stated as small.</p></a><a class="card" href="i-recommendation-distribution.svg"><h3>I · Share with interval</h3><img src="i-recommendation-distribution.svg" alt="Share with interval"><p>Top-tier share with a Wilson interval, because seven runs is not a percentage.</p></a><a class="card" href="j-recommendation-distribution.svg"><h3>J · Header tile</h3><img src="j-recommendation-distribution.svg" alt="Header tile"><p>The compact one for beside the buttons, containing no estimates at all.</p></a></div></body></html>

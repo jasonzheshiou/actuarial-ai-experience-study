@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="720" viewBox="0 0 1360 720" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/></marker>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:13px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#6b7889; }
+      .lbl { font-size:12.5px; font-weight:700; fill:#39434f; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .lead { stroke:#9aa7b6; stroke-width:1.1; fill:none; }
+      .limb { fill:none; stroke:#7a5c3e; stroke-linecap:round; }
+    </style>
+  </defs>
+  <rect width="1360" height="720" fill="#f7f6f2"/>
+
+  <text class="t" x="60" y="46">Variation U — tree anatomy: heartwood, sapwood, and the growing ring</text>
+  <text class="s" x="60" y="72">The trunk is not the oldest part by accident. It is the part that stops changing so that everything above it can.</text>
+
+  <ellipse cx="300" cy="340" rx="205" ry="185" fill="#5d4433"/>
+  <ellipse cx="300" cy="340" rx="188" ry="168" fill="#e8c98f"/>
+  <ellipse cx="300" cy="340" rx="176" ry="157" fill="#c99a5b"/>
+  <ellipse cx="300" cy="340" rx="150" ry="133" fill="#a8763f"/>
+  <ellipse cx="300" cy="340" rx="120" ry="106" fill="#8f6132"/>
+  <ellipse cx="300" cy="340" rx="88" ry="78" fill="#77502a"/>
+  <ellipse cx="300" cy="340" rx="52" ry="46" fill="#5f4022"/>
+  <ellipse cx="300" cy="340" rx="20" ry="18" fill="#4a331b"/>
+
+  <text class="lbl" x="66" y="240">bark · the shell</text>
+  <text class="k" x="66" y="256">thin, protective, replaces itself</text>
+  <path class="lead" d="M 150 246 C 180 250 190 250 205 258" marker-end="url(#a)"/>
+
+  <text class="lbl" x="66" y="300">cambium · the sockets</text>
+  <text class="k" x="66" y="316">the only layer that grows</text>
+  <path class="lead" d="M 170 306 C 190 306 200 310 214 318" marker-end="url(#a)"/>
+
+  <text class="lbl" x="66" y="368">sapwood · M2 A/E views</text>
+  <text class="k" x="66" y="384">where the water actually moves</text>
+  <path class="lead" d="M 176 374 C 196 374 206 372 218 366" marker-end="url(#a)"/>
+
+  <text class="lbl" x="66" y="436">heartwood · M1 frames</text>
+  <text class="k" x="66" y="452">dead, load-bearing, never edited</text>
+  <path class="lead" d="M 186 442 C 210 436 226 424 246 408" marker-end="url(#a)"/>
+
+  <path class="limb" stroke-width="22" d="M 430 250 C 520 220 560 210 620 206"/>
+  <path class="limb" stroke-width="16" d="M 470 300 C 560 296 610 300 660 300"/>
+  <path class="limb" stroke-width="14" d="M 460 360 C 550 372 600 380 650 388"/>
+  <path class="limb" stroke-width="11" d="M 420 430 C 500 452 540 470 590 486"/>
+  <path class="limb" stroke-width="9" d="M 380 178 C 420 150 460 140 500 138"/>
+
+  <rect x="620" y="176" width="210" height="60" rx="12" fill="#b8761f"/>
+  <text class="h" x="636" y="200">M3 · statistics</text>
+  <text class="k" x="636" y="218" fill="#f6e7cf">the first limb, and thickest</text>
+  <rect x="660" y="270" width="210" height="60" rx="12" fill="#7a4fa3"/>
+  <text class="h" x="676" y="294">M4 · insight model</text>
+  <text class="k" x="676" y="312" fill="#e7dcf1">grew out of M3, not the trunk</text>
+  <rect x="650" y="358" width="210" height="60" rx="12" fill="#4a5568"/>
+  <text class="h" x="666" y="382">M5 · chat</text>
+  <text class="k" x="666" y="400" fill="#dde3ea">a crooked limb, same sap</text>
+  <rect x="590" y="456" width="210" height="60" rx="12" fill="#a33b3b"/>
+  <text class="h" x="606" y="480">M6 · record</text>
+  <text class="k" x="606" y="498" fill="#f2dcdc">a bud break not yet taken</text>
+  <rect x="500" y="108" width="180" height="52" rx="12" fill="#0f766e"/>
+  <text class="h" x="516" y="130">M7 · reports</text>
+  <text class="k" x="516" y="148">highest twig, thin wood</text>
+
+  <rect class="p" x="940" y="100" width="360" height="500" rx="10"/>
+  <text class="p2" x="956" y="128">Separation</text>
+  <text class="b" x="956" y="150">A limb is separate because it is</text>
+  <text class="b" x="956" y="167">attached at one point and car-</text>
+  <text class="b" x="956" y="184">ries its own weight. Cut it at</text>
+  <text class="b" x="956" y="201">the collar and the trunk keeps</text>
+  <text class="b" x="956" y="218">growing: that is the deletion</text>
+  <text class="b" x="956" y="235">test, drawn as wood.</text>
+  <text class="g" x="956" y="264">Growth</text>
+  <text class="b" x="956" y="286">Only the cambium adds any-</text>
+  <text class="b" x="956" y="303">thing, and it adds one ring a</text>
+  <text class="b" x="956" y="320">year: no module is grafted into</text>
+  <text class="b" x="956" y="337">last year's ring, and the founda-</text>
+  <text class="b" x="956" y="354">tion thickens without changing</text>
+  <text class="b" x="956" y="371">shape. Growth is additive and</text>
+  <text class="b" x="956" y="388">slightly ugly, never tidy.</text>
+  <text class="w" x="956" y="416">Cost</text>
+  <text class="b" x="956" y="438">A ring cannot be removed once</text>
+  <text class="b" x="956" y="455">laid: every socket you open is</text>
+  <text class="b" x="956" y="472">there forever, supporting its</text>
+  <text class="b" x="956" y="489">limb or holding the ghost of</text>
+  <text class="b" x="956" y="506">one. Weight accumulates down-</text>
+  <text class="b" x="956" y="523">wards, so prune on a schedule</text>
+  <text class="b" x="956" y="540">rather than in a panic.</text>
+  <text class="w" x="956" y="568">Where the metaphor breaks</text>
+  <text class="b" x="956" y="590">A tree cannot be moved. This</text>
+  <text class="b" x="956" y="607">codebase can be replanted.</text>
+
+  <text class="cap" x="60" y="640">Read the diagram of record as this drawing turned sideways: the plinth is heartwood, the sockets are cambium.</text>
+  <text class="cap" x="60" y="662">The model side is a crown of limbs that could be pruned back to nothing without killing the tree.</text>
+  <text class="cap" x="60" y="684">M6 is drawn as a bud break, not a limb: it does not exist yet, and a tree spends its season on what it waits for.</text>
+</svg>

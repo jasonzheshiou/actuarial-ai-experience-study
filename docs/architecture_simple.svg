@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="660" viewBox="0 0 1160 660" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/>
+    </marker>
+    <style>
+      .p { fill:#ffffff; stroke:#c7d2de; stroke-width:1.3; }
+      .t { font-size:17px; font-weight:700; fill:#1b2430; }
+      .h { font-size:15.5px; font-weight:700; fill:#1b2430; }
+      .b { font-size:13.5px; fill:#39434f; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .k { font-size:12.5px; font-weight:700; fill:#ffffff; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+    </style>
+  </defs>
+
+  <rect width="1160" height="660" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="44">How the statistical screen works</text>
+  <text class="s" x="60" y="70">Left: what happens, in order. Right: what makes a claim worth believing.</text>
+
+  <!-- ============================ LEFT: THE FLOW ============================ -->
+  <rect class="p" x="60" y="96" width="440" height="76" rx="9"/>
+  <rect x="60" y="96" width="34" height="76" fill="#2f6f8f"/>
+  <text class="k" x="70" y="118">1</text>
+  <text class="h" x="108" y="120">Data</text>
+  <text class="b" x="108" y="142">Claims, expected claims and exposure — by line,</text>
+  <text class="b" x="108" y="160">by factor level, by year. Nothing else is read.</text>
+
+  <path d="M 280 172 V 194" stroke="#5b6b7f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <rect class="p" x="60" y="196" width="440" height="76" rx="9"/>
+  <rect x="60" y="196" width="34" height="76" fill="#1f7a5c"/>
+  <text class="k" x="70" y="218">2</text>
+  <text class="h" x="108" y="220">Twelve detectors</text>
+  <text class="b" x="108" y="242">Each asks one question: off its pricing? drifting?</text>
+  <text class="b" x="108" y="260">a step this year? one level out of line? one diagnosis?</text>
+
+  <path d="M 280 272 V 294" stroke="#5b6b7f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <rect class="p" x="60" y="296" width="440" height="76" rx="9"/>
+  <rect x="60" y="296" width="34" height="76" fill="#7a4fa3"/>
+  <text class="k" x="70" y="318">3</text>
+  <text class="h" x="108" y="320">One claim per line</text>
+  <text class="b" x="108" y="342">Several probes light up on one event, so they fold</text>
+  <text class="b" x="108" y="360">into the one best able to say it. Nothing is deleted.</text>
+
+  <path d="M 280 372 V 394" stroke="#5b6b7f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <rect class="p" x="60" y="396" width="440" height="76" rx="9"/>
+  <rect x="60" y="396" width="34" height="76" fill="#b8761f"/>
+  <text class="k" x="70" y="418">4</text>
+  <text class="h" x="108" y="420">Is it worth acting on?</text>
+  <text class="b" x="108" y="442">Big enough to re-rate, and convincing enough for</text>
+  <text class="b" x="108" y="460">how many places the screen looked before it was found.</text>
+
+  <path d="M 280 472 V 494" stroke="#5b6b7f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <rect class="p" x="60" y="496" width="440" height="76" rx="9"/>
+  <rect x="60" y="496" width="34" height="76" fill="#a33b3b"/>
+  <text class="k" x="70" y="518">5</text>
+  <text class="h" x="108" y="520">The screen you read</text>
+  <text class="b" x="108" y="542">One claim per line, its evidence underneath it, and</text>
+  <text class="b" x="108" y="560">every threshold it was judged against printed beside it.</text>
+
+  <!-- ============================ RIGHT: WHY TO BELIEVE IT ============================ -->
+  <path d="M 500 534 H 560 V 372 H 632" fill="none" stroke="#5b6b7f" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect class="p" x="636" y="336" width="404" height="72" rx="9"/>
+  <rect x="636" y="336" width="34" height="72" fill="#4a5568"/>
+  <text class="k" x="646" y="358">6</text>
+  <text class="h" x="684" y="360">A model writes the recommendation</text>
+  <text class="b" x="684" y="382">It reads only what the screen already says.</text>
+  <text class="b" x="684" y="398">It never produces a number of its own.</text>
+
+  <path d="M 838 408 V 428" stroke="#5b6b7f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <rect class="p" x="636" y="430" width="404" height="72" rx="9"/>
+  <rect x="636" y="430" width="34" height="72" fill="#4a5568"/>
+  <text class="k" x="646" y="452">7</text>
+  <text class="h" x="684" y="454">Then the numbers are checked</text>
+  <text class="b" x="684" y="476">Any figure in its prose that is not a statistic the</text>
+  <text class="b" x="684" y="492">screen published is flagged to you, on the card.</text>
+
+  <rect class="p" x="636" y="526" width="404" height="46" rx="9"/>
+  <text class="b" x="656" y="546">Measured on 19 books: 34 of 38 planted problems found,</text>
+  <text class="b" x="656" y="562">from 83 claims — 41% precision, nothing planted lost.</text>
+
+  <!-- ============================ THE UNDERNEATH ============================ -->
+  <rect x="636" y="96" width="404" height="216" rx="9" fill="#eef3f8" stroke="#9fb4c8" stroke-width="1.3"/>
+  <text class="h" x="656" y="124">Underneath every verdict</text>
+  <text class="b" x="656" y="150">· A line is compared with itself. Its own year-to-year</text>
+  <text class="b" x="656" y="168">noise is simulated until it is known what luck reaches,</text>
+  <text class="b" x="656" y="186">and the verdict has to beat that, not a table.</text>
+  <text class="b" x="656" y="212">· The shape claimed for a line — drift, step, shock,</text>
+  <text class="b" x="656" y="230">extra volatility — is chosen against shapeless versions</text>
+  <text class="b" x="656" y="248">of the same line: a shape needs proof, not eagerness.</text>
+  <text class="b" x="656" y="274">· A pocket is judged against its own line's experience,</text>
+  <text class="b" x="656" y="292">not against its pricing — so a line-wide shock stops</text>
+  <text class="b" x="656" y="300">looking like an error in whichever levels lean into it.</text>
+
+  <text class="cap" x="60" y="608">The one idea to keep: the numbers are computed and checked; the model only narrates them.</text>
+  <text class="cap" x="60" y="630">For modules, files and the measured before-and-after, see architecture_insight_layer.svg.</text>
+</svg>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="760" viewBox="0 0 1360 760" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/></marker>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:12.5px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:10.5px; fill:#6b7889; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .m { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:10.5px; fill:#5b6b7f; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .corr { stroke:#00000018; stroke-width:3; }
+      .casting { fill:#39434f; }
+    </style>
+  </defs>
+  <rect width="1360" height="760" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">Variation AL — containers: one corner fitting, and anything can stack</text>
+  <text class="s" x="60" y="72">Intermodal shipping is the most successful modular design ever built, and it rests on four castings and a paper manifest — not on the boxes agreeing about anything else.</text>
+
+  <rect x="60" y="100" width="180" height="20" fill="#c3ccd6"/>
+  <text class="m" x="60" y="92">QUAY</text>
+
+  <path d="M 100 430 H 860 L 830 556 H 130 Z" fill="#6b4038" stroke="#51302b" stroke-width="2"/>
+  <rect x="100" y="422" width="760" height="10" fill="#4b5b6b"/>
+  <path d="M 108 500 H 852" stroke="#8fa0b4" stroke-width="3" stroke-dasharray="14 8"/>
+  <text class="h" x="120" y="470">HULL · CORE · M1 + M2 · the thing that floats regardless of the cargo</text>
+  <text class="m" x="120" y="532" fill="#e6d5cf">ballast · definitions · the one A/E basis · stays put for the lifetime of the vessel</text>
+
+  <g>
+    <rect x="150" y="346" width="220" height="70" rx="4" fill="#b8761f"/>
+    <g class="corr"><path d="M 176 346 V 416"/><path d="M 202 346 V 416"/><path d="M 228 346 V 416"/><path d="M 254 346 V 416"/><path d="M 280 346 V 416"/><path d="M 306 346 V 416"/><path d="M 332 346 V 416"/></g>
+    <text class="h" x="160" y="374">M3 · STATISTICS</text><text class="m" x="160" y="392" fill="#f6e7cf">2026-STAT · 12 detectors</text>
+    <rect x="382" y="346" width="220" height="70" rx="4" fill="#7a4fa3"/>
+    <g class="corr"><path d="M 408 346 V 416"/><path d="M 434 346 V 416"/><path d="M 460 346 V 416"/><path d="M 486 346 V 416"/><path d="M 512 346 V 416"/><path d="M 538 346 V 416"/><path d="M 564 346 V 416"/></g>
+    <text class="h" x="392" y="374">M4 · LANGUAGE</text><text class="m" x="392" y="392" fill="#e7dcf1">2026-LANG · 5 analysts</text>
+    <rect x="614" y="346" width="220" height="70" rx="4" fill="#4a5568"/>
+    <g class="corr"><path d="M 640 346 V 416"/><path d="M 666 346 V 416"/><path d="M 692 346 V 416"/><path d="M 718 346 V 416"/><path d="M 744 346 V 416"/><path d="M 770 346 V 416"/><path d="M 796 346 V 416"/></g>
+    <text class="h" x="624" y="374">M5 · ASK</text><text class="m" x="624" y="392" fill="#dde3ea">2026-ASK · on click</text>
+  </g>
+  <g>
+    <rect x="150" y="266" width="220" height="70" rx="4" fill="#0f766e"/>
+    <g class="corr"><path d="M 176 266 V 336"/><path d="M 202 266 V 336"/><path d="M 228 266 V 336"/><path d="M 254 266 V 336"/><path d="M 280 266 V 336"/><path d="M 306 266 V 336"/><path d="M 332 266 V 336"/></g>
+    <text class="h" x="160" y="294">M7 · DOCUMENT</text><text class="m" x="160" y="312" fill="#d3ece9">2026-DOC · no charts loaded</text>
+    <rect x="382" y="266" width="220" height="70" rx="4" fill="#a33b3b" stroke-dasharray="7 5"/>
+    <text class="h" x="392" y="294">M6 · RECORD</text><text class="m" x="392" y="312" fill="#f2dcdc">reserved slot · not built</text>
+  </g>
+
+  <g fill="#39434f">
+    <rect x="150" y="346" width="14" height="10"/><rect x="356" y="346" width="14" height="10"/>
+    <rect x="150" y="406" width="14" height="10"/><rect x="356" y="406" width="14" height="10"/>
+    <rect x="382" y="266" width="14" height="10"/><rect x="588" y="266" width="14" height="10"/>
+    <rect x="382" y="326" width="14" height="10"/><rect x="588" y="326" width="14" height="10"/>
+  </g>
+
+  <g stroke="#4b5b6b" stroke-width="8" fill="none">
+    <path d="M 150 116 V 430"/><path d="M 820 116 V 430"/><path d="M 150 116 H 820"/>
+  </g>
+  <rect x="470" y="116" width="90" height="26" fill="#4b5b6b"/>
+  <path d="M 515 142 V 176" stroke="#4b5b6b" stroke-width="4"/>
+  <rect x="450" y="176" width="130" height="16" fill="#c9a25e"/>
+  <rect x="456" y="196" width="120" height="64" rx="4" fill="#a33b3b" stroke-dasharray="7 5"/>
+  <text class="h" x="466" y="224">M6 · in the air</text><text class="m" x="466" y="242" fill="#f2dcdc">any 20 ft box</text>
+  <path d="M 516 266 V 300" stroke="#a33b3b" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#a)"/>
+
+  <circle cx="700" cy="238" r="66" fill="#fff" stroke="#9aa7b6" stroke-width="1.6"/>
+  <rect x="664" y="214" width="44" height="30" rx="4" fill="#8fa0b4"/>
+  <rect x="676" y="222" width="20" height="14" rx="2" fill="#f5f7fa"/>
+  <path d="M 656 260 H 744" stroke="#5b6b7f" stroke-width="1.2"/>
+  <text x="700" y="278" text-anchor="middle" class="m">148 mm · ISO 1161</text>
+  <text x="700" y="292" text-anchor="middle" class="m">the only agreement needed</text>
+
+  <text class="p2" x="60" y="610">THE PAPERWORK · a box that is not on the manifest does not exist</text>
+  <g>
+    <rect class="p" x="60" y="624" width="190" height="44" rx="8"/><text class="b" x="74" y="652">gate in · the bundle</text>
+    <rect class="p" x="284" y="624" width="190" height="44" rx="8"/><text class="b" x="298" y="652">stowed · the views</text>
+    <rect class="p" x="508" y="624" width="190" height="44" rx="8"/><text class="b" x="522" y="652">manifest · the findings</text>
+    <rect class="p" x="732" y="624" width="168" height="44" rx="8"/><text class="b" x="746" y="652">gate out · the report</text>
+  </g>
+  <g stroke="#5b6b7f" stroke-width="2">
+    <path d="M 250 646 H 282" marker-end="url(#a)"/><path d="M 474 646 H 506" marker-end="url(#a)"/><path d="M 698 646 H 730" marker-end="url(#a)"/>
+  </g>
+
+  <rect class="p" x="940" y="104" width="360" height="532" rx="10"/>
+  <text class="p2" x="956" y="132">Four castings, one standard</text>
+  <text class="b" x="956" y="154">Containers do not agree about</text>
+  <text class="b" x="956" y="171">their contents: they agree about</text>
+  <text class="b" x="956" y="188">the corners. That is the whole</text>
+  <text class="b" x="956" y="205">lesson — fix the interface geom-</text>
+  <text class="b" x="956" y="222">etry, and the cargo can be any-</text>
+  <text class="b" x="956" y="239">thing, including something you</text>
+  <text class="b" x="956" y="256">have not invented yet.</text>
+  <text class="g" x="956" y="286">The manifest is the ledger</text>
+  <text class="b" x="956" y="308">A box not on the manifest does</text>
+  <text class="b" x="956" y="325">not exist at the gate. A figure</text>
+  <text class="b" x="956" y="342">not in the ledger does not exist</text>
+  <text class="b" x="956" y="359">in an answer. This project already</text>
+  <text class="b" x="956" y="376">keeps that manifest: it is the</text>
+  <text class="b" x="956" y="393">strictest thing it does.</text>
+  <text class="w" x="956" y="422">What is missing at this port</text>
+  <text class="b" x="956" y="444">M7 sails with an empty tray: no</text>
+  <text class="b" x="956" y="461">figures were ever loaded, and the</text>
+  <text class="b" x="956" y="478">manifest says so rather than the</text>
+  <text class="b" x="956" y="495">crew inventing them at sea.</text>
+  <text class="b" x="956" y="518">And M6 is that red box in the</text>
+  <text class="b" x="956" y="535">air: the crane is ready, the slot</text>
+  <text class="b" x="956" y="552">is reserved, nothing is built.</text>
+  <text class="w" x="956" y="576">Cost</text>
+  <text class="b" x="956" y="594">Standard boxes waste space:</text>
+  <text class="b" x="956" y="610">the fit is never perfect, and that</text>
+  <text class="b" x="956" y="626">is the price of a crane that fits all.</text>
+
+  <text class="cap" x="60" y="712">The crane lifts any box of the standard size: a module that needs a special crane is not a module, it is a refit.</text>
+</svg>

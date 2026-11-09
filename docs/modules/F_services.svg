@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="728" viewBox="0 0 1360 728" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/></marker>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .h { font-size:13.5px; font-weight:700; fill:#fff; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#5b6b7f; }
+      .id { font-size:11px; font-weight:700; fill:#fff; opacity:.85; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .ev { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:11px; fill:#c8d3e0; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+    </style>
+  </defs>
+  <rect width="1360" height="728" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">Variation F — seven services, one bus, no shared database</text>
+  <text class="s" x="60" y="72">The strictest possible reading of "fully separate": each module is its own process with its own store, and only messages cross.</text>
+
+  <rect x="70" y="118" width="180" height="118" rx="9" fill="#2f6f8f"/>
+  <text class="id" x="84" y="140">M1</text><text class="h" x="84" y="160">Intake</text>
+  <text class="k" x="84" y="180" fill="#dbe9f2">store: raw frames</text>
+  <text class="k" x="84" y="196" fill="#dbe9f2">consumes: bundle.added</text>
+  <text class="k" x="84" y="212" fill="#dbe9f2">produces: frames.ready</text>
+
+  <rect x="290" y="118" width="180" height="118" rx="9" fill="#1f7a5c"/>
+  <text class="id" x="304" y="140">M2</text><text class="h" x="304" y="160">A/E views</text>
+  <text class="k" x="304" y="180" fill="#d7ece4">store: views + figures</text>
+  <text class="k" x="304" y="196" fill="#d7ece4">consumes: frames.ready</text>
+  <text class="k" x="304" y="212" fill="#d7ece4">produces: views.computed</text>
+
+  <rect x="510" y="118" width="180" height="118" rx="9" fill="#b8761f"/>
+  <text class="id" x="524" y="140">M3</text><text class="h" x="524" y="160">Inference</text>
+  <text class="k" x="524" y="180" fill="#f6e7cf">store: findings, verdicts</text>
+  <text class="k" x="524" y="196" fill="#f6e7cf">consumes: views.computed</text>
+  <text class="k" x="524" y="212" fill="#f6e7cf">produces: findings</text>
+
+  <rect x="730" y="118" width="180" height="118" rx="9" fill="#7a4fa3"/>
+  <text class="id" x="744" y="140">M4</text><text class="h" x="744" y="160">Insight model</text>
+  <text class="k" x="744" y="180" fill="#e7dcf1">store: recommendations</text>
+  <text class="k" x="744" y="196" fill="#e7dcf1">consumes: findings.*</text>
+  <text class="k" x="744" y="212" fill="#e7dcf1">produces: insight.ready</text>
+
+  <rect x="60" y="296" width="1240" height="66" rx="9" fill="#1b2430"/>
+  <text class="h" x="80" y="322" font-size="14">the bus — every message carries bundle id, study window, config hash, method version and schema version</text>
+  <text class="ev" x="80" y="344">bundle.added → frames.ready → views.computed → findings.published → insight.ready · report.requested → report.ready</text>
+
+  <rect x="70" y="410" width="180" height="118" rx="9" fill="#4a5568"/>
+  <text class="id" x="84" y="432">M5</text><text class="h" x="84" y="452">Chat</text>
+  <text class="k" x="84" y="472" fill="#dde3ea">store: threads</text>
+  <text class="k" x="84" y="488" fill="#dde3ea">consumes: questions</text>
+  <text class="k" x="84" y="504" fill="#dde3ea">produces: answer.ready</text>
+
+  <rect x="290" y="410" width="180" height="118" rx="9" fill="#a33b3b"/>
+  <text class="id" x="304" y="432">M6</text><text class="h" x="304" y="452">Memory</text>
+  <text class="k" x="304" y="472" fill="#f2dcdc">store: index, history</text>
+  <text class="k" x="304" y="488" fill="#f2dcdc">consumes: everything</text>
+  <text class="k" x="304" y="504" fill="#f2dcdc">produces: retrieve.*</text>
+
+  <rect x="510" y="410" width="180" height="118" rx="9" fill="#0f766e"/>
+  <text class="id" x="524" y="432">M7</text><text class="h" x="524" y="452">Reports</text>
+  <text class="k" x="524" y="472" fill="#d3ece9">store: documents</text>
+  <text class="k" x="524" y="488" fill="#d3ece9">consumes: report.requested</text>
+  <text class="k" x="524" y="504" fill="#d3ece9">produces: figure embeds</text>
+
+  <rect x="730" y="410" width="180" height="118" rx="9" fill="#fff" stroke="#c7d2de" stroke-width="1.3"/>
+  <text class="b" x="744" y="436"><tspan font-weight="700" fill="#1b2430">What this buys</tspan></text>
+  <text class="k" x="744" y="456">the model endpoint can be</text>
+  <text class="k" x="744" y="471">remote; M3 can run on a</text>
+  <text class="k" x="744" y="486">box with more cores while</text>
+  <text class="k" x="744" y="501">someone else waits; each</text>
+  <text class="k" x="744" y="516">service scales alone</text>
+
+  <path d="M 160 236 V 294" stroke="#5b6b7f" stroke-width="1.6" marker-end="url(#a)" fill="none"/>
+  <path d="M 380 236 V 294" stroke="#5b6b7f" stroke-width="1.6" marker-end="url(#a)" fill="none"/>
+  <path d="M 600 236 V 294" stroke="#5b6b7f" stroke-width="1.6" marker-end="url(#a)" fill="none"/>
+  <path d="M 820 236 V 294" stroke="#5b6b7f" stroke-width="1.6" marker-end="url(#a)" fill="none"/>
+  <path d="M 160 410 V 364" stroke="#5b6b7f" stroke-width="1.6" marker-end="url(#a)" fill="none"/>
+  <path d="M 380 410 V 364" stroke="#5b6b7f" stroke-width="1.6" marker-end="url(#a)" fill="none"/>
+  <path d="M 600 410 V 364" stroke="#5b6b7f" stroke-width="1.6" marker-end="url(#a)" fill="none"/>
+  <path d="M 820 410 V 364" stroke="#5b6b7f" stroke-width="1.6" marker-end="url(#a)" fill="none"/>
+
+  <rect class="p" x="950" y="118" width="350" height="410" rx="10"/>
+  <text class="b" x="966" y="146"><tspan font-weight="700" fill="#1b2430">Why this is the one I would argue against</tspan></text>
+  <text class="b" x="966" y="172">Nothing here is wrong; it is</text>
+  <text class="b" x="966" y="189">cost paid for a scale that</text>
+  <text class="b" x="966" y="206">does not exist yet. The work</text>
+  <text class="b" x="966" y="223">is one analyst on one book</text>
+  <text class="b" x="966" y="240">at a time, on one machine.</text>
+  <text class="b" x="966" y="266">Seven stores means seven</text>
+  <text class="b" x="966" y="283">answers to "which version of</text>
+  <text class="b" x="966" y="300">A/E is this?" and a message</text>
+  <text class="b" x="966" y="317">schema that has to be version-</text>
+  <text class="b" x="966" y="334">managed before the second</text>
+  <text class="b" x="966" y="351">user arrives. Retry, ordering</text>
+  <text class="b" x="966" y="368">and partial failure become</text>
+  <text class="b" x="966" y="385">your daily subject, and none</text>
+  <text class="b" x="966" y="402">of that effort is statistics.</text>
+  <text class="b" x="966" y="428">The separations you asked</text>
+  <text class="b" x="966" y="445">for are about responsibility,</text>
+  <text class="b" x="966" y="462">not deployment. A, B, C and</text>
+  <text class="b" x="966" y="479">E give that without the buses.</text>
+
+  <text class="cap" x="60" y="566">Consensus check: is any module ever going to run on another machine, or scale independently? If not, this separation buys nothing but overhead.</text>
+  <text class="cap" x="60" y="586">If the answer is yes for the model endpoint only, you get most of it with one adapter at the boundary of variation B or C.</text>
+</svg>

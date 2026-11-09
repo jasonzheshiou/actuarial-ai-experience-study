@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="720" viewBox="0 0 1360 720" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/></marker>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:13px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#6b7889; }
+      .lbl { font-size:12.5px; font-weight:700; fill:#39434f; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .stem { fill:none; stroke:#3f7d4f; stroke-linecap:round; }
+      .root { fill:none; stroke:#8a6a4a; stroke-linecap:round; }
+      .hypha { fill:none; stroke:#c2a06a; stroke-width:1.6; opacity:.9; }
+    </style>
+  </defs>
+  <rect width="1360" height="720" fill="#f7f6f2"/>
+
+  <text class="t" x="60" y="46">Variation W — the woodland floor: nothing touches anything, all through the soil</text>
+  <text class="s" x="60" y="72">Above ground the modules look independent. Below it, they only ever exchange through one shared medium, and that medium is the thing that has to be tended.</text>
+
+  <path d="M 60 470 C 240 458 520 482 900 466 V 604 H 60 Z" fill="#e2d6c0"/>
+  <path d="M 60 470 C 240 458 520 482 900 466" fill="none" stroke="#b9a681" stroke-width="2"/>
+
+  <path class="stem" stroke-width="9" d="M 150 466 C 148 400 152 350 150 300"/>
+  <ellipse cx="118" cy="330" rx="30" ry="13" fill="#4c8f5f" transform="rotate(-28 118 330)"/>
+  <ellipse cx="182" cy="348" rx="30" ry="13" fill="#4c8f5f" transform="rotate(26 182 348)"/>
+  <ellipse cx="124" cy="290" rx="26" ry="11" fill="#5aa06c" transform="rotate(-24 124 290)"/>
+  <ellipse cx="176" cy="306" rx="26" ry="11" fill="#5aa06c" transform="rotate(22 176 306)"/>
+
+  <path class="stem" stroke-width="7" d="M 330 466 C 328 414 332 380 330 344"/>
+  <ellipse cx="304" cy="366" rx="26" ry="11" fill="#7f6bb0" transform="rotate(-26 304 366)"/>
+  <ellipse cx="356" cy="378" rx="26" ry="11" fill="#7f6bb0" transform="rotate(24 356 378)"/>
+  <ellipse cx="310" cy="340" rx="22" ry="10" fill="#9284c0" transform="rotate(-22 310 340)"/>
+
+  <path class="stem" stroke-width="7" d="M 480 466 C 478 416 482 386 480 356"/>
+  <ellipse cx="456" cy="378" rx="26" ry="11" fill="#5a6674" transform="rotate(-26 456 378)"/>
+  <ellipse cx="506" cy="390" rx="26" ry="11" fill="#5a6674" transform="rotate(24 506 390)"/>
+
+  <path class="stem" stroke-width="6" d="M 640 466 C 638 424 642 400 640 378"/>
+  <ellipse cx="620" cy="398" rx="22" ry="10" fill="#0f766e" transform="rotate(-24 620 398)"/>
+  <ellipse cx="662" cy="408" rx="22" ry="10" fill="#0f766e" transform="rotate(22 662 408)"/>
+
+  <rect x="760" y="424" width="118" height="44" rx="10" fill="none" stroke="#a33b3b" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <text class="k" x="772" y="444" fill="#a33b3b">an empty plot,</text>
+  <text class="k" x="772" y="458" fill="#a33b3b">staked out</text>
+  <path class="stem" stroke-width="2.5" d="M 819 424 V 398" stroke="#a33b3b"/>
+
+  <text class="lbl" x="96" y="272">M3 · statistics</text>
+  <text class="lbl" x="290" y="316">M4 · model</text>
+  <text class="lbl" x="446" y="332">M5 · chat</text>
+  <text class="lbl" x="612" y="356">M7 · reports</text>
+
+  <path class="root" stroke-width="7" d="M 150 470 C 140 496 120 510 96 522"/>
+  <path class="root" stroke-width="7" d="M 150 470 C 164 500 186 514 210 526"/>
+  <path class="root" stroke-width="6" d="M 330 470 C 318 500 300 514 276 526"/>
+  <path class="root" stroke-width="6" d="M 330 470 C 344 502 366 516 392 528"/>
+  <path class="root" stroke-width="6" d="M 480 470 C 470 500 452 514 430 526"/>
+  <path class="root" stroke-width="6" d="M 480 470 C 494 500 516 514 542 526"/>
+  <path class="root" stroke-width="5" d="M 640 470 C 630 498 614 512 594 524"/>
+  <path class="root" stroke-width="5" d="M 640 470 C 652 498 672 512 694 522"/>
+  <path class="root" stroke-width="5" d="M 405 470 C 402 500 404 516 402 532"/>
+  <path class="root" stroke-width="5" d="M 120 470 C 112 500 108 516 104 532"/>
+
+  <path class="hypha" d="M 96 524 C 150 546 220 546 276 528"/>
+  <path class="hypha" d="M 210 528 C 260 556 330 556 392 530"/>
+  <path class="hypha" d="M 276 528 C 320 556 380 560 430 528"/>
+  <path class="hypha" d="M 392 530 C 440 556 500 556 542 528"/>
+  <path class="hypha" d="M 430 528 C 470 552 530 548 594 526"/>
+  <path class="hypha" d="M 542 528 C 580 550 640 546 694 524"/>
+  <path class="hypha" d="M 104 534 C 180 566 300 574 402 534"/>
+  <path class="hypha" d="M 402 534 C 500 574 620 566 694 526"/>
+  <path class="hypha" d="M 694 524 C 730 536 760 540 790 542" stroke-dasharray="6 5"/>
+
+  <text class="lbl" x="330" y="586">the network · M6 · the only medium they share</text>
+  <text class="k" x="330" y="600">carries sugar and warnings; nothing passes root to root</text>
+
+  <rect class="p" x="940" y="100" width="360" height="500" rx="10"/>
+  <text class="p2" x="956" y="128">Separation</text>
+  <text class="b" x="956" y="150">No two plants touch. Each draws</text>
+  <text class="b" x="956" y="167">from the medium and returns to</text>
+  <text class="b" x="956" y="184">it, which is exactly the store-as-</text>
+  <text class="b" x="956" y="201">contract rule rather than mod-</text>
+  <text class="b" x="956" y="218">ules calling one another.</text>
+  <text class="g" x="956" y="248">Growth</text>
+  <text class="b" x="956" y="270">A clearing colonises in order:</text>
+  <text class="b" x="956" y="287">grass first, then shrub, then</text>
+  <text class="b" x="956" y="304">shade-tolerant seedlings under</text>
+  <text class="b" x="956" y="321">the canopy they helped create.</text>
+  <text class="b" x="956" y="338">Statistics is the grass: it makes</text>
+  <text class="b" x="956" y="355">soil a model can later grow in.</text>
+  <text class="w" x="956" y="384">Cost</text>
+  <text class="b" x="956" y="406">The medium becomes the prod-</text>
+  <text class="b" x="956" y="423">uct. Once everything passes</text>
+  <text class="b" x="956" y="440">through one store, its freshness,</text>
+  <text class="b" x="956" y="457">its size and its hygiene are every-</text>
+  <text class="b" x="956" y="474">one's problem, and a poisoned</text>
+  <text class="b" x="956" y="491">medium poisons the whole floor.</text>
+  <text class="w" x="956" y="520">Where the metaphor lies</text>
+  <text class="b" x="956" y="542">The wood-wide-web story is</text>
+  <text class="b" x="956" y="559">prettier than the evidence. A</text>
+  <text class="b" x="956" y="576">store has no altruism in it: keep</text>
+  <text class="b" x="956" y="593">provenance or it becomes gossip.</text>
+
+  <text class="cap" x="60" y="640">The empty plot is M6: measured, staked, and waiting — the only module here whose absence is invisible from above ground, which is why it is safe to plant last and dangerous to pretend is growing.</text>
+  <text class="cap" x="60" y="662">The dashed thread reaching toward it is the retrieval call every other plant is already built to make.</text>
+</svg>

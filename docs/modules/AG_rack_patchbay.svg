@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="760" viewBox="0 0 1360 760" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/></marker>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:12px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:10.5px; fill:#6b7889; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .m { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:10px; fill:#5b6b7f; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .jack { fill:#243040; stroke:#0f1a26; stroke-width:1.2; }
+      .knob { fill:#3a4756; stroke:#212c39; stroke-width:1.4; }
+      .cable { fill:none; stroke-width:3.5; stroke-linecap:round; }
+    </style>
+  </defs>
+  <rect width="1360" height="760" fill="#111a24"/>
+
+  <text x="60" y="46" font-size="22" font-weight="700" fill="#eaf0f6">Variation AG — a rack of modules, and the patch bay is the flowchart</text>
+  <text x="60" y="72" font-size="13.5" fill="#93a5b8">Nothing is hard-wired: every module gets a signal out of a jack and into someone else's jack, and the patch sheet is the architecture.</text>
+
+  <rect x="60" y="104" width="840" height="470" rx="10" fill="#1c2733" stroke="#3a4a5c" stroke-width="2"/>
+  <rect x="60" y="104" width="840" height="16" fill="#38495c"/>
+  <rect x="60" y="558" width="840" height="16" fill="#38495c"/>
+  <text class="m" x="72" y="96" fill="#7f93a8">9U CASE · 84HP · POWER BUS ON THE LEFT · ±12 V AND ONE DATA RAIL</text>
+
+  <rect x="76" y="132" width="66" height="414" rx="6" fill="#243244"/>
+  <circle class="knob" cx="109" cy="168" r="11"/><text x="109" y="196" text-anchor="middle" font-size="9.5" fill="#9fb2c6">PWR</text>
+  <text class="m" x="84" y="222" fill="#7f93a8">+12</text><text class="m" x="84" y="238" fill="#7f93a8">-12</text><text class="m" x="84" y="254" fill="#7f93a8">GND</text>
+  <text class="m" x="84" y="300" fill="#7f93a8">run</text><text class="m" x="84" y="316" fill="#7f93a8">id</text>
+  <text class="m" x="84" y="360" fill="#7f93a8">the</text><text class="m" x="84" y="374" fill="#7f93a8">only</text><text class="m" x="84" y="388" fill="#7f93a8">fixed</text>
+  <text class="m" x="84" y="402" fill="#7f93a8">panel</text>
+
+  <rect x="150" y="132" width="94" height="414" rx="6" fill="#2f6f8f"/>
+  <text class="h" x="162" y="156">M1 INTAKE</text>
+  <text class="k" x="162" y="176" fill="#dbe9f2">4 loaders</text>
+  <circle class="knob" cx="176" cy="212" r="10"/><circle class="knob" cx="212" cy="212" r="10"/>
+  <circle class="jack" cx="176" cy="500" r="7"/><circle class="jack" cx="212" cy="500" r="7"/>
+  <text class="m" x="164" y="524" fill="#dbe9f2">fr1 fr2</text>
+
+  <rect x="252" y="132" width="108" height="414" rx="6" fill="#1f7a5c"/>
+  <text class="h" x="264" y="156">M2 A/E VIEWS</text>
+  <text class="k" x="264" y="176" fill="#d7ece4">one A/E, stated</text>
+  <circle class="knob" cx="278" cy="212" r="10"/><circle class="knob" cx="322" cy="212" r="10"/>
+  <text class="k" x="264" y="250" fill="#d7ece4">termination</text>
+  <text class="k" x="264" y="266" fill="#d7ece4">recovery</text>
+  <text class="k" x="264" y="282" fill="#d7ece4">assumption</text>
+  <circle class="jack" cx="278" cy="500" r="7"/><circle class="jack" cx="322" cy="500" r="7"/>
+  <text class="m" x="266" y="524" fill="#d7ece4">v1 v2</text>
+
+  <rect x="368" y="132" width="152" height="414" rx="6" fill="#b8761f"/>
+  <text class="h" x="380" y="156">M3 STATISTICS</text>
+  <text class="k" x="380" y="176" fill="#f6e7cf">12 detectors</text>
+  <circle class="knob" cx="396" cy="212" r="10"/><circle class="knob" cx="436" cy="212" r="10"/><circle class="knob" cx="476" cy="212" r="10"/>
+  <text class="k" x="380" y="250" fill="#f6e7cf">dispersion · shape</text>
+  <text class="k" x="380" y="266" fill="#f6e7cf">calibrate · matter</text>
+  <text class="k" x="380" y="282" fill="#f6e7cf">ownership · pockets</text>
+  <circle class="jack" cx="396" cy="500" r="7"/><circle class="jack" cx="436" cy="500" r="7"/>
+  <circle class="jack" cx="476" cy="500" r="7"/>
+  <text class="m" x="384" y="524" fill="#f6e7cf">fnd ref nul</text>
+
+  <rect x="528" y="132" width="128" height="414" rx="6" fill="#7a4fa3"/>
+  <text class="h" x="540" y="156">M4 LANGUAGE</text>
+  <text class="k" x="540" y="176" fill="#e7dcf1">5 analysts</text>
+  <circle class="knob" cx="556" cy="212" r="10"/><circle class="knob" cx="600" cy="212" r="10"/>
+  <text class="k" x="540" y="250" fill="#e7dcf1">gated on a button</text>
+  <circle class="jack" cx="556" cy="500" r="7"/><circle class="jack" cx="600" cy="500" r="7"/>
+  <text class="m" x="544" y="524" fill="#e7dcf1">adv out</text>
+
+  <rect x="664" y="132" width="110" height="414" rx="6" fill="#4a5568"/>
+  <text class="h" x="676" y="156">M5 ASK</text>
+  <text class="k" x="676" y="176" fill="#dde3ea">retriever</text>
+  <text class="k" x="676" y="190" fill="#dde3ea">then answer</text>
+  <circle class="knob" cx="692" cy="212" r="10"/><circle class="knob" cx="736" cy="212" r="10"/>
+  <circle class="jack" cx="692" cy="500" r="7"/><circle class="jack" cx="736" cy="500" r="7"/>
+  <text class="m" x="680" y="524" fill="#dde3ea">fct ans</text>
+
+  <rect x="782" y="132" width="104" height="414" rx="6" fill="#0f766e"/>
+  <text class="h" x="794" y="156">M7 DOC</text>
+  <text class="k" x="794" y="176" fill="#d3ece9">6 sections</text>
+  <circle class="knob" cx="810" cy="212" r="10"/><circle class="knob" cx="854" cy="212" r="10"/>
+  <circle class="jack" cx="810" cy="500" r="7"/>
+  <text class="m" x="798" y="524" fill="#d3ece9">rep</text>
+
+  <g class="cable">
+    <path stroke="#8fa0b4" d="M 212 507 C 240 596 250 596 278 507"/>
+    <path stroke="#37b26a" d="M 322 507 C 352 610 366 610 396 507"/>
+    <path stroke="#e8a33d" d="M 436 507 C 470 604 520 604 556 507"/>
+    <path stroke="#7f9cff" d="M 396 507 C 500 640 620 640 692 507"/>
+    <path stroke="#2dd4bf" d="M 476 507 C 560 624 740 624 810 507"/>
+  </g>
+  <g font-size="10" font-family="ui-monospace, Menlo, monospace" fill="#93a5b8">
+    <text x="216" y="586">frames</text><text x="322" y="600">ae_by_factor_year</text>
+    <text x="470" y="600">findings</text><text x="520" y="636">facts</text><text x="600" y="620">the whole run</text>
+  </g>
+  <path d="M 736 507 C 770 560 800 566 838 566" fill="none" stroke="#a33b3b" stroke-width="3" stroke-dasharray="2 6"/>
+  <text x="700" y="700" font-size="12.5" font-weight="700" fill="#e39a9a">the cable that does not exist: M6 has no jack on this case</text>
+
+  <rect class="p" x="940" y="104" width="360" height="470" rx="10"/>
+  <text class="p2" x="956" y="132">The patch sheet is the design</text>
+  <text class="b" x="956" y="154">In a modular synth the panels</text>
+  <text class="b" x="956" y="171">are dumb and the cables carry</text>
+  <text class="b" x="956" y="188">the idea. Here the cables are the</text>
+  <text class="b" x="956" y="205">published names, and that is</text>
+  <text class="b" x="956" y="222">why they must be short, listed,</text>
+  <text class="b" x="956" y="239">and stable, or nobody can read</text>
+  <text class="b" x="956" y="256">the instrument by looking at it.</text>
+  <text class="g" x="956" y="286">Swapping a module</text>
+  <text class="b" x="956" y="308">Pull it, patch the next one into</text>
+  <text class="b" x="956" y="325">the same jacks, and only the</text>
+  <text class="b" x="956" y="342">knob positions change. That is</text>
+  <text class="b" x="956" y="359">the whole test of a module: does</text>
+  <text class="b" x="956" y="376">it fit jacks other modules already</text>
+  <text class="b" x="956" y="393">have, or does it need new ones?</text>
+  <text class="w" x="956" y="422">Two honest marks on this panel</text>
+  <text class="b" x="956" y="444">M7 is fitted and patched, but</text>
+  <text class="b" x="956" y="461">there is no jack anywhere that</text>
+  <text class="b" x="956" y="478">puts out a stored figure, so its</text>
+  <text class="b" x="956" y="495">report goes out without charts.</text>
+  <text class="b" x="956" y="512">And the red dashed cable dangles</text>
+  <text class="b" x="956" y="529">because M6 is not built: every-</text>
+  <text class="b" x="956" y="546">thing you called memory would</text>
+  <text class="b" x="956" y="563">patch through that one panel.</text>
+
+  <text x="60" y="726" font-size="13" fill="#7f93a8" font-style="italic">Five cables, and every one of them is a name in the store. That is the entire interface between the modules, which is the point of drawing it.</text>
+</svg>

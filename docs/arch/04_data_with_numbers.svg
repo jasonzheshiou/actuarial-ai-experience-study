@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="730" viewBox="0 0 1360 730" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/>
+    </marker>
+    <style>
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .h { font-size:15px; font-weight:700; fill:#1b2430; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .m { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; fill:#1b2430; }
+      .num { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+    </style>
+  </defs>
+  <rect width="1360" height="730" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">Variation 4 — data through the system, with its real sizes</text>
+  <text class="s" x="60" y="72">Left to right: what arrives, what is made of it, and what is allowed to read the result. Counts are the shipped book.</text>
+
+  <text class="h" x="60" y="112">Arrives on disk</text>
+  <rect class="p" x="60" y="124" width="200" height="58" rx="8"/>
+  <text class="m" x="74" y="146">exposure.parquet</text>
+  <text class="b" x="74" y="164">lives, terms, sums insured</text>
+
+  <rect class="p" x="60" y="196" width="200" height="58" rx="8"/>
+  <text class="m" x="74" y="218">claims per benefit</text>
+  <text class="b" x="74" y="236">csv and parquet, by policy</text>
+
+  <rect class="p" x="60" y="268" width="200" height="58" rx="8"/>
+  <text class="m" x="74" y="290">benchmarks</text>
+  <text class="b" x="74" y="308">expected rates by cohort</text>
+
+  <rect class="p" x="60" y="340" width="200" height="58" rx="8"/>
+  <text class="m" x="74" y="362">assumption rates</text>
+  <text class="b" x="74" y="380">what the pricing believes</text>
+
+  <path d="M 260 252 H 300" stroke="#5b6b7f" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+
+  <text class="h" x="304" y="112">Loaders attach</text>
+  <rect class="p" x="304" y="124" width="200" height="274" rx="8"/>
+  <text class="m" x="318" y="148">loader_00_bundle</text>
+  <text class="m" x="318" y="170">loader_01_exposure</text>
+  <text class="m" x="318" y="192">loader_02_claims</text>
+  <text class="m" x="318" y="214">loader_03_benchmarks</text>
+  <text class="b" x="318" y="242">Nothing is calculated here.</text>
+  <text class="b" x="318" y="260">A loader puts a frame on</text>
+  <text class="b" x="318" y="278">the store and says how</text>
+  <text class="b" x="318" y="296">complete it found it. That</text>
+  <text class="b" x="318" y="314">note is what stops a screen</text>
+  <text class="b" x="318" y="332">dividing by nothing at all.</text>
+
+  <path d="M 504 252 H 544" stroke="#5b6b7f" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+
+  <text class="h" x="548" y="112">Transforms derive</text>
+  <rect class="p" x="548" y="124" width="216" height="274" rx="8"/>
+  <text class="m" x="562" y="148">transform_00_ae</text>
+  <text class="m" x="562" y="170">transform_01_termination</text>
+  <text class="m" x="562" y="192">transform_02_recovery</text>
+  <text class="m" x="562" y="214">transform_03_assumption</text>
+  <text class="b" x="562" y="242">This is the only place a</text>
+  <text class="b" x="562" y="260">derived number is made, so</text>
+  <text class="b" x="562" y="278">a chart and a statistic cannot</text>
+  <text class="b" x="562" y="296">disagree about the same</text>
+  <text class="b" x="562" y="314">exposure: they read one</text>
+  <text class="b" x="562" y="332">answer, not two of them.</text>
+
+  <path d="M 764 252 H 804" stroke="#5b6b7f" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+
+  <text class="h" x="808" y="112">One store, many readers</text>
+  <rect class="p" x="808" y="124" width="252" height="274" rx="8"/>
+  <text class="h" x="822" y="148">data_store</text>
+  <text class="m" x="822" y="172">ae_by_year</text>
+  <text class="m" x="822" y="192">ae_by_factor</text>
+  <text class="m" x="822" y="212">ae_by_factor_year</text>
+  <text class="num" x="1000" y="212">1,460</text>
+  <text class="m" x="822" y="232">termination_by_year</text>
+  <text class="m" x="822" y="252">recovery_by_factor_year</text>
+  <text class="m" x="822" y="272">lapse_by_factor_year</text>
+  <text class="m" x="822" y="292">assumption tables</text>
+  <text class="b" x="822" y="320">5 lines · 146 levels · 10 years</text>
+  <text class="b" x="822" y="344">The count above is the pocket</text>
+  <text class="b" x="822" y="362">table — the level and year</text>
+  <text class="b" x="822" y="380">mix that hid 17 fake findings.</text>
+
+  <path d="M 1060 190 H 1100" stroke="#5b6b7f" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <path d="M 1060 320 H 1100" stroke="#5b6b7f" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+
+  <text class="h" x="1104" y="112">Who reads it</text>
+  <rect class="p" x="1104" y="124" width="196" height="126" rx="8"/>
+  <text class="h" x="1118" y="148">Eight screens</text>
+  <text class="b" x="1118" y="170">Slice, order, format.</text>
+  <text class="b" x="1118" y="188">A screen that derives a</text>
+  <text class="b" x="1118" y="206">number is a bug: two of</text>
+  <text class="b" x="1118" y="224">them can each be right,</text>
+  <text class="b" x="1118" y="242">you pick the difference.</text>
+
+  <rect class="p" x="1104" y="262" width="196" height="142" rx="8"/>
+  <text class="h" x="1118" y="286">Statistics engine</text>
+  <text class="b" x="1118" y="308">Reads it read-only through</text>
+  <text class="b" x="1118" y="326">a context that also carries</text>
+  <text class="b" x="1118" y="344">each line's own dispersion.</text>
+  <text class="b" x="1118" y="366">Out of it: 15 claims here,</text>
+  <text class="b" x="1118" y="384">4 of them what was planted.</text>
+
+  <rect class="p" x="60" y="430" width="1240" height="84" rx="8"/>
+  <text class="h" x="80" y="456">What comes out, and what it has to carry with it</text>
+  <text class="b" x="80" y="478">A claim is never just a number: it goes out with its interval, its null floors, and how many tests the screen ran to find it.</text>
+  <text class="b" x="80" y="496">It carries the evidence rows behind it and the name of the test that graded it, which is what makes a card auditable, not just authoritative.</text>
+
+  <text class="cap" x="60" y="536">Use this one when a number looks wrong: the question is always which box made it, and only three boxes are allowed to.</text>
+  <text class="cap" x="60" y="558">The same shapes are reused by the scorer, which rebuilds the store from the same transforms — so it marks the real screen, not a copy.</text>
+</svg>

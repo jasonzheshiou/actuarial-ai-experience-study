@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="740" viewBox="0 0 1280 740" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/>
+    </marker>
+    <style>
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .h { font-size:15px; font-weight:700; fill:#1b2430; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .m { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; fill:#1b2430; }
+      .no { font-size:13.5px; font-weight:700; fill:#a33b3b; }
+      .en { font-size:11.5px; fill:#6b7889; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+    </style>
+  </defs>
+  <rect width="1280" height="740" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">Variation 5 — who is allowed to depend on whom</text>
+  <text class="s" x="60" y="72">The architecture is mostly a list of prohibitions, and every one of them is enforced by a test.</text>
+
+  <rect class="p" x="60" y="126" width="700" height="66" rx="8"/>
+  <text class="h" x="78" y="152">app.py</text>
+  <text class="b" x="78" y="174">Discovers the three folders below at import. Adding a screen or a detector is a new file, not an edit.</text>
+
+  <rect class="p" x="60" y="222" width="700" height="66" rx="8"/>
+  <text class="h" x="78" y="248">pipeline/slides/ — 8 screens</text>
+  <text class="b" x="78" y="270">Read the store, call the statistics layer, format. Never derive.</text>
+
+  <rect class="p" x="60" y="318" width="340" height="76" rx="8"/>
+  <text class="h" x="78" y="344">data_store</text>
+  <text class="b" x="78" y="366">A dict. The only thing</text>
+  <text class="b" x="78" y="383">passed upward, and read-only above here.</text>
+
+  <rect class="p" x="420" y="318" width="340" height="76" rx="8"/>
+  <text class="h" x="438" y="344">pipeline/insights/stats/</text>
+  <text class="b" x="438" y="366">Twelve detectors and the</text>
+  <text class="b" x="438" y="383">method library beside them.</text>
+
+  <rect class="p" x="60" y="424" width="340" height="66" rx="8"/>
+  <text class="h" x="78" y="450">pipeline/transforms/</text>
+  <text class="b" x="78" y="472">The only place derived numbers exist.</text>
+
+  <rect class="p" x="420" y="424" width="340" height="66" rx="8"/>
+  <text class="h" x="438" y="450">insights/provider/</text>
+  <text class="b" x="438" y="472">Local model client, and a stub for tests.</text>
+
+  <rect class="p" x="60" y="520" width="340" height="66" rx="8"/>
+  <text class="h" x="78" y="546">pipeline/loaders/</text>
+  <text class="b" x="78" y="568">Attach frames; calculate nothing.</text>
+
+  <rect class="p" x="60" y="616" width="700" height="66" rx="8"/>
+  <text class="h" x="78" y="642">pipeline/helpers/</text>
+  <text class="b" x="78" y="664">Config, bundles, exposure basis, naming, charts, caching. Imported by everyone; imports nobody.</text>
+
+  <path d="M 410 192 V 222" stroke="#5b6b7f" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <path d="M 410 288 V 318" stroke="#5b6b7f" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <path d="M 230 424 V 394" stroke="#5b6b7f" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <path d="M 230 520 V 490" stroke="#5b6b7f" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <path d="M 410 616 V 586" stroke="#5b6b7f" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+
+  <text class="h" x="800" y="146">The five rules that hold it together</text>
+
+  <rect class="p" x="800" y="160" width="420" height="84" rx="8"/>
+  <text class="no" x="818" y="184">✗ A screen may not compute a statistic</text>
+  <text class="b" x="818" y="206">Two screens deriving the same rate can each be</text>
+  <text class="b" x="818" y="223">correct and disagree, and the reader is the tie-break.</text>
+  <text class="en" x="818" y="239">held by the store contract and the slide formatter test</text>
+
+  <rect class="p" x="800" y="256" width="420" height="84" rx="8"/>
+  <text class="no" x="818" y="280">✗ The screen may not open the answer key</text>
+  <text class="b" x="818" y="302">The app sees claims and exposure only; only the</text>
+  <text class="b" x="818" y="319">scorer opens what was planted, offline.</text>
+  <text class="en" x="818" y="335">tests/test_oracle_parity.py</text>
+
+  <rect class="p" x="800" y="352" width="420" height="84" rx="8"/>
+  <text class="no" x="818" y="376">✗ The model may not introduce a number</text>
+  <text class="b" x="818" y="398">Every figure in its prose has to appear as a</text>
+  <text class="b" x="818" y="415">published statistic, or it is flagged on the card.</text>
+  <text class="en" x="818" y="431">insights/_ledger.py · tests/test_insight_layer.py</text>
+
+  <rect class="p" x="800" y="448" width="420" height="84" rx="8"/>
+  <text class="no" x="818" y="472">✗ A detector may not invent its own threshold</text>
+  <text class="b" x="818" y="494">Floors come from one definition, measured from</text>
+  <text class="b" x="818" y="511">the line's own null, and are printed beside the verdict.</text>
+  <text class="en" x="818" y="527">tests/test_null_calibration.py · test_dispersion.py</text>
+
+  <rect class="p" x="800" y="544" width="420" height="84" rx="8"/>
+  <text class="no" x="818" y="568">✗ A card may not print a p of exactly zero</text>
+  <text class="b" x="818" y="590">A one-in-10^37 rejection is a figure a model may</text>
+  <text class="b" x="818" y="607">quote, so it is printed as an exponent, never as 0.</text>
+  <text class="en" x="818" y="623">_stats.tight_p · tests/test_pockets.py</text>
+
+  <text class="cap" x="800" y="664">The scorer sits outside all of this and imports in</text>
+  <text class="cap" x="800" y="682">one direction only: it runs the real screen, and</text>
+  <text class="cap" x="800" y="700">nothing in the app may import it.</text>
+</svg>

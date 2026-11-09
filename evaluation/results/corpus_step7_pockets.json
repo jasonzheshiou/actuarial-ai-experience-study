@@ -1,0 +1,956 @@
+{
+  "aggregate": {
+    "bundles": 19,
+    "by_shape": {
+      "drift": {
+        "loose": 2,
+        "planted": 11,
+        "strict": 9
+      },
+      "recovery": {
+        "loose": 0,
+        "planted": 2,
+        "strict": 1
+      },
+      "shock": {
+        "loose": 0,
+        "planted": 18,
+        "strict": 17
+      },
+      "volatility": {
+        "loose": 0,
+        "planted": 7,
+        "strict": 7
+      }
+    },
+    "claims": 83,
+    "claims_per_bundle": 4.37,
+    "clean_line_claims": 14,
+    "clean_line_claims_per_line": 0.33,
+    "clean_lines": 42,
+    "duplicates": 13,
+    "fp_per_bundle": 2.58,
+    "fp_per_claim": 0.5904,
+    "loose_hits": 36,
+    "loose_recall": 0.9474,
+    "off_vocabulary_claims": 3,
+    "precision": 0.4096,
+    "right_dates": 25,
+    "scored": 19,
+    "shape_claims": 80,
+    "shape_precision": 0.425,
+    "strict_hits": 34,
+    "strict_recall": 0.8947,
+    "truth_units": 38
+  },
+  "bundles": [
+    {
+      "bundle": "corpus_20261015_174201",
+      "by_shape": {},
+      "claims": 0,
+      "clean_line_claims": 0,
+      "clean_lines": 4,
+      "controls_with_right_dates": 0,
+      "duplicates": 0,
+      "false": [],
+      "false_claims": 0,
+      "fingerprint": "6a31d4e58b78e8ff",
+      "fp_per_claim": 0.0,
+      "hits": [],
+      "loose_recall": 0.0,
+      "misses": [],
+      "non_claim_findings": 42,
+      "not_scored_reason": "",
+      "off_vocabulary_claims": 0,
+      "precision": 0.0,
+      "scenario": "corpus",
+      "scored": true,
+      "shape_claims": 0,
+      "shape_precision": 0.0,
+      "strict_claims": 0,
+      "strict_recall": 0.0,
+      "truth_source": "screen_truth.json",
+      "truth_units": 0,
+      "truth_unparsed": []
+    },
+    {
+      "bundle": "corpus_20261015_174216",
+      "by_shape": {},
+      "claims": 2,
+      "clean_line_claims": 2,
+      "clean_lines": 4,
+      "controls_with_right_dates": 0,
+      "duplicates": 0,
+      "false": [
+        "Death \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2014 no control planted on this line",
+        "IP Recovery \u00b7 volatility \u00b7 2017\u20132024 \u00b7 watch (shape) \u2014 no control planted on this line"
+      ],
+      "false_claims": 2,
+      "fingerprint": "614c596c115ca40b",
+      "fp_per_claim": 1.0,
+      "hits": [],
+      "loose_recall": 0.0,
+      "misses": [],
+      "non_claim_findings": 41,
+      "not_scored_reason": "",
+      "off_vocabulary_claims": 0,
+      "precision": 0.0,
+      "scenario": "corpus",
+      "scored": true,
+      "shape_claims": 2,
+      "shape_precision": 0.0,
+      "strict_claims": 0,
+      "strict_recall": 0.0,
+      "truth_source": "screen_truth.json",
+      "truth_units": 0,
+      "truth_unparsed": []
+    },
+    {
+      "bundle": "corpus_20261015_174236",
+      "by_shape": {},
+      "claims": 1,
+      "clean_line_claims": 1,
+      "clean_lines": 4,
+      "controls_with_right_dates": 0,
+      "duplicates": 0,
+      "false": [
+        "TPD \u00b7 volatility \u00b7 2015\u20132024 \u00b7 watch (shape) \u2014 no control planted on this line"
+      ],
+      "false_claims": 1,
+      "fingerprint": "8a469a29a39e4175",
+      "fp_per_claim": 1.0,
+      "hits": [],
+      "loose_recall": 0.0,
+      "misses": [],
+      "non_claim_findings": 42,
+      "not_scored_reason": "",
+      "off_vocabulary_claims": 0,
+      "precision": 0.0,
+      "scenario": "corpus",
+      "scored": true,
+      "shape_claims": 1,
+      "shape_precision": 0.0,
+      "strict_claims": 0,
+      "strict_recall": 0.0,
+      "truth_source": "screen_truth.json",
+      "truth_units": 0,
+      "truth_unparsed": []
+    },
+    {
+      "bundle": "corpus_d1s1_20261015_174350",
+      "by_shape": {
+        "drift": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        },
+        "shock": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        }
+      },
+      "claims": 5,
+      "clean_line_claims": 0,
+      "clean_lines": 2,
+      "controls_with_right_dates": 2,
+      "duplicates": 1,
+      "false": [
+        "IP \u00b7 shock \u00b7 2015\u20132020 \u00b7 material (changepoint) \u2014 shape mismatch (claimed shock, planted drift)",
+        "Death \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2014 duplicate of the claim already credited to Death \u00b7 shock \u00b7 2021\u20132024 \u00b7 down \u00b7 x0.72",
+        "Death \u00b7 drift \u00b7 2015\u20132024 \u00b7 material (trend) \u2014 shape mismatch (claimed drift, planted shock)"
+      ],
+      "false_claims": 3,
+      "fingerprint": "048a30f4921156d0",
+      "fp_per_claim": 0.6,
+      "hits": [
+        "Death \u00b7 shock \u00b7 2021\u20132024 \u00b7 material (shape) \u2192 Death \u00b7 shock \u00b7 2021\u20132024 \u00b7 down \u00b7 x0.72 [strict, right dates]",
+        "IP \u00b7 shock \u00b7 2015\u20132020 \u00b7 material (changepoint) \u2192 IP \u00b7 drift \u00b7 2015\u20132024 \u00b7 up \u00b7 +0.14/yr [loose]",
+        "Death \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2192 Death \u00b7 shock \u00b7 2021\u20132024 \u00b7 down \u00b7 x0.72 [strict]",
+        "IP \u00b7 drift \u00b7 2015\u20132024 \u00b7 material (shape) \u2192 IP \u00b7 drift \u00b7 2015\u20132024 \u00b7 up \u00b7 +0.14/yr [strict, right dates]",
+        "Death \u00b7 drift \u00b7 2015\u20132024 \u00b7 material (trend) \u2192 Death \u00b7 shock \u00b7 2021\u20132024 \u00b7 down \u00b7 x0.72 [loose]"
+      ],
+      "loose_recall": 1.0,
+      "misses": [],
+      "non_claim_findings": 39,
+      "not_scored_reason": "",
+      "off_vocabulary_claims": 0,
+      "precision": 0.4,
+      "scenario": "corpus",
+      "scored": true,
+      "shape_claims": 5,
+      "shape_precision": 0.4,
+      "strict_claims": 2,
+      "strict_recall": 1.0,
+      "truth_source": "screen_truth.json",
+      "truth_units": 2,
+      "truth_unparsed": []
+    },
+    {
+      "bundle": "corpus_d1s1_20261015_174417",
+      "by_shape": {
+        "drift": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        },
+        "shock": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        }
+      },
+      "claims": 5,
+      "clean_line_claims": 1,
+      "clean_lines": 2,
+      "controls_with_right_dates": 1,
+      "duplicates": 1,
+      "false": [
+        "IP \u00b7 shock \u00b7 2021\u20132024 \u00b7 material (shape) \u2014 shape mismatch (claimed shock, planted drift)",
+        "TPD \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2014 duplicate of the claim already credited to TPD \u00b7 shock \u00b7 2018\u20132019 \u00b7 up \u00b7 x1.45",
+        "IP Recovery \u00b7 volatility \u00b7 2015\u20132024 \u00b7 watch (shape) \u2014 no control planted on this line"
+      ],
+      "false_claims": 3,
+      "fingerprint": "3cd580c93e17690b",
+      "fp_per_claim": 0.6,
+      "hits": [
+        "TPD \u00b7 shock \u00b7 2018\u20132019 \u00b7 material (shape) \u2192 TPD \u00b7 shock \u00b7 2018\u20132019 \u00b7 up \u00b7 x1.45 [strict, right dates]",
+        "IP \u00b7 shock \u00b7 2021\u20132024 \u00b7 material (shape) \u2192 IP \u00b7 drift \u00b7 2018\u20132024 \u00b7 up \u00b7 +0.06/yr [loose]",
+        "TPD \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2192 TPD \u00b7 shock \u00b7 2018\u20132019 \u00b7 up \u00b7 x1.45 [strict]",
+        "IP \u00b7 drift \u00b7 2015\u20132024 \u00b7 material (trend) \u2192 IP \u00b7 drift \u00b7 2018\u20132024 \u00b7 up \u00b7 +0.06/yr [strict]"
+      ],
+      "loose_recall": 1.0,
+      "misses": [],
+      "non_claim_findings": 40,
+      "not_scored_reason": "",
+      "off_vocabulary_claims": 0,
+      "precision": 0.4,
+      "scenario": "corpus",
+      "scored": true,
+      "shape_claims": 5,
+      "shape_precision": 0.4,
+      "strict_claims": 2,
+      "strict_recall": 1.0,
+      "truth_source": "screen_truth.json",
+      "truth_units": 2,
+      "truth_unparsed": []
+    },
+    {
+      "bundle": "corpus_d1s1_20261015_174457",
+      "by_shape": {
+        "drift": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        },
+        "shock": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        }
+      },
+      "claims": 4,
+      "clean_line_claims": 0,
+      "clean_lines": 2,
+      "controls_with_right_dates": 1,
+      "duplicates": 1,
+      "false": [
+        "IP \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2014 duplicate of the claim already credited to IP \u00b7 shock \u00b7 2017\u20132018 \u00b7 up \u00b7 x1.28",
+        "Death \u00b7 shock \u00b7 2021\u20132023 \u00b7 watch (shape) \u2014 shape mismatch (claimed shock, planted drift)"
+      ],
+      "false_claims": 2,
+      "fingerprint": "ce26c2a7e4eff53d",
+      "fp_per_claim": 0.5,
+      "hits": [
+        "IP \u00b7 shock \u00b7 2017\u20132018 \u00b7 material (shape) \u2192 IP \u00b7 shock \u00b7 2017\u20132018 \u00b7 up \u00b7 x1.28 [strict, right dates]",
+        "IP \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2192 IP \u00b7 shock \u00b7 2017\u20132018 \u00b7 up \u00b7 x1.28 [strict]",
+        "Death \u00b7 drift \u00b7 2015\u20132024 \u00b7 material (trend) \u2192 Death \u00b7 drift \u00b7 2019\u20132023 \u00b7 up \u00b7 +0.1/yr [strict]",
+        "Death \u00b7 shock \u00b7 2021\u20132023 \u00b7 watch (shape) \u2192 Death \u00b7 drift \u00b7 2019\u20132023 \u00b7 up \u00b7 +0.1/yr [loose]"
+      ],
+      "loose_recall": 1.0,
+      "misses": [],
+      "non_claim_findings": 40,
+      "not_scored_reason": "",
+      "off_vocabulary_claims": 0,
+      "precision": 0.5,
+      "scenario": "corpus",
+      "scored": true,
+      "shape_claims": 4,
+      "shape_precision": 0.5,
+      "strict_claims": 2,
+      "strict_recall": 1.0,
+      "truth_source": "screen_truth.json",
+      "truth_units": 2,
+      "truth_unparsed": []
+    },
+    {
+      "bundle": "corpus_d1s1_20261015_174516",
+      "by_shape": {
+        "drift": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        },
+        "shock": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        }
+      },
+      "claims": 4,
+      "clean_line_claims": 1,
+      "clean_lines": 2,
+      "controls_with_right_dates": 1,
+      "duplicates": 0,
+      "false": [
+        "CI \u00b7 shock \u00b7 2015\u20132020 \u00b7 material (changepoint) \u2014 shape mismatch (claimed shock, planted drift)",
+        "IP \u00b7 volatility \u00b7 2015\u20132024 \u00b7 watch (shape) \u2014 no control planted on this line"
+      ],
+      "false_claims": 2,
+      "fingerprint": "aa19320256cd0f8e",
+      "fp_per_claim": 0.5,
+      "hits": [
+        "CI \u00b7 shock \u00b7 2015\u20132020 \u00b7 material (changepoint) \u2192 CI \u00b7 drift \u00b7 2017\u20132024 \u00b7 down \u00b7 -0.06/yr [loose]",
+        "CI \u00b7 drift \u00b7 2015\u20132024 \u00b7 material (shape) \u2192 CI \u00b7 drift \u00b7 2017\u20132024 \u00b7 down \u00b7 -0.06/yr [strict]",
+        "Death \u00b7 shock \u00b7 2018\u20132019 \u00b7 watch (shape) \u2192 Death \u00b7 shock \u00b7 2018\u20132019 \u00b7 up \u00b7 x1.28 [strict, right dates]"
+      ],
+      "loose_recall": 1.0,
+      "misses": [],
+      "non_claim_findings": 41,
+      "not_scored_reason": "",
+      "off_vocabulary_claims": 0,
+      "precision": 0.5,
+      "scenario": "corpus",
+      "scored": true,
+      "shape_claims": 4,
+      "shape_precision": 0.5,
+      "strict_claims": 2,
+      "strict_recall": 1.0,
+      "truth_source": "screen_truth.json",
+      "truth_units": 2,
+      "truth_unparsed": []
+    },
+    {
+      "bundle": "corpus_d1v1s1_20261015_174337",
+      "by_shape": {
+        "drift": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        },
+        "shock": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        },
+        "volatility": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        }
+      },
+      "claims": 6,
+      "clean_line_claims": 0,
+      "clean_lines": 1,
+      "controls_with_right_dates": 3,
+      "duplicates": 1,
+      "false": [
+        "Death \u00b7 shock \u00b7 2015\u20132020 \u00b7 material (changepoint) \u2014 shape mismatch (claimed shock, planted drift)",
+        "TPD \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2014 duplicate of the claim already credited to TPD \u00b7 shock \u00b7 2016\u20132017 \u00b7 down \u00b7 x0.72",
+        "TPD \u00b7 drift \u00b7 2015\u20132024 \u00b7 watch (trend) \u2014 shape mismatch (claimed drift, planted shock)"
+      ],
+      "false_claims": 3,
+      "fingerprint": "fb039e75e17c6e03",
+      "fp_per_claim": 0.5,
+      "hits": [
+        "TPD \u00b7 shock \u00b7 2016\u20132017 \u00b7 material (shape) \u2192 TPD \u00b7 shock \u00b7 2016\u20132017 \u00b7 down \u00b7 x0.72 [strict, right dates]",
+        "Death \u00b7 shock \u00b7 2015\u20132020 \u00b7 material (changepoint) \u2192 Death \u00b7 drift \u00b7 2015\u20132024 \u00b7 up \u00b7 +0.06/yr [loose]",
+        "TPD \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2192 TPD \u00b7 shock \u00b7 2016\u20132017 \u00b7 down \u00b7 x0.72 [strict]",
+        "CI \u00b7 volatility \u00b7 2015\u20132024 \u00b7 material (shape) \u2192 CI \u00b7 volatility \u00b7 2015\u20132024 \u00b7 sigma=0.14 [strict, right dates]",
+        "Death \u00b7 drift \u00b7 2015\u20132024 \u00b7 material (shape) \u2192 Death \u00b7 drift \u00b7 2015\u20132024 \u00b7 up \u00b7 +0.06/yr [strict, right dates]",
+        "TPD \u00b7 drift \u00b7 2015\u20132024 \u00b7 watch (trend) \u2192 TPD \u00b7 shock \u00b7 2016\u20132017 \u00b7 down \u00b7 x0.72 [loose]"
+      ],
+      "loose_recall": 1.0,
+      "misses": [],
+      "non_claim_findings": 39,
+      "not_scored_reason": "",
+      "off_vocabulary_claims": 0,
+      "precision": 0.5,
+      "scenario": "corpus",
+      "scored": true,
+      "shape_claims": 6,
+      "shape_precision": 0.5,
+      "strict_claims": 3,
+      "strict_recall": 1.0,
+      "truth_source": "screen_truth.json",
+      "truth_units": 3,
+      "truth_unparsed": []
+    },
+    {
+      "bundle": "corpus_d1v1s1_20261015_174432",
+      "by_shape": {
+        "drift": {
+          "loose": 1,
+          "planted": 1,
+          "strict": 0
+        },
+        "shock": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        },
+        "volatility": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        }
+      },
+      "claims": 4,
+      "clean_line_claims": 0,
+      "clean_lines": 1,
+      "controls_with_right_dates": 2,
+      "duplicates": 1,
+      "false": [
+        "TPD \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2014 duplicate of the claim already credited to TPD \u00b7 shock \u00b7 2021\u20132024 \u00b7 up \u00b7 x1.45",
+        "Death \u00b7 shock \u00b7 2017\u20132021 \u00b7 watch (shape) \u2014 shape mismatch (claimed shock, planted drift)"
+      ],
+      "false_claims": 2,
+      "fingerprint": "2ec567da154bd466",
+      "fp_per_claim": 0.5,
+      "hits": [
+        "TPD \u00b7 shock \u00b7 2021\u20132024 \u00b7 material (shape) \u2192 TPD \u00b7 shock \u00b7 2021\u20132024 \u00b7 up \u00b7 x1.45 [strict, right dates]",
+        "TPD \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2192 TPD \u00b7 shock \u00b7 2021\u20132024 \u00b7 up \u00b7 x1.45 [strict]",
+        "IP \u00b7 volatility \u00b7 2015\u20132024 \u00b7 material (shape) \u2192 IP \u00b7 volatility \u00b7 2015\u20132024 \u00b7 sigma=0.14 [strict, right dates]",
+        "Death \u00b7 shock \u00b7 2017\u20132021 \u00b7 watch (shape) \u2192 Death \u00b7 drift \u00b7 2015\u20132021 \u00b7 up \u00b7 +0.06/yr [loose]"
+      ],
+      "loose_recall": 1.0,
+      "misses": [
+        "Death \u00b7 drift \u00b7 2015\u20132021 \u00b7 up \u00b7 +0.06/yr \u2014 only a loose claim: shape said shock over 2017\u20132021, planted drift over 2015\u20132021"
+      ],
+      "non_claim_findings": 41,
+      "not_scored_reason": "",
+      "off_vocabulary_claims": 0,
+      "precision": 0.5,
+      "scenario": "corpus",
+      "scored": true,
+      "shape_claims": 4,
+      "shape_precision": 0.5,
+      "strict_claims": 2,
+      "strict_recall": 0.6667,
+      "truth_source": "screen_truth.json",
+      "truth_units": 3,
+      "truth_unparsed": []
+    },
+    {
+      "bundle": "corpus_d1v1s1_20261015_174552",
+      "by_shape": {
+        "drift": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        },
+        "shock": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        },
+        "volatility": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        }
+      },
+      "claims": 5,
+      "clean_line_claims": 0,
+      "clean_lines": 1,
+      "controls_with_right_dates": 2,
+      "duplicates": 1,
+      "false": [
+        "Death \u00b7 shock \u00b7 2021\u20132024 \u00b7 material (changepoint) \u2014 shape mismatch (claimed shock, planted drift)",
+        "IP \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2014 duplicate of the claim already credited to IP \u00b7 shock \u00b7 2017\u20132018 \u00b7 down \u00b7 x0.72"
+      ],
+      "false_claims": 2,
+      "fingerprint": "57b4b52a00a27ec3",
+      "fp_per_claim": 0.4,
+      "hits": [
+        "IP \u00b7 shock \u00b7 2017\u20132018 \u00b7 material (shape) \u2192 IP \u00b7 shock \u00b7 2017\u20132018 \u00b7 down \u00b7 x0.72 [strict, right dates]",
+        "Death \u00b7 shock \u00b7 2021\u20132024 \u00b7 material (changepoint) \u2192 Death \u00b7 drift \u00b7 2018\u20132024 \u00b7 down \u00b7 -0.1/yr [loose]",
+        "IP \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2192 IP \u00b7 shock \u00b7 2017\u20132018 \u00b7 down \u00b7 x0.72 [strict]",
+        "CI \u00b7 volatility \u00b7 2015\u20132024 \u00b7 material (shape) \u2192 CI \u00b7 volatility \u00b7 2015\u20132024 \u00b7 sigma=0.26 [strict, right dates]",
+        "Death \u00b7 drift \u00b7 2015\u20132024 \u00b7 material (shape) \u2192 Death \u00b7 drift \u00b7 2018\u20132024 \u00b7 down \u00b7 -0.1/yr [strict]"
+      ],
+      "loose_recall": 1.0,
+      "misses": [],
+      "non_claim_findings": 40,
+      "not_scored_reason": "",
+      "off_vocabulary_claims": 0,
+      "precision": 0.6,
+      "scenario": "corpus",
+      "scored": true,
+      "shape_claims": 5,
+      "shape_precision": 0.6,
+      "strict_claims": 3,
+      "strict_recall": 1.0,
+      "truth_source": "screen_truth.json",
+      "truth_units": 3,
+      "truth_unparsed": []
+    },
+    {
+      "bundle": "corpus_d1v1s1_20261015_174611",
+      "by_shape": {
+        "drift": {
+          "loose": 1,
+          "planted": 1,
+          "strict": 0
+        },
+        "shock": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        },
+        "volatility": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        }
+      },
+      "claims": 8,
+      "clean_line_claims": 2,
+      "clean_lines": 1,
+      "controls_with_right_dates": 1,
+      "duplicates": 0,
+      "false": [
+        "IP \u00b7 volatility \u00b7 2019\u20132021 \u00b7 material (shape) \u2014 shape mismatch (claimed volatility, planted drift)",
+        "CI \u00b7 drift \u00b7 2015\u20132024 \u00b7 watch (trend) \u2014 shape mismatch (claimed drift, planted shock)",
+        "IP \u00b7 shock \u00b7 2022\u20132024 \u00b7 material (changepoint) \u2014 window mismatch (claimed 2022\u20132024, planted 2015\u20132021)",
+        "CI \u00b7 shock \u00b7 2019\u20132024 \u00b7 material (shape) \u2014 window mismatch (claimed 2019\u20132024, planted 2015\u20132018)",
+        "TPD \u00b7 cell \u00b7 2015\u20132024 \u00b7 material (factor_outlier) \u2014 no control planted on this line",
+        "TPD \u00b7 drift \u00b7 2015\u20132024 \u00b7 watch (shape) \u2014 no control planted on this line"
+      ],
+      "false_claims": 6,
+      "fingerprint": "8bc721b139b6ac8d",
+      "fp_per_claim": 0.75,
+      "hits": [
+        "IP \u00b7 volatility \u00b7 2019\u20132021 \u00b7 material (shape) \u2192 IP \u00b7 drift \u00b7 2015\u20132021 \u00b7 down \u00b7 -0.14/yr [loose]",
+        "CI \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2192 CI \u00b7 shock \u00b7 2015\u20132018 \u00b7 up \u00b7 x1.8 [strict]",
+        "Death \u00b7 volatility \u00b7 2015\u20132024 \u00b7 material (shape) \u2192 Death \u00b7 volatility \u00b7 2015\u20132024 \u00b7 sigma=0.09 [strict, right dates]",
+        "CI \u00b7 drift \u00b7 2015\u20132024 \u00b7 watch (trend) \u2192 CI \u00b7 shock \u00b7 2015\u20132018 \u00b7 up \u00b7 x1.8 [loose]"
+      ],
+      "loose_recall": 1.0,
+      "misses": [
+        "IP \u00b7 drift \u00b7 2015\u20132021 \u00b7 down \u00b7 -0.14/yr \u2014 only a loose claim: shape said volatility over 2019\u20132021, planted drift over 2015\u20132021"
+      ],
+      "non_claim_findings": 38,
+      "not_scored_reason": "",
+      "off_vocabulary_claims": 1,
+      "precision": 0.25,
+      "scenario": "corpus",
+      "scored": true,
+      "shape_claims": 7,
+      "shape_precision": 0.2857,
+      "strict_claims": 2,
+      "strict_recall": 0.6667,
+      "truth_source": "screen_truth.json",
+      "truth_units": 3,
+      "truth_unparsed": []
+    },
+    {
+      "bundle": "corpus_d1v1s1_20261015_193558",
+      "by_shape": {
+        "drift": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        },
+        "shock": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        },
+        "volatility": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        }
+      },
+      "claims": 6,
+      "clean_line_claims": 0,
+      "clean_lines": 1,
+      "controls_with_right_dates": 3,
+      "duplicates": 1,
+      "false": [
+        "TPD \u00b7 shock \u00b7 2015\u20132019 \u00b7 material (changepoint) \u2014 shape mismatch (claimed shock, planted drift)",
+        "CI \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2014 duplicate of the claim already credited to CI \u00b7 shock \u00b7 2018\u20132021 \u00b7 up \u00b7 x1.28",
+        "TPD \u00b7 cell \u00b7 2015\u20132024 \u00b7 material (factor_outlier) \u2014 cell claim cannot match a planted shape (nearest: drift 2015\u20132024)"
+      ],
+      "false_claims": 3,
+      "fingerprint": "94f4701e2ad63473",
+      "fp_per_claim": 0.5,
+      "hits": [
+        "CI \u00b7 shock \u00b7 2018\u20132021 \u00b7 material (shape) \u2192 CI \u00b7 shock \u00b7 2018\u20132021 \u00b7 up \u00b7 x1.28 [strict, right dates]",
+        "TPD \u00b7 shock \u00b7 2015\u20132019 \u00b7 material (changepoint) \u2192 TPD \u00b7 drift \u00b7 2015\u20132024 \u00b7 up \u00b7 +0.06/yr [loose]",
+        "CI \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2192 CI \u00b7 shock \u00b7 2018\u20132021 \u00b7 up \u00b7 x1.28 [strict]",
+        "IP \u00b7 volatility \u00b7 2015\u20132024 \u00b7 material (shape) \u2192 IP \u00b7 volatility \u00b7 2015\u20132024 \u00b7 sigma=0.2 [strict, right dates]",
+        "TPD \u00b7 drift \u00b7 2015\u20132024 \u00b7 material (shape) \u2192 TPD \u00b7 drift \u00b7 2015\u20132024 \u00b7 up \u00b7 +0.06/yr [strict, right dates]",
+        "TPD \u00b7 cell \u00b7 2015\u20132024 \u00b7 material (factor_outlier) \u2192 TPD \u00b7 drift \u00b7 2015\u20132024 \u00b7 up \u00b7 +0.06/yr [loose]"
+      ],
+      "loose_recall": 1.0,
+      "misses": [],
+      "non_claim_findings": 39,
+      "not_scored_reason": "",
+      "off_vocabulary_claims": 1,
+      "precision": 0.5,
+      "scenario": "corpus",
+      "scored": true,
+      "shape_claims": 5,
+      "shape_precision": 0.6,
+      "strict_claims": 3,
+      "strict_recall": 1.0,
+      "truth_source": "screen_truth.json",
+      "truth_units": 3,
+      "truth_unparsed": []
+    },
+    {
+      "bundle": "corpus_d1v1s1r1_20261015_174249",
+      "by_shape": {
+        "drift": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        },
+        "recovery": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        },
+        "shock": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        },
+        "volatility": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        }
+      },
+      "claims": 10,
+      "clean_line_claims": 0,
+      "clean_lines": 1,
+      "controls_with_right_dates": 3,
+      "duplicates": 2,
+      "false": [
+        "TPD \u00b7 shock \u00b7 2015\u20132020 \u00b7 material (changepoint) \u2014 shape mismatch (claimed shock, planted drift)",
+        "CI \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2014 duplicate of the claim already credited to CI \u00b7 shock \u00b7 2021\u20132024 \u00b7 up \u00b7 x1.45",
+        "IP Recovery \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2014 shape mismatch (claimed shock, planted recovery)",
+        "IP Recovery \u00b7 cell \u00b7 2015\u20132024 \u00b7 material (factor_outlier) \u2014 duplicate of the claim already credited to IP Recovery \u00b7 recovery \u00b7 2015\u20132024 \u00b7 down \u00b7 Other x0.7",
+        "IP Recovery \u00b7 volatility \u00b7 2016\u20132019 \u00b7 watch (shape) \u2014 shape mismatch (claimed volatility, planted recovery)",
+        "IP \u00b7 shock \u00b7 2015\u20132019 \u00b7 material (changepoint) \u2014 window mismatch (claimed 2015\u20132019, planted 2020\u20132024)"
+      ],
+      "false_claims": 6,
+      "fingerprint": "92193cc38a1bf299",
+      "fp_per_claim": 0.6,
+      "hits": [
+        "IP Recovery \u00b7 recovery \u00b7 not year-local \u00b7 material (recovery) \u2192 IP Recovery \u00b7 recovery \u00b7 2015\u20132024 \u00b7 down \u00b7 Other x0.7 [strict, right dates]",
+        "CI \u00b7 shock \u00b7 2021\u20132024 \u00b7 material (shape) \u2192 CI \u00b7 shock \u00b7 2021\u20132024 \u00b7 up \u00b7 x1.45 [strict, right dates]",
+        "TPD \u00b7 shock \u00b7 2015\u20132020 \u00b7 material (changepoint) \u2192 TPD \u00b7 drift \u00b7 2019\u20132024 \u00b7 up \u00b7 +0.14/yr [loose]",
+        "CI \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2192 CI \u00b7 shock \u00b7 2021\u20132024 \u00b7 up \u00b7 x1.45 [strict]",
+        "IP Recovery \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2192 IP Recovery \u00b7 recovery \u00b7 2015\u20132024 \u00b7 down \u00b7 Other x0.7 [loose]",
+        "TPD \u00b7 drift \u00b7 2015\u20132024 \u00b7 material (shape) \u2192 TPD \u00b7 drift \u00b7 2019\u20132024 \u00b7 up \u00b7 +0.14/yr [strict]",
+        "IP Recovery \u00b7 cell \u00b7 2015\u20132024 \u00b7 material (factor_outlier) \u2192 IP Recovery \u00b7 recovery \u00b7 2015\u20132024 \u00b7 down \u00b7 Other x0.7 [strict, right dates]",
+        "IP \u00b7 volatility \u00b7 2022\u20132023 \u00b7 watch (shape) \u2192 IP \u00b7 volatility \u00b7 2020\u20132024 \u00b7 sigma=0.26 [strict, right dates]",
+        "IP Recovery \u00b7 volatility \u00b7 2016\u20132019 \u00b7 watch (shape) \u2192 IP Recovery \u00b7 recovery \u00b7 2015\u20132024 \u00b7 down \u00b7 Other x0.7 [loose]"
+      ],
+      "loose_recall": 1.0,
+      "misses": [],
+      "non_claim_findings": 36,
+      "not_scored_reason": "",
+      "off_vocabulary_claims": 1,
+      "precision": 0.4,
+      "scenario": "corpus",
+      "scored": true,
+      "shape_claims": 9,
+      "shape_precision": 0.4444,
+      "strict_claims": 4,
+      "strict_recall": 1.0,
+      "truth_source": "screen_truth.json",
+      "truth_units": 4,
+      "truth_unparsed": []
+    },
+    {
+      "bundle": "corpus_d1v1s1r1_20261015_174640",
+      "by_shape": {
+        "drift": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        },
+        "recovery": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 0
+        },
+        "shock": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        },
+        "volatility": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        }
+      },
+      "claims": 6,
+      "clean_line_claims": 1,
+      "clean_lines": 1,
+      "controls_with_right_dates": 3,
+      "duplicates": 1,
+      "false": [
+        "Death \u00b7 shock \u00b7 2022\u20132024 \u00b7 material (changepoint) \u2014 shape mismatch (claimed shock, planted drift)",
+        "IP \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2014 duplicate of the claim already credited to IP \u00b7 shock \u00b7 2017\u20132018 \u00b7 up \u00b7 x1.8",
+        "TPD \u00b7 volatility \u00b7 2015\u20132024 \u00b7 watch (shape) \u2014 no control planted on this line"
+      ],
+      "false_claims": 3,
+      "fingerprint": "76b085d56c915ccb",
+      "fp_per_claim": 0.5,
+      "hits": [
+        "IP \u00b7 shock \u00b7 2017\u20132018 \u00b7 material (shape) \u2192 IP \u00b7 shock \u00b7 2017\u20132018 \u00b7 up \u00b7 x1.8 [strict, right dates]",
+        "Death \u00b7 shock \u00b7 2022\u20132024 \u00b7 material (changepoint) \u2192 Death \u00b7 drift \u00b7 2015\u20132024 \u00b7 down \u00b7 -0.1/yr [loose]",
+        "CI \u00b7 volatility \u00b7 2017\u20132024 \u00b7 material (shape) \u2192 CI \u00b7 volatility \u00b7 2015\u20132024 \u00b7 sigma=0.09 [strict, right dates]",
+        "IP \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2192 IP \u00b7 shock \u00b7 2017\u20132018 \u00b7 up \u00b7 x1.8 [strict]",
+        "Death \u00b7 drift \u00b7 2015\u20132024 \u00b7 material (shape) \u2192 Death \u00b7 drift \u00b7 2015\u20132024 \u00b7 down \u00b7 -0.1/yr [strict, right dates]"
+      ],
+      "loose_recall": 0.75,
+      "misses": [
+        "IP Recovery \u00b7 recovery \u00b7 2015\u20132024 \u00b7 down \u00b7 Neurological x0.5 \u2014 nothing claimed this line"
+      ],
+      "non_claim_findings": 40,
+      "not_scored_reason": "",
+      "off_vocabulary_claims": 0,
+      "precision": 0.5,
+      "scenario": "corpus",
+      "scored": true,
+      "shape_claims": 6,
+      "shape_precision": 0.5,
+      "strict_claims": 3,
+      "strict_recall": 0.75,
+      "truth_source": "screen_truth.json",
+      "truth_units": 4,
+      "truth_unparsed": []
+    },
+    {
+      "bundle": "corpus_s1_20261015_174304",
+      "by_shape": {
+        "shock": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        }
+      },
+      "claims": 3,
+      "clean_line_claims": 1,
+      "clean_lines": 3,
+      "controls_with_right_dates": 1,
+      "duplicates": 1,
+      "false": [
+        "TPD \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2014 duplicate of the claim already credited to TPD \u00b7 shock \u00b7 2020\u20132021 \u00b7 down \u00b7 x0.72",
+        "IP Recovery \u00b7 volatility \u00b7 2015\u20132024 \u00b7 watch (shape) \u2014 no control planted on this line"
+      ],
+      "false_claims": 2,
+      "fingerprint": "215bdf0ad797c3cd",
+      "fp_per_claim": 0.6667,
+      "hits": [
+        "TPD \u00b7 shock \u00b7 2020\u20132021 \u00b7 material (shape) \u2192 TPD \u00b7 shock \u00b7 2020\u20132021 \u00b7 down \u00b7 x0.72 [strict, right dates]",
+        "TPD \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2192 TPD \u00b7 shock \u00b7 2020\u20132021 \u00b7 down \u00b7 x0.72 [strict]"
+      ],
+      "loose_recall": 1.0,
+      "misses": [],
+      "non_claim_findings": 41,
+      "not_scored_reason": "",
+      "off_vocabulary_claims": 0,
+      "precision": 0.3333,
+      "scenario": "corpus",
+      "scored": true,
+      "shape_claims": 3,
+      "shape_precision": 0.3333,
+      "strict_claims": 1,
+      "strict_recall": 1.0,
+      "truth_source": "screen_truth.json",
+      "truth_units": 1,
+      "truth_unparsed": []
+    },
+    {
+      "bundle": "corpus_s1_20261015_174323",
+      "by_shape": {
+        "shock": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        }
+      },
+      "claims": 4,
+      "clean_line_claims": 2,
+      "clean_lines": 3,
+      "controls_with_right_dates": 1,
+      "duplicates": 1,
+      "false": [
+        "CI \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2014 duplicate of the claim already credited to CI \u00b7 shock \u00b7 2018\u20132021 \u00b7 up \u00b7 x1.45",
+        "Death \u00b7 volatility \u00b7 2015\u20132024 \u00b7 watch (shape) \u2014 no control planted on this line",
+        "TPD \u00b7 volatility \u00b7 2015\u20132024 \u00b7 watch (shape) \u2014 no control planted on this line"
+      ],
+      "false_claims": 3,
+      "fingerprint": "ce911f87021de767",
+      "fp_per_claim": 0.75,
+      "hits": [
+        "CI \u00b7 shock \u00b7 2018\u20132021 \u00b7 material (shape) \u2192 CI \u00b7 shock \u00b7 2018\u20132021 \u00b7 up \u00b7 x1.45 [strict, right dates]",
+        "CI \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2192 CI \u00b7 shock \u00b7 2018\u20132021 \u00b7 up \u00b7 x1.45 [strict]"
+      ],
+      "loose_recall": 1.0,
+      "misses": [],
+      "non_claim_findings": 41,
+      "not_scored_reason": "",
+      "off_vocabulary_claims": 0,
+      "precision": 0.25,
+      "scenario": "corpus",
+      "scored": true,
+      "shape_claims": 4,
+      "shape_precision": 0.25,
+      "strict_claims": 1,
+      "strict_recall": 1.0,
+      "truth_source": "screen_truth.json",
+      "truth_units": 1,
+      "truth_unparsed": []
+    },
+    {
+      "bundle": "corpus_s1_20261015_174625",
+      "by_shape": {
+        "shock": {
+          "loose": 0,
+          "planted": 1,
+          "strict": 1
+        }
+      },
+      "claims": 4,
+      "clean_line_claims": 2,
+      "clean_lines": 3,
+      "controls_with_right_dates": 1,
+      "duplicates": 1,
+      "false": [
+        "CI \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2014 duplicate of the claim already credited to CI \u00b7 shock \u00b7 2022\u20132024 \u00b7 down \u00b7 x0.72",
+        "TPD \u00b7 volatility \u00b7 2017\u20132019 \u00b7 watch (shape) \u2014 no control planted on this line",
+        "IP \u00b7 volatility \u00b7 2015\u20132024 \u00b7 watch (shape) \u2014 no control planted on this line"
+      ],
+      "false_claims": 3,
+      "fingerprint": "6329c752f024283c",
+      "fp_per_claim": 0.75,
+      "hits": [
+        "CI \u00b7 shock \u00b7 2022\u20132024 \u00b7 material (shape) \u2192 CI \u00b7 shock \u00b7 2022\u20132024 \u00b7 down \u00b7 x0.72 [strict, right dates]",
+        "CI \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2192 CI \u00b7 shock \u00b7 2022\u20132024 \u00b7 down \u00b7 x0.72 [strict]"
+      ],
+      "loose_recall": 1.0,
+      "misses": [],
+      "non_claim_findings": 41,
+      "not_scored_reason": "",
+      "off_vocabulary_claims": 0,
+      "precision": 0.25,
+      "scenario": "corpus",
+      "scored": true,
+      "shape_claims": 4,
+      "shape_precision": 0.25,
+      "strict_claims": 1,
+      "strict_recall": 1.0,
+      "truth_source": "screen_truth.json",
+      "truth_units": 1,
+      "truth_unparsed": []
+    },
+    {
+      "bundle": "corpus_s2_20261015_174404",
+      "by_shape": {
+        "shock": {
+          "loose": 0,
+          "planted": 2,
+          "strict": 2
+        }
+      },
+      "claims": 3,
+      "clean_line_claims": 1,
+      "clean_lines": 3,
+      "controls_with_right_dates": 0,
+      "duplicates": 0,
+      "false": [
+        "IP Recovery \u00b7 volatility \u00b7 2015\u20132024 \u00b7 watch (shape) \u2014 no control planted on this line"
+      ],
+      "false_claims": 1,
+      "fingerprint": "9ce8bf8f3a6ea69e",
+      "fp_per_claim": 0.3333,
+      "hits": [
+        "CI \u00b7 shock \u00b7 2015\u20132021 \u00b7 material (changepoint) \u2192 CI \u00b7 shock \u00b7 2020\u20132022 \u00b7 down \u00b7 x0.72 [strict]",
+        "CI \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2192 CI \u00b7 shock \u00b7 2019\u20132021 \u00b7 up \u00b7 x1.45 [strict]"
+      ],
+      "loose_recall": 1.0,
+      "misses": [],
+      "non_claim_findings": 40,
+      "not_scored_reason": "",
+      "off_vocabulary_claims": 0,
+      "precision": 0.6667,
+      "scenario": "corpus",
+      "scored": true,
+      "shape_claims": 3,
+      "shape_precision": 0.6667,
+      "strict_claims": 2,
+      "strict_recall": 1.0,
+      "truth_source": "screen_truth.json",
+      "truth_units": 2,
+      "truth_unparsed": []
+    },
+    {
+      "bundle": "corpus_s2_20261015_174531",
+      "by_shape": {
+        "shock": {
+          "loose": 0,
+          "planted": 2,
+          "strict": 1
+        }
+      },
+      "claims": 3,
+      "clean_line_claims": 0,
+      "clean_lines": 3,
+      "controls_with_right_dates": 0,
+      "duplicates": 0,
+      "false": [
+        "IP \u00b7 shock \u00b7 2015\u20132021 \u00b7 material (changepoint) \u2014 direction mismatch (claimed up, planted down)",
+        "IP \u00b7 volatility \u00b7 2022\u20132024 \u00b7 material (shape) \u2014 window mismatch (claimed 2022\u20132024, planted 2015\u20132017)"
+      ],
+      "false_claims": 2,
+      "fingerprint": "957704571a4441c6",
+      "fp_per_claim": 0.6667,
+      "hits": [
+        "IP \u00b7 shock \u00b7 2015\u20132021 \u00b7 material (changepoint) \u2192 IP \u00b7 shock \u00b7 2015\u20132017 \u00b7 down \u00b7 x0.72 [loose]",
+        "IP \u00b7 shock \u00b7 2015\u20132024 \u00b7 material (level) \u2192 IP \u00b7 shock \u00b7 2015\u20132017 \u00b7 down \u00b7 x0.72 [strict]"
+      ],
+      "loose_recall": 0.5,
+      "misses": [
+        "IP \u00b7 shock \u00b7 2019\u20132021 \u00b7 down \u00b7 x0.62 \u2014 window mismatch (claimed 2022\u20132024, planted 2015\u20132017)"
+      ],
+      "non_claim_findings": 40,
+      "not_scored_reason": "",
+      "off_vocabulary_claims": 0,
+      "precision": 0.3333,
+      "scenario": "corpus",
+      "scored": true,
+      "shape_claims": 3,
+      "shape_precision": 0.3333,
+      "strict_claims": 1,
+      "strict_recall": 0.5,
+      "truth_source": "screen_truth.json",
+      "truth_units": 2,
+      "truth_unparsed": []
+    }
+  ],
+  "view": {
+    "factor": "No factor",
+    "include_info": false,
+    "scope": "All"
+  }
+}

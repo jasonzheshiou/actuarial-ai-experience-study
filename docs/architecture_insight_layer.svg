@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1300" viewBox="0 0 1560 1300" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4a5568"/>
+    </marker>
+    <marker id="arwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8795a8"/>
+    </marker>
+    <style>
+      .panel { fill:#ffffff; stroke:#c7d2de; stroke-width:1.2; }
+      .frame { fill:#fbfcfd; stroke:#c7d2de; stroke-width:1.2; stroke-dasharray:5 4; }
+      .title { font-size:23px; font-weight:700; fill:#1b2430; }
+      .sub   { font-size:13.5px; fill:#5b6b7f; }
+      .h     { font-size:14.5px; font-weight:700; fill:#1b2430; }
+      .grp   { font-size:13px; font-weight:700; fill:#3f4b5c; letter-spacing:.2px; }
+      .b     { font-size:12px; fill:#39434f; }
+      .b2    { font-size:11.5px; fill:#5b6b7f; }
+      .mono  { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:11.5px; fill:#1b2430; }
+      .step  { font-size:10.5px; font-weight:700; fill:#ffffff; }
+      .lbl   { font-size:11.5px; fill:#6b7889; font-style:italic; }
+      .acc   { stroke-width:3.5; }
+    </style>
+  </defs>
+
+  <rect width="1560" height="1300" fill="#f5f7fa"/>
+
+  <text class="title" x="24" y="42">Architecture D — the insight layer</text>
+  <text class="sub" x="24" y="68">The model narrates, transforms compute: every verdict is a published statistic graded against a null the line itself produced. 19 books · 34/38 controls · 83 claims · 41.0% precision</text>
+
+  <!-- ============================ LEFT RAIL: RULES ============================ -->
+  <rect class="panel" x="24" y="96" width="196" height="1096" rx="8"/>
+  <rect x="24" y="96" width="4.5" height="1096" fill="#4a5568"/>
+  <text class="h" x="40" y="124">Rules the layout</text>
+  <text class="h" x="40" y="141">is built on</text>
+
+  <text class="grp" x="40" y="176">Narration vs compute</text>
+  <text class="b2" x="40" y="194">The model never produces a</text>
+  <text class="b2" x="40" y="209">number. Every figure it may</text>
+  <text class="b2" x="40" y="224">quote is a published statistic.</text>
+
+  <text class="grp" x="40" y="256">Demote, never delete</text>
+  <text class="b2" x="40" y="274">A withheld claim keeps its</text>
+  <text class="b2" x="40" y="289">statistics, its evidence card</text>
+  <text class="b2" x="40" y="304">and a trace of why it lost.</text>
+
+  <text class="grp" x="40" y="336">Publish the bar</text>
+  <text class="b2" x="40" y="354">Verdict plus threshold plus</text>
+  <text class="b2" x="40" y="369">observation. A threshold</text>
+  <text class="b2" x="40" y="384">nobody can look up is faith.</text>
+
+  <text class="grp" x="40" y="416">One definition</text>
+  <text class="b2" x="40" y="434">per concept: floors_from,</text>
+  <text class="b2" x="40" y="449">tight_p, one phi per line,</text>
+  <text class="b2" x="40" y="464">one conditional cell test.</text>
+
+  <text class="grp" x="40" y="496">Measure the null</text>
+  <text class="b2" x="40" y="514">When the asymptotics are</text>
+  <text class="b2" x="40" y="529">fiction — thin cells, searched</text>
+  <text class="b2" x="40" y="544">breaks, pockets — draw it.</text>
+
+  <text class="grp" x="40" y="576">Claims are decisions</text>
+  <text class="b2" x="40" y="594">Detection asks "distinguishable</text>
+  <text class="b2" x="40" y="609">from nothing?". Claiming asks</text>
+  <text class="b2" x="40" y="624">"worth a pricing decision?"</text>
+
+  <text class="grp" x="40" y="656">Condition on the</text>
+  <text class="b2" x="40" y="674">line's own experience</text>
+  <text class="b2" x="40" y="692">Year conditioning removed</text>
+  <text class="b2" x="40" y="707">whole-year moves from cell</text>
+  <text class="b2" x="40" y="722">tests; pocket conditioning</text>
+  <text class="b2" x="40" y="737">removed line moves from levels.</text>
+
+  <text class="grp" x="40" y="769">Negative results</text>
+  <text class="b2" x="40" y="787">stay pinned by tests rather</text>
+  <text class="b2" x="40" y="802">than being fitted away. The</text>
+  <text class="b2" x="40" y="817">sensitivity ladder keeps its</text>
+  <text class="b2" x="40" y="832">row showing what must be</text>
+  <text class="b2" x="40" y="847">invisible to a shape test.</text>
+
+  <text class="grp" x="40" y="879">Read the scorer</text>
+  <text class="b2" x="40" y="897">by running it. Controls that</text>
+  <text class="b2" x="40" y="912">"vanished" were a marking</text>
+  <text class="b2" x="40" y="927">artefact, not a regression.</text>
+
+  <!-- ============================ ROW A: INPUTS ============================ -->
+  <rect class="panel" x="240" y="100" width="296" height="86" rx="7"/>
+  <rect x="240" y="100" width="4" height="86" fill="#2f6f8f"/>
+  <text class="h" x="256" y="122">Bundle on disk</text>
+  <text class="mono" x="256" y="141">data/mixed_signals_d1v1s1r1_…/</text>
+  <text class="b2" x="256" y="158">claims, expected, exposure, lapses,</text>
+  <text class="b2" x="256" y="173">policies, cohort basis per cell</text>
+
+  <rect class="panel" x="552" y="100" width="304" height="86" rx="7"/>
+  <rect x="552" y="100" width="4" height="86" fill="#2f6f8f"/>
+  <text class="h" x="568" y="122">data_store — dict contract</text>
+  <text class="mono" x="568" y="141">ae_by_year · ae_by_factor_year</text>
+  <text class="b2" x="568" y="158">lapse_by_factor_year · recovery_by_factor_year ·</text>
+  <text class="b2" x="568" y="173">cell frames per measure · built by _store</text>
+
+  <rect class="panel" x="872" y="100" width="264" height="86" rx="7"/>
+  <rect x="872" y="100" width="4" height="86" fill="#2f6f8f"/>
+  <text class="h" x="888" y="122">AnalysisConfig</text>
+  <text class="b2" x="888" y="141">confidence_level → alpha</text>
+  <text class="b2" x="888" y="158">exposure basis · view · active factor</text>
+  <text class="b2" x="888" y="173">cache key = bundle + config + view</text>
+
+  <path d="M 388 186 V 196 H 620 V 206" fill="none" stroke="#4a5568" stroke-width="1.4" marker-end="url(#arw)"/>
+  <path d="M 704 186 V 206" fill="none" stroke="#4a5568" stroke-width="1.4" marker-end="url(#arw)"/>
+  <path d="M 1004 186 V 196 H 800 V 206" fill="none" stroke="#4a5568" stroke-width="1.4" marker-end="url(#arw)"/>
+
+  <!-- ctx -->
+  <rect class="panel" x="420" y="208" width="580" height="90" rx="7"/>
+  <rect x="420" y="208" width="4" height="90" fill="#7a4fa3"/>
+  <text class="h" x="436" y="230">AnalysisContext (ctx) — read-only to every detector</text>
+  <text class="mono" x="436" y="249">store · cfg · scope · factor · dispersion{} · calibration{}</text>
+  <text class="b2" x="436" y="267">line_path(line) · by_factor() · by_factor_year() · phi_for(line)</text>
+  <text class="b2" x="436" y="283">null_floors(line, test, …) · fingerprint · one shared answer per question</text>
+
+  <path d="M 710 298 V 318" fill="none" stroke="#4a5568" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <!-- ============================ ROW B: ENGINE ============================ -->
+  <rect class="panel" x="240" y="320" width="896" height="126" rx="7"/>
+  <rect x="240" y="320" width="4" height="126" fill="#a33b3b"/>
+  <text class="h" x="256" y="342">pipeline/insights/stats/_engine.py — run_all(ctx, only=None)</text>
+  <text class="lbl" x="694" y="342">METHOD_VERSION 2026-11-pockets-conditioned-on-line, in the cache key</text>
+  <text class="b2" x="256" y="360">Never raises: a detector failure is recorded against its id and the run continues, so "found nothing" is never mistaken for "never ran".</text>
+
+  <rect x="256" y="372" width="200" height="60" rx="5" fill="#eef3f8" stroke="#c7d2de"/>
+  <text class="b" x="268" y="390"><tspan font-weight="700">1 · dispersion</tspan></text>
+  <text class="b2" x="268" y="406">by_line(ctx) once, before</text>
+  <text class="b2" x="268" y="420">anyone asks: nine detectors,</text>
+  <text class="b2" x="268" y="428">one phi per line</text>
+
+  <rect x="466" y="372" width="220" height="60" rx="5" fill="#eef3f8" stroke="#c7d2de"/>
+  <text class="b" x="478" y="390"><tspan font-weight="700">2 · detectors()</tspan></text>
+  <text class="b2" x="478" y="406">discovered as stats/d*.py,</text>
+  <text class="b2" x="478" y="420">each timed, isolated,</text>
+  <text class="b2" x="478" y="428">annotated with its own alpha</text>
+
+  <rect x="696" y="372" width="212" height="60" rx="5" fill="#eef3f8" stroke="#c7d2de"/>
+  <text class="b" x="708" y="390"><tspan font-weight="700">3 · apply_ownership()</tspan></text>
+  <text class="b2" x="708" y="406">folds before weights: one</text>
+  <text class="b2" x="708" y="420">claim per line per shape</text>
+  <text class="b2" x="708" y="428">family, evidence carried</text>
+
+  <rect x="918" y="372" width="202" height="60" rx="5" fill="#eef3f8" stroke="#c7d2de"/>
+  <text class="b" x="930" y="390"><tspan font-weight="700">4 · apply_gates()</tspan></text>
+  <text class="b2" x="930" y="406">is it worth claiming? bars</text>
+  <text class="b2" x="930" y="420">and observations kept for</text>
+  <text class="b2" x="930" y="428">the ones that pass too</text>
+
+
+  <path d="M 360 446 V 466" fill="none" stroke="#4a5568" stroke-width="1.6" marker-end="url(#arw)"/>
+  <path d="M 918 446 V 466" fill="none" stroke="#4a5568" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <!-- ============================ ROW C: DETECTORS ============================ -->
+  <rect class="frame" x="240" y="468" width="440" height="322" rx="8"/>
+  <text class="grp" x="256" y="490">Line-shape probes</text>
+  <text class="b2" x="256" y="506">One claim per line per family, owned by the best-equipped probe.</text>
+
+  <rect class="panel" x="256" y="516" width="408" height="64" rx="5"/>
+  <text class="mono" x="266" y="534">d15_shape</text>
+  <text class="b2" x="352" y="534">the contest: shapes fitted against each other</text>
+  <text class="b2" x="266" y="552">penalised by how much better the fit is than this line's own</text>
+  <text class="b2" x="266" y="568">noise allows. Owns the family: level, drift and step fold in.</text>
+
+  <rect class="panel" x="256" y="588" width="408" height="42" rx="5"/>
+  <text class="mono" x="266" y="606">d00_level</text>
+  <text class="b2" x="352" y="606">offset — the line's A/E over the whole window</text>
+  <text class="b2" x="266" y="622">family: offset</text>
+
+  <rect class="panel" x="256" y="638" width="408" height="42" rx="5"/>
+  <text class="mono" x="266" y="656">d10_trend</text>
+  <text class="b2" x="352" y="656">drift — Mann-Kendall tau, slope per year, interval</text>
+  <text class="b2" x="266" y="672">family: drift</text>
+
+  <rect class="panel" x="256" y="688" width="408" height="42" rx="5"/>
+  <text class="mono" x="266" y="706">d20_changepoint</text>
+  <text class="b2" x="380" y="706">step — one searched break, over the window</text>
+  <text class="b2" x="266" y="722">family: step · the break search is calibrated too</text>
+
+  <rect class="panel" x="256" y="738" width="408" height="42" rx="5"/>
+  <text class="mono" x="266" y="756">d60_period_shift</text>
+  <text class="b2" x="392" y="756">block — a step fixed at the window midpoint</text>
+  <text class="b2" x="266" y="772">family: step · loses to a searched break, and says so</text>
+
+  <rect class="frame" x="696" y="468" width="440" height="322" rx="8"/>
+  <text class="grp" x="712" y="490">Slice probes</text>
+  <text class="b2" x="712" y="506">Each claims a slice — a level, a diagnosis — not a shape.</text>
+
+  <rect class="panel" x="712" y="516" width="408" height="42" rx="5"/>
+  <text class="mono" x="722" y="534">d30_factor_outlier</text>
+  <text class="b2" x="856" y="534">pocket: this level vs its own line</text>
+  <text class="b2" x="722" y="550">screens every level, reports the worst three, charges all of them</text>
+
+  <rect class="panel" x="712" y="566" width="408" height="42" rx="5"/>
+  <text class="mono" x="722" y="584">d50_hypothesis</text>
+  <text class="b2" x="856" y="584">cell fit, conditioned within year</text>
+  <text class="b2" x="722" y="600">pooled chi-squared stays as read-back, never the verdict</text>
+
+  <rect class="panel" x="712" y="616" width="408" height="42" rx="5"/>
+  <text class="mono" x="722" y="634">d80_recovery</text>
+  <text class="b2" x="856" y="634">recovery shift by diagnosis vs expectation</text>
+  <text class="b2" x="722" y="650">planted through a factor, credited at line level</text>
+
+  <rect class="panel" x="712" y="666" width="408" height="42" rx="5"/>
+  <text class="mono" x="722" y="684">d70_concentration</text>
+  <text class="b2" x="868" y="684">claim concentration across cells</text>
+  <text class="b2" x="722" y="700">a few cells can carry a line; a line-level test cannot see it</text>
+
+  <rect class="panel" x="712" y="716" width="408" height="58" rx="5"/>
+  <text class="mono" x="722" y="734">d90_lapse · dA0_coverage · d40_evidence</text>
+  <text class="b2" x="722" y="750">termination behaviour across cells; lapse and termination rates</text>
+  <text class="b2" x="722" y="766">coverage of exposure and cohort, and the evidence rows a finding cites</text>
+
+  <path d="M 360 790 V 806" fill="none" stroke="#4a5568" stroke-width="1.6" marker-end="url(#arw)"/>
+  <path d="M 918 790 V 806" fill="none" stroke="#4a5568" stroke-width="1.6" marker-end="url(#arw)"/>
+  <text class="lbl" x="240" y="822">Every detector calls into this library; none of them defines a threshold of its own.</text>
+
+  <!-- ============================ ROW D: METHOD LIBRARY ============================ -->
+  <rect class="frame" x="240" y="828" width="896" height="196" rx="8"/>
+  <text class="grp" x="256" y="850">The method library — seven layers, each measured against the corpus before it shipped</text>
+
+  <rect class="panel" x="256" y="860" width="204" height="72" rx="5"/>
+  <rect x="256" y="860" width="204" height="17" fill="#b8761f"/>
+  <text class="step" x="264" y="873">step 2 · _dispersion.py</text>
+  <text class="b2" x="264" y="892">Per-line phi from realised</text>
+  <text class="b2" x="264" y="906">year scatter. Every deviance</text>
+  <text class="b2" x="264" y="920">is divided by it, not assumed 1.</text>
+
+  <rect class="panel" x="472" y="860" width="204" height="72" rx="5"/>
+  <rect x="472" y="860" width="204" height="17" fill="#b8761f"/>
+  <text class="step" x="480" y="873">step 3 · _shapes.py</text>
+  <text class="b2" x="480" y="892">Shape contest against 200</text>
+  <text class="b2" x="480" y="906">shapeless decades: p floor</text>
+  <text class="b2" x="480" y="920">1/201 is resolution, not doubt</text>
+
+  <rect class="panel" x="688" y="860" width="204" height="72" rx="5"/>
+  <rect x="688" y="860" width="204" height="17" fill="#b8761f"/>
+  <text class="step" x="696" y="873">step 4 · _calibration.py</text>
+  <text class="b2" x="696" y="892">Nulls drawn per line and test,</text>
+  <text class="b2" x="696" y="906">2,000 draws, permutation p,</text>
+  <text class="b2" x="696" y="920">floors_from = one definition</text>
+
+  <rect class="panel" x="904" y="860" width="216" height="72" rx="5"/>
+  <rect x="904" y="860" width="216" height="17" fill="#b8761f"/>
+  <text class="step" x="912" y="873">step 5 · _materiality.py</text>
+  <text class="b2" x="912" y="892">Size, pocket and stream gates.</text>
+  <text class="b2" x="912" y="906">A watch must beat what its own</text>
+  <text class="b2" x="912" y="920">family reaches by chance.</text>
+
+  <rect class="panel" x="256" y="942" width="204" height="70" rx="5"/>
+  <rect x="256" y="942" width="204" height="17" fill="#b8761f"/>
+  <text class="step" x="264" y="955">step 6 · _ownership.py</text>
+  <text class="b2" x="264" y="974">One claim per line per family.</text>
+  <text class="b2" x="264" y="988">Folds carry evidence; genuine</text>
+  <text class="b2" x="264" y="1002">disagreements stay claimed.</text>
+
+  <rect class="panel" x="472" y="942" width="204" height="70" rx="5"/>
+  <rect x="472" y="942" width="204" height="17" fill="#b8761f"/>
+  <text class="step" x="480" y="955">step 6 · _cellshape.py</text>
+  <text class="b2" x="480" y="974">Cell chi-squared conditioned</text>
+  <text class="b2" x="480" y="988">within year, so a whole-year</text>
+  <text class="b2" x="480" y="1002">stays invisible; Cohen's w.</text>
+
+  <rect class="panel" x="688" y="942" width="204" height="70" rx="5"/>
+  <rect x="688" y="942" width="204" height="17" fill="#b8761f"/>
+  <text class="step" x="696" y="955">step 7 · _pockets.py</text>
+  <text class="b2" x="696" y="974">Pocket expectation re-priced</text>
+  <text class="b2" x="696" y="988">by the line's own yearly A/E;</text>
+  <text class="b2" x="696" y="1002">years unmatched leave both sides.</text>
+
+  <rect class="panel" x="904" y="942" width="216" height="70" rx="5"/>
+  <rect x="904" y="942" width="216" height="17" fill="#6b7889"/>
+  <text class="step" x="912" y="955">shared · _stats.py</text>
+  <text class="b2" x="912" y="974">alpha_for · poisson_deviance ·</text>
+  <text class="b2" x="912" y="988">tight_p, so a 1-in-10^37 rejection</text>
+  <text class="b2" x="912" y="1002">prints 1.1e-137, never p = 0.0</text>
+
+  <path d="M 385 1024 V 1044" fill="none" stroke="#4a5568" stroke-width="1.6" marker-end="url(#arw)"/>
+  <text class="lbl" x="400" y="1040">findings + verdicts, assembled by the engine into one report</text>
+
+  <!-- ============================ ROW E: OUTPUT ============================ -->
+  <rect class="panel" x="240" y="1046" width="290" height="146" rx="7"/>
+  <rect x="240" y="1046" width="4" height="146" fill="#1f7a5c"/>
+  <text class="h" x="256" y="1068">StatReport</text>
+  <text class="b2" x="256" y="1086">findings · materiality verdicts</text>
+  <text class="b2" x="256" y="1101">ownership folds + disagreements</text>
+  <text class="b2" x="256" y="1116">dispersion + calibration appendices</text>
+  <text class="b2" x="256" y="1131">detector_errors · detector_ms · alpha</text>
+  <text class="b2" x="256" y="1146">key + fingerprint: a rerun can be</text>
+  <text class="b2" x="256" y="1161">shown to be the same, not re-guessed</text>
+  <text class="mono" x="256" y="1180">render_text() → the model's prompt</text>
+
+  <path d="M 530 1119 H 552" fill="none" stroke="#4a5568" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <rect class="panel" x="554" y="1046" width="282" height="146" rx="7"/>
+  <rect x="554" y="1046" width="4" height="146" fill="#1f7a5c"/>
+  <text class="h" x="570" y="1068">slide_05 — the screen</text>
+  <text class="b2" x="570" y="1086">Each line's shape claim with its</text>
+  <text class="b2" x="570" y="1101">folded evidence underneath it.</text>
+  <text class="b2" x="570" y="1116">Null-floor appendix: what each</text>
+  <text class="b2" x="570" y="1131">line's own noise reaches.</text>
+  <text class="b2" x="570" y="1146">Materiality verdicts, withheld and</text>
+  <text class="b2" x="570" y="1161">passed. "One claim per line".</text>
+  <text class="b2" x="570" y="1180">Raw statistics as calculated.</text>
+
+  <path d="M 836 1119 H 858" fill="none" stroke="#4a5568" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <rect class="panel" x="860" y="1046" width="276" height="146" rx="7"/>
+  <rect x="860" y="1046" width="4" height="146" fill="#1f7a5c"/>
+  <text class="h" x="876" y="1068">slide_06 · slide_07</text>
+  <text class="b2" x="876" y="1086">Recommendations and ask-data</text>
+  <text class="b2" x="876" y="1101">answer, written from the report's</text>
+  <text class="b2" x="876" y="1116">own text: no table the reader</text>
+  <text class="b2" x="876" y="1131">cannot also see.</text>
+  <text class="b2" x="876" y="1149">Local model over HTTP;</text>
+  <text class="b2" x="876" y="1164">Streamlit served over Tailscale,</text>
+  <text class="b2" x="876" y="1180">single process, no network egress.</text>
+
+  <rect class="panel" x="240" y="1210" width="896" height="62" rx="7"/>
+  <rect x="240" y="1210" width="4" height="62" fill="#a33b3b"/>
+  <text class="h" x="256" y="1232">insights/_ledger.py — the publication guard</text>
+  <text class="b2" x="256" y="1250">unsourced_numbers(prose, ledger): every figure in model prose must appear as a published statistic or a headline</text>
+  <text class="b2" x="256" y="1264">figure. Anything else is flagged on the card. Evidence rows are shown to people, not quoted by models — that is what keeps the check strict.</text>
+
+  <path d="M 998 1192 V 1206 H 700 V 1208" fill="none" stroke="#4a5568" stroke-width="1.4" marker-end="url(#arw)"/>
+
+  <!-- ============================ RIGHT RAIL ============================ -->
+  <rect class="panel" x="1202" y="96" width="334" height="228" rx="7"/>
+  <rect x="1202" y="96" width="4.5" height="228" fill="#1f7a5c"/>
+  <text class="h" x="1218" y="118">Measured, same rubric throughout</text>
+  <text class="b2" x="1218" y="138">Corpus, 19 books · 38 planted controls</text>
+  <text class="b" x="1218" y="158">strict controls  34 / 38</text>
+  <text class="b" x="1218" y="175">claims           148 → 83</text>
+  <text class="b" x="1218" y="192">precision        23.0% → 41.0%</text>
+  <text class="b" x="1218" y="209">cell claims      68 → 3</text>
+  <text class="b" x="1218" y="226">claims on clean lines  50 → 14</text>
+  <text class="b2" x="1218" y="247">Loose recall and right dates unchanged:</text>
+  <text class="b2" x="1218" y="262">94.7% and 25. Nothing planted was lost.</text>
+  <text class="b2" x="1218" y="282">Shipped book: 4/4 controls from 11</text>
+  <text class="b2" x="1218" y="297">claims at 36.4%, and its untouched line</text>
+  <text class="b2" x="1218" y="312">now produces no claim at all.</text>
+
+  <rect class="panel" x="1202" y="340" width="334" height="228" rx="7"/>
+  <rect x="1202" y="340" width="4.5" height="228" fill="#b8761f"/>
+  <text class="h" x="1218" y="362">Deliberately not done</text>
+  <text class="b2" x="1218" y="382">· No one-claim rule across pockets: the</text>
+  <text class="b2" x="1218" y="396">recovery offset is still claimed at three</text>
+  <text class="b2" x="1218" y="410">levels of one dimension, because its</text>
+  <text class="b2" x="1218" y="424">neighbours absorb the claims.</text>
+  <text class="b2" x="1218" y="444">· No cell-level ground truth: adding cell</text>
+  <text class="b2" x="1218" y="458">controls would make pockets scoreable</text>
+  <text class="b2" x="1218" y="472">for accuracy, and would invalidate every</text>
+  <text class="b2" x="1218" y="486">baseline in these docs.</text>
+  <text class="b2" x="1218" y="506">· 13 cross-family duplicates kept as the</text>
+  <text class="b2" x="1218" y="520">premium for never silently dropping a</text>
+  <text class="b2" x="1218" y="534">probe that disagrees with the card.</text>
+  <text class="b2" x="1218" y="554">· 33 line-shape misses are resolution-bound</text>
+  <text class="b2" x="1218" y="568">at the contest's 1-in-201 floor.</text>
+
+  <rect class="panel" x="1202" y="584" width="334" height="200" rx="7"/>
+  <rect x="1202" y="584" width="4.5" height="200" fill="#2f6f8f"/>
+  <text class="h" x="1218" y="606">Runtime</text>
+  <text class="b2" x="1218" y="626">Single Streamlit process; the screen is</text>
+  <text class="b2" x="1218" y="640">calculated on click and cached by</text>
+  <text class="b2" x="1218" y="654">bundle + config + view + method.</text>
+  <text class="b2" x="1218" y="674">Engine duration on the shipped book:</text>
+  <text class="b2" x="1218" y="688">11.5 s for twelve detectors, including</text>
+  <text class="b2" x="1218" y="702">every simulated null it grades against.</text>
+  <text class="b2" x="1218" y="722">Local model endpoint over LAN; no</text>
+  <text class="b2" x="1218" y="736">training loop, no data leaving the box.</text>
+  <text class="b2" x="1218" y="756">Pipeline edits need a process restart:</text>
+  <text class="b2" x="1218" y="770">imported modules are not hot-swapped,</text>
+  <text class="b2" x="1218" y="780">and the version token does the rest.</text>
+
+  <rect class="panel" x="1202" y="800" width="334" height="392" rx="7"/>
+  <rect x="1202" y="800" width="4.5" height="392" fill="#a33b3b"/>
+  <text class="h" x="1218" y="822">Evaluation harness — offline</text>
+  <text class="mono" x="1218" y="841">evaluation/score_screen.py</text>
+  <text class="b2" x="1218" y="861">strict = right line + right shape</text>
+  <text class="b2" x="1218" y="875">+ overlapping window</text>
+  <text class="b2" x="1218" y="890">loose = right line + window</text>
+  <text class="b2" x="1218" y="905">One credit per control; repeats are</text>
+  <text class="b2" x="1218" y="919">counted as duplicates, not hits.</text>
+  <text class="b2" x="1218" y="939">material + watch = claims.</text>
+  <text class="b2" x="1218" y="953">INFO is the screen reporting a null,</text>
+  <text class="b2" x="1218" y="967">and is not scored as a miss.</text>
+  <text class="b2" x="1218" y="987">The screen reads data and never the</text>
+  <text class="b2" x="1218" y="1001">answer key; only this harness opens</text>
+  <text class="b2" x="1218" y="1015">scenario_notes.json, and a test</text>
+  <text class="b2" x="1218" y="1029">enforces that separation.</text>
+  <text class="b2" x="1218" y="1049">Corpus books carry one to four controls</text>
+  <text class="b2" x="1218" y="1063">and always leave at least one line</text>
+  <text class="b2" x="1218" y="1077">untouched — that clean line is where</text>
+  <text class="b2" x="1218" y="1091">false positives are visible.</text>
+  <text class="b2" x="1218" y="1111">Cell and factor claims are off-vocabulary</text>
+  <text class="b2" x="1218" y="1125">here: nothing is planted at cell level, so</text>
+  <text class="b2" x="1218" y="1139">the scorer cannot credit them even when</text>
+  <text class="b2" x="1218" y="1153">they are true. That is why the pocket</text>
+  <text class="b2" x="1218" y="1167">fix had to be a better statistic.</text>
+
+  <path d="M 1156 1100 H 1198" fill="none" stroke="#8795a8" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#arwd)"/>
+  <text class="lbl" x="1140" y="1090">scored</text>
+</svg>

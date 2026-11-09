@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="720" viewBox="0 0 1320 720" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7f"/>
+    </marker>
+    <style>
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .h { font-size:16px; font-weight:700; fill:#1b2430; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .m { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; fill:#1b2430; }
+      .g { font-size:12.5px; fill:#1f7a5c; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+    </style>
+  </defs>
+  <rect width="1320" height="720" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">Variation 6 — the four shapes that cross between layers</text>
+  <text class="s" x="60" y="72">Nothing else passes a boundary. Learn these four and the codebase stops being mysterious.</text>
+
+  <rect class="p" x="60" y="100" width="280" height="500" rx="10"/>
+  <rect x="60" y="100" width="280" height="30" fill="#2f6f8f"/>
+  <text class="h" x="76" y="121" fill="#fff">data_store — a dict</text>
+  <text class="m" x="76" y="152">ae_by_year</text>
+  <text class="m" x="76" y="172">ae_by_factor</text>
+  <text class="m" x="76" y="192">ae_by_factor_year</text>
+  <text class="m" x="76" y="212">termination_by_year</text>
+  <text class="m" x="76" y="232">recovery_by_factor_year</text>
+  <text class="m" x="76" y="252">lapse_by_factor_year</text>
+  <text class="m" x="76" y="272">assumption tables</text>
+  <text class="m" x="76" y="292">bundle metadata</text>
+  <line x1="76" y1="312" x2="324" y2="312" stroke="#e2e8ef" stroke-width="1.3"/>
+  <text class="b" x="76" y="336">Keys, not objects, so a</text>
+  <text class="b" x="76" y="354">missing table is an obvious</text>
+  <text class="b" x="76" y="372">absence rather than a</text>
+  <text class="b" x="76" y="390">half-populated object.</text>
+  <text class="g" x="76" y="418">Guarantee: one answer</text>
+  <text class="g" x="76" y="436">per question. If two views</text>
+  <text class="g" x="76" y="454">disagree, the bug is here.</text>
+
+  <path d="M 340 340 H 376" stroke="#5b6b7f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <rect class="p" x="380" y="100" width="280" height="500" rx="10"/>
+  <rect x="380" y="100" width="280" height="30" fill="#7a4fa3"/>
+  <text class="h" x="396" y="121" fill="#fff">StatContext — read-only</text>
+  <text class="m" x="396" y="152">store · cfg · scope · factor</text>
+  <text class="m" x="396" y="172">dispersion{}</text>
+  <text class="m" x="396" y="192">calibration{}</text>
+  <line x1="396" y1="212" x2="644" y2="212" stroke="#e2e8ef" stroke-width="1.3"/>
+  <text class="m" x="396" y="236">line_path(line)</text>
+  <text class="m" x="396" y="256">by_factor()</text>
+  <text class="m" x="396" y="276">by_factor_year()</text>
+  <text class="m" x="396" y="296">phi_for(line)</text>
+  <text class="m" x="396" y="316">null_floors(line, test, …)</text>
+  <line x1="396" y1="336" x2="644" y2="336" stroke="#e2e8ef" stroke-width="1.3"/>
+  <text class="b" x="396" y="360">A detector cannot reach the</text>
+  <text class="b" x="396" y="378">raw store, so it cannot</text>
+  <text class="b" x="396" y="396">quietly redefine a measure</text>
+  <text class="b" x="396" y="414">the chart already defined.</text>
+  <text class="g" x="396" y="442">Guarantee: dispersion and</text>
+  <text class="g" x="396" y="460">calibration are computed</text>
+  <text class="g" x="396" y="478">once and shared, never</text>
+  <text class="g" x="396" y="496">re-measured per detector.</text>
+
+  <path d="M 660 340 H 696" stroke="#5b6b7f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <rect class="p" x="700" y="100" width="280" height="500" rx="10"/>
+  <rect x="700" y="100" width="280" height="30" fill="#b8761f"/>
+  <text class="h" x="716" y="121" fill="#fff">StatFinding — one claim</text>
+  <text class="m" x="716" y="152">id · subject · measure</text>
+  <text class="m" x="716" y="172">severity · kind</text>
+  <text class="m" x="716" y="192">headline</text>
+  <text class="m" x="716" y="212">statistics{}</text>
+  <text class="m" x="716" y="232">evidence[] · size</text>
+  <text class="m" x="716" y="252">method · cross_check</text>
+  <text class="m" x="716" y="272">tests_run</text>
+  <line x1="716" y1="292" x2="964" y2="292" stroke="#e2e8ef" stroke-width="1.3"/>
+  <text class="b" x="716" y="316">The headline is prose, so</text>
+  <text class="b" x="716" y="334">it is checked against</text>
+  <text class="b" x="716" y="352">statistics{}: a figure in</text>
+  <text class="b" x="716" y="370">the sentence that is not in</text>
+  <text class="b" x="716" y="388">the dict is a defect.</text>
+  <text class="g" x="716" y="416">Guarantee: every claim</text>
+  <text class="g" x="716" y="434">arrives with the test that</text>
+  <text class="g" x="716" y="452">graded it, how many tests</text>
+  <text class="g" x="716" y="470">were run to find it, and</text>
+  <text class="g" x="716" y="488">whether it corroborated itself.</text>
+
+  <path d="M 980 340 H 1016" stroke="#5b6b7f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <rect class="p" x="1020" y="100" width="240" height="500" rx="10"/>
+  <rect x="1020" y="100" width="240" height="30" fill="#a33b3b"/>
+  <text class="h" x="1036" y="121" fill="#fff">StatReport — one run</text>
+  <text class="m" x="1036" y="152">findings[]</text>
+  <text class="m" x="1036" y="172">dispersion + note</text>
+  <text class="m" x="1036" y="192">calibration + note</text>
+  <text class="m" x="1036" y="212">materiality verdicts</text>
+  <text class="m" x="1036" y="232">ownership folds</text>
+  <text class="m" x="1036" y="252">detector_errors</text>
+  <text class="m" x="1036" y="272">detector_ms · alpha</text>
+  <text class="m" x="1036" y="292">key · fingerprint</text>
+  <line x1="1036" y1="312" x2="1244" y2="312" stroke="#e2e8ef" stroke-width="1.3"/>
+  <text class="b" x="1036" y="336">render_text() turns this</text>
+  <text class="b" x="1036" y="354">into the model's whole</text>
+  <text class="b" x="1036" y="372">world: what it cannot see</text>
+  <text class="b" x="1036" y="390">it cannot invent.</text>
+  <text class="g" x="1036" y="418">Guarantee: the screen, the</text>
+  <text class="g" x="1036" y="436">recommendation and the</text>
+  <text class="g" x="1036" y="454">export are three readings</text>
+  <text class="g" x="1036" y="472">of one object, so they</text>
+  <text class="g" x="1036" y="490">cannot drift apart.</text>
+
+  <text class="cap" x="60" y="638">Use this one when you are adding something: pick which of the four shapes it belongs in, and the rest of the design follows.</text>
+  <text class="cap" x="60" y="660">INFO findings live here too — a demoted claim keeps its statistics and its evidence, it just stops being a claim.</text>
+</svg>

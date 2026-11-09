@@ -1,0 +1,241 @@
+bundle,scenario,line,detector,shape,window,direction,severity,effect,excess_claims,p_value,credited,strict,right_dates,planted_shape,reason
+corpus_20261015_174201,corpus,CI,hypothesis,cell-shape,2015–2024,,material,0.7398,96.0,0.000167,0,0,0,,no control planted on this line
+corpus_20261015_174201,corpus,CI,factor_outlier,cell,2015–2024,up,watch,0.0456,121.2,0.023926,0,0,0,,no control planted on this line
+corpus_20261015_174201,corpus,CI,factor_outlier,cell,2015–2024,down,watch,0.0488,-78.8,0.114882,0,0,0,,no control planted on this line
+corpus_20261015_174201,corpus,IP Recovery,factor_outlier,cell,2015–2024,up,watch,0.1028,59.1,0.043608,0,0,0,,no control planted on this line
+corpus_20261015_174201,corpus,IP Recovery,factor_outlier,cell,2015–2024,down,watch,0.1028,-77.0,0.039515,0,0,0,,no control planted on this line
+corpus_20261015_174201,corpus,IP,factor_outlier,cell,2015–2024,down,watch,0.0429,-101.9,0.030564,0,0,0,,no control planted on this line
+corpus_20261015_174216,corpus,Death,level,shock,2015–2024,down,material,0.0428,-214.0,0.002999,0,0,0,,no control planted on this line
+corpus_20261015_174216,corpus,IP,period_shift,shock,2020–2024,up,watch,0.0381,331.8,0.029485,0,0,0,,no control planted on this line
+corpus_20261015_174216,corpus,IP Recovery,shape,volatility,2017–2024,,watch,1.6670,,0.218905,0,0,0,,no control planted on this line
+corpus_20261015_174216,corpus,CI,factor_outlier,cell,2015–2024,down,watch,0.0580,-71.3,0.062523,0,0,0,,no control planted on this line
+corpus_20261015_174216,corpus,Death,factor_outlier,cell,2015–2024,up,watch,0.0866,5.8,0.900207,0,0,0,,no control planted on this line
+corpus_20261015_174216,corpus,Death,factor_outlier,cell,2015–2024,down,watch,0.1170,-71.0,0.000998,0,0,0,,no control planted on this line
+corpus_20261015_174236,corpus,Death,hypothesis,cell-shape,2015–2024,,material,1.1478,84.0,0.000015,0,0,0,,no control planted on this line
+corpus_20261015_174236,corpus,TPD,shape,volatility,2015–2024,,watch,1.0190,,1.000000,0,0,0,,no control planted on this line
+corpus_20261015_174236,corpus,CI,factor_outlier,cell,2015–2024,up,watch,0.0668,64.2,0.065804,0,0,0,,no control planted on this line
+corpus_20261015_174236,corpus,CI,factor_outlier,cell,2015–2024,down,watch,0.1523,-36.4,0.018414,0,0,0,,no control planted on this line
+corpus_20261015_174236,corpus,IP Recovery,factor_outlier,cell,2015–2024,down,watch,0.0583,-116.3,0.018632,0,0,0,,no control planted on this line
+corpus_20261015_174236,corpus,IP,factor_outlier,cell,2015–2024,up,watch,0.0593,122.8,0.065920,0,0,0,,no control planted on this line
+corpus_d1s1_20261015_174350,corpus,Death,changepoint,shock,2021–2024,down,material,0.2981,-691.4,0.000500,1,1,1,shock,
+corpus_d1s1_20261015_174350,corpus,Death,shape,shock,2021–2024,down,material,0.7026,-902.6,0.004975,0,0,0,,duplicate of the claim already credited to Death · shock · 2021–2024 · down · x0.72
+corpus_d1s1_20261015_174350,corpus,Death,period_shift,shock,2020–2024,down,material,0.2685,-961.9,0.000500,0,0,0,,duplicate of the claim already credited to Death · shock · 2021–2024 · down · x0.72
+corpus_d1s1_20261015_174350,corpus,IP,period_shift,shock,2015–2019,up,material,0.5097,3476.2,0.000500,0,0,0,,"shape mismatch (claimed shock, planted drift)"
+corpus_d1s1_20261015_174350,corpus,IP,changepoint,shock,2015–2020,up,material,0.4848,1485.5,0.000500,0,0,0,,"shape mismatch (claimed shock, planted drift)"
+corpus_d1s1_20261015_174350,corpus,Death,level,shock,2015–2024,down,material,0.1066,-533.0,0.000500,0,0,0,,duplicate of the claim already credited to Death · shock · 2021–2024 · down · x0.72
+corpus_d1s1_20261015_174350,corpus,IP,shape,drift,2015–2024,up,material,1.1162,5449.5,0.004975,1,1,1,drift,
+corpus_d1s1_20261015_174350,corpus,Death,trend,drift,2015–2024,down,material,0.5042,-533.0,0.003998,0,0,0,,"shape mismatch (claimed drift, planted shock)"
+corpus_d1s1_20261015_174350,corpus,IP,trend,drift,2015–2024,up,material,0.7326,27.0,0.000500,0,0,0,,duplicate of the claim already credited to IP · drift · 2015–2024 · up · +0.14/yr
+corpus_d1s1_20261015_174350,corpus,IP,hypothesis,cell-shape,2015–2024,,material,0.6724,27.0,0.000000,0,0,0,,cell-shape claim cannot match a planted shape (nearest: drift 2015–2024)
+corpus_d1s1_20261015_174350,corpus,TPD,hypothesis,cell-shape,2015–2024,,material,0.9069,71.0,0.000086,0,0,0,,no control planted on this line
+corpus_d1s1_20261015_174350,corpus,CI,factor_outlier,cell,2015–2024,up,watch,0.0694,70.6,0.037193,0,0,0,,no control planted on this line
+corpus_d1s1_20261015_174350,corpus,CI,factor_outlier,cell,2015–2024,down,watch,0.0554,-85.7,0.042736,0,0,0,,no control planted on this line
+corpus_d1s1_20261015_174350,corpus,Death,factor_outlier,cell,2015–2024,down,watch,0.0630,-128.4,0.030707,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2021–2024)
+corpus_d1s1_20261015_174350,corpus,IP,factor_outlier,cell,2015–2024,up,watch,0.1267,56.1,0.009565,0,0,0,,cell claim cannot match a planted shape (nearest: drift 2015–2024)
+corpus_d1s1_20261015_174350,corpus,CI,hypothesis,cell-shape,2015–2024,,watch,0.7334,3.0,0.019282,0,0,0,,no control planted on this line
+corpus_d1s1_20261015_174417,corpus,TPD,shape,shock,2018–2019,up,material,1.4324,638.6,0.004975,1,1,1,shock,
+corpus_d1s1_20261015_174417,corpus,IP,shape,shock,2021–2024,up,material,1.2284,1485.9,0.004975,0,0,0,,"shape mismatch (claimed shock, planted drift)"
+corpus_d1s1_20261015_174417,corpus,TPD,changepoint,shock,2015–2019,down,material,0.1807,98.4,0.000500,0,0,0,,"direction mismatch (claimed down, planted up)"
+corpus_d1s1_20261015_174417,corpus,IP,period_shift,shock,2015–2019,up,material,0.2291,1763.4,0.000500,0,0,0,,"shape mismatch (claimed shock, planted drift)"
+corpus_d1s1_20261015_174417,corpus,TPD,period_shift,shock,2015–2019,down,material,0.1807,-1099.6,0.000500,0,0,0,,"direction mismatch (claimed down, planted up)"
+corpus_d1s1_20261015_174417,corpus,IP,changepoint,shock,2015–2020,up,material,0.2287,700.1,0.000500,0,0,0,,"shape mismatch (claimed shock, planted drift)"
+corpus_d1s1_20261015_174417,corpus,TPD,level,shock,2015–2024,up,material,0.1076,861.0,0.000500,0,0,0,,duplicate of the claim already credited to TPD · shock · 2018–2019 · up · x1.45
+corpus_d1s1_20261015_174417,corpus,IP,trend,drift,2015–2024,up,material,0.3237,-133.0,0.001000,1,1,0,drift,
+corpus_d1s1_20261015_174417,corpus,TPD,hypothesis,cell-shape,2015–2024,,material,0.9038,861.0,0.000000,0,0,0,,cell-shape claim cannot match a planted shape (nearest: shock 2018–2019)
+corpus_d1s1_20261015_174417,corpus,IP Recovery,shape,volatility,2015–2024,,watch,0.9770,,1.000000,0,0,0,,no control planted on this line
+corpus_d1s1_20261015_174417,corpus,TPD,factor_outlier,cell,2015–2024,up,watch,0.0362,181.8,0.000050,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2018–2019)
+corpus_d1s1_20261015_174417,corpus,TPD,factor_outlier,cell,2015–2024,up,watch,0.0645,104.9,0.000677,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2018–2019)
+corpus_d1s1_20261015_174417,corpus,IP,hypothesis,cell-shape,2015–2024,,watch,0.6577,-133.0,0.019453,0,0,0,,cell-shape claim cannot match a planted shape (nearest: drift 2018–2024)
+corpus_d1s1_20261015_174457,corpus,IP,shape,shock,2017–2018,up,material,1.2909,756.6,0.004975,1,1,1,shock,
+corpus_d1s1_20261015_174457,corpus,IP,changepoint,shock,2015–2018,down,material,0.1373,113.2,0.000500,0,0,0,,"direction mismatch (claimed down, planted up)"
+corpus_d1s1_20261015_174457,corpus,Death,period_shift,shock,2015–2019,up,material,0.2598,734.3,0.000500,0,0,0,,"shape mismatch (claimed shock, planted drift)"
+corpus_d1s1_20261015_174457,corpus,IP,period_shift,shock,2015–2019,down,material,0.1149,-1157.0,0.000500,0,0,0,,"direction mismatch (claimed down, planted up)"
+corpus_d1s1_20261015_174457,corpus,Death,changepoint,shock,2015–2020,up,material,0.2538,281.4,0.000500,0,0,0,,"shape mismatch (claimed shock, planted drift)"
+corpus_d1s1_20261015_174457,corpus,IP,level,shock,2015–2024,up,material,0.0616,924.0,0.000500,0,0,0,,duplicate of the claim already credited to IP · shock · 2017–2018 · up · x1.28
+corpus_d1s1_20261015_174457,corpus,Death,trend,drift,2015–2024,up,material,0.3977,12.0,0.002999,1,1,0,drift,
+corpus_d1s1_20261015_174457,corpus,IP,hypothesis,cell-shape,2015–2024,,material,0.6598,924.0,0.000000,0,0,0,,cell-shape claim cannot match a planted shape (nearest: shock 2017–2018)
+corpus_d1s1_20261015_174457,corpus,Death,shape,shock,2021–2023,up,watch,1.3058,543.4,0.029851,0,0,0,,"shape mismatch (claimed shock, planted drift)"
+corpus_d1s1_20261015_174457,corpus,CI,factor_outlier,cell,2015–2024,down,watch,0.0694,-69.2,0.034975,0,0,0,,no control planted on this line
+corpus_d1s1_20261015_174457,corpus,IP Recovery,factor_outlier,cell,2015–2024,up,watch,0.0744,54.9,0.072304,0,0,0,,no control planted on this line
+corpus_d1s1_20261015_174457,corpus,IP,factor_outlier,cell,2015–2024,up,watch,0.0489,146.8,0.007258,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2017–2018)
+corpus_d1s1_20261015_174457,corpus,IP,factor_outlier,cell,2015–2024,up,watch,0.0423,367.0,0.000072,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2017–2018)
+corpus_d1s1_20261015_174516,corpus,CI,period_shift,shock,2015–2019,down,material,0.3128,-3062.1,0.000500,0,0,0,,"shape mismatch (claimed shock, planted drift)"
+corpus_d1s1_20261015_174516,corpus,CI,changepoint,shock,2015–2020,down,material,0.3345,-1198.3,0.000500,0,0,0,,"shape mismatch (claimed shock, planted drift)"
+corpus_d1s1_20261015_174516,corpus,CI,shape,drift,2015–2024,down,material,0.4954,-5785.3,0.004975,1,1,0,drift,
+corpus_d1s1_20261015_174516,corpus,CI,trend,drift,2015–2024,down,material,0.6936,43.0,0.000500,0,0,0,,duplicate of the claim already credited to CI · drift · 2017–2024 · down · -0.06/yr
+corpus_d1s1_20261015_174516,corpus,CI,hypothesis,cell-shape,2015–2024,,material,0.7498,43.0,0.000000,0,0,0,,cell-shape claim cannot match a planted shape (nearest: drift 2017–2024)
+corpus_d1s1_20261015_174516,corpus,Death,hypothesis,cell-shape,2015–2024,,material,1.1472,280.0,0.000000,0,0,0,,cell-shape claim cannot match a planted shape (nearest: shock 2018–2019)
+corpus_d1s1_20261015_174516,corpus,Death,shape,shock,2018–2019,up,watch,1.2464,207.7,0.029851,1,1,1,shock,
+corpus_d1s1_20261015_174516,corpus,IP,shape,volatility,2015–2024,,watch,1.0460,,1.000000,0,0,0,,no control planted on this line
+corpus_d1v1s1_20261015_174337,corpus,TPD,shape,shock,2016–2017,down,material,0.6955,-358.8,0.004975,1,1,1,shock,
+corpus_d1v1s1_20261015_174337,corpus,TPD,changepoint,shock,2015–2017,up,material,0.3010,-38.1,0.000500,0,0,0,,"direction mismatch (claimed up, planted down)"
+corpus_d1v1s1_20261015_174337,corpus,Death,period_shift,shock,2015–2019,up,material,0.2697,744.9,0.000500,0,0,0,,"shape mismatch (claimed shock, planted drift)"
+corpus_d1v1s1_20261015_174337,corpus,TPD,period_shift,shock,2015–2019,up,material,0.1853,769.6,0.000500,0,0,0,,"direction mismatch (claimed up, planted down)"
+corpus_d1v1s1_20261015_174337,corpus,Death,changepoint,shock,2015–2020,up,material,0.2949,262.8,0.000500,0,0,0,,"shape mismatch (claimed shock, planted drift)"
+corpus_d1v1s1_20261015_174337,corpus,TPD,level,shock,2015–2024,down,material,0.0539,-431.0,0.000500,0,0,0,,duplicate of the claim already credited to TPD · shock · 2016–2017 · down · x0.72
+corpus_d1v1s1_20261015_174337,corpus,CI,shape,volatility,2015–2024,,material,26.3690,,1.000000,1,1,1,volatility,
+corpus_d1v1s1_20261015_174337,corpus,Death,shape,drift,2015–2024,up,material,0.5835,1245.4,0.004975,1,1,1,drift,
+corpus_d1v1s1_20261015_174337,corpus,Death,trend,drift,2015–2024,up,material,0.4467,-79.0,0.001999,0,0,0,,duplicate of the claim already credited to Death · drift · 2015–2024 · up · +0.06/yr
+corpus_d1v1s1_20261015_174337,corpus,CI,hypothesis,cell-shape,2015–2024,,material,0.7449,-215.0,0.001561,0,0,0,,cell-shape claim cannot match a planted shape (nearest: volatility 2015–2024)
+corpus_d1v1s1_20261015_174337,corpus,TPD,trend,drift,2015–2024,up,watch,0.1923,-431.0,0.002999,0,0,0,,"shape mismatch (claimed drift, planted shock)"
+corpus_d1v1s1_20261015_174337,corpus,Death,factor_outlier,cell,2015–2024,down,watch,0.1029,-54.5,0.042788,0,0,0,,cell claim cannot match a planted shape (nearest: drift 2015–2024)
+corpus_d1v1s1_20261015_174337,corpus,IP,factor_outlier,cell,2015–2024,down,watch,0.0412,-122.6,0.025527,0,0,0,,no control planted on this line
+corpus_d1v1s1_20261015_174337,corpus,IP,factor_outlier,cell,2015–2024,up,watch,0.0591,92.8,0.048741,0,0,0,,no control planted on this line
+corpus_d1v1s1_20261015_174337,corpus,TPD,factor_outlier,cell,2015–2024,down,watch,0.0669,-178.1,0.000011,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2016–2017)
+corpus_d1v1s1_20261015_174432,corpus,Death,changepoint,shock,2022–2024,down,material,0.1937,-264.6,0.000500,0,0,0,,"window mismatch (claimed 2022–2024, planted 2015–2021)"
+corpus_d1v1s1_20261015_174432,corpus,TPD,changepoint,shock,2021–2024,up,material,0.4689,1644.1,0.000500,1,1,1,shock,
+corpus_d1v1s1_20261015_174432,corpus,TPD,shape,shock,2021–2024,up,material,1.4678,1813.7,0.004975,0,0,0,,duplicate of the claim already credited to TPD · shock · 2021–2024 · up · x1.45
+corpus_d1v1s1_20261015_174432,corpus,TPD,period_shift,shock,2020–2024,up,material,0.3839,1797.9,0.000500,0,0,0,,duplicate of the claim already credited to TPD · shock · 2021–2024 · up · x1.45
+corpus_d1v1s1_20261015_174432,corpus,TPD,level,shock,2015–2024,up,material,0.1843,1474.0,0.000500,0,0,0,,duplicate of the claim already credited to TPD · shock · 2021–2024 · up · x1.45
+corpus_d1v1s1_20261015_174432,corpus,IP,shape,volatility,2015–2024,,material,22.9960,,1.000000,1,1,1,volatility,
+corpus_d1v1s1_20261015_174432,corpus,TPD,hypothesis,cell-shape,2015–2024,,material,0.9028,1474.0,0.000000,0,0,0,,cell-shape claim cannot match a planted shape (nearest: shock 2021–2024)
+corpus_d1v1s1_20261015_174432,corpus,IP Recovery,recovery,recovery,not year-local,,watch,0.0000,,0.031823,0,0,0,,no control planted on this line
+corpus_d1v1s1_20261015_174432,corpus,Death,shape,shock,2017–2021,up,watch,1.2500,500.8,0.039801,0,0,0,,"shape mismatch (claimed shock, planted drift)"
+corpus_d1v1s1_20261015_174432,corpus,IP Recovery,factor_outlier,cell,2015–2024,up,watch,0.0641,63.8,0.063034,0,0,0,,no control planted on this line
+corpus_d1v1s1_20261015_174432,corpus,TPD,factor_outlier,cell,2015–2024,up,watch,0.0440,362.8,0.000000,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2021–2024)
+corpus_d1v1s1_20261015_174432,corpus,TPD,factor_outlier,cell,2015–2024,up,watch,0.0450,139.5,0.000000,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2021–2024)
+corpus_d1v1s1_20261015_174432,corpus,TPD,factor_outlier,cell,2015–2024,up,watch,0.0267,335.4,0.000000,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2021–2024)
+corpus_d1v1s1_20261015_174432,corpus,IP,hypothesis,cell-shape,2015–2024,,watch,0.6604,-172.0,0.016133,0,0,0,,cell-shape claim cannot match a planted shape (nearest: volatility 2015–2024)
+corpus_d1v1s1_20261015_174552,corpus,IP,shape,shock,2017–2018,down,material,0.6983,-774.8,0.004975,1,1,1,shock,
+corpus_d1v1s1_20261015_174552,corpus,Death,changepoint,shock,2021–2024,down,material,0.4633,-782.6,0.000500,0,0,0,,"shape mismatch (claimed shock, planted drift)"
+corpus_d1v1s1_20261015_174552,corpus,IP,changepoint,shock,2015–2018,up,material,0.1643,-159.5,0.000500,0,0,0,,"direction mismatch (claimed up, planted down)"
+corpus_d1v1s1_20261015_174552,corpus,Death,period_shift,shock,2015–2019,down,material,0.4269,-1949.9,0.000500,0,0,0,,"shape mismatch (claimed shock, planted drift)"
+corpus_d1v1s1_20261015_174552,corpus,IP,period_shift,shock,2015–2019,up,material,0.1026,803.2,0.000500,0,0,0,,"direction mismatch (claimed up, planted down)"
+corpus_d1v1s1_20261015_174552,corpus,IP,level,shock,2015–2024,down,material,0.0593,-890.0,0.000500,0,0,0,,duplicate of the claim already credited to IP · shock · 2017–2018 · down · x0.72
+corpus_d1v1s1_20261015_174552,corpus,CI,shape,volatility,2015–2024,,material,22.5470,,1.000000,1,1,1,volatility,
+corpus_d1v1s1_20261015_174552,corpus,Death,shape,drift,2015–2024,down,material,0.6404,-3883.5,0.004975,1,1,0,drift,
+corpus_d1v1s1_20261015_174552,corpus,Death,trend,drift,2015–2024,down,material,1.0714,-30.0,0.000500,0,0,0,,duplicate of the claim already credited to Death · drift · 2018–2024 · down · -0.1/yr
+corpus_d1v1s1_20261015_174552,corpus,Death,hypothesis,cell-shape,2015–2024,,material,1.2220,-30.0,0.000000,0,0,0,,cell-shape claim cannot match a planted shape (nearest: drift 2018–2024)
+corpus_d1v1s1_20261015_174552,corpus,IP Recovery,factor_outlier,cell,2015–2024,up,watch,0.0661,59.1,0.070549,0,0,0,,no control planted on this line
+corpus_d1v1s1_20261015_174552,corpus,IP,factor_outlier,cell,2015–2024,down,watch,0.0488,-244.9,0.000001,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2017–2018)
+corpus_d1v1s1_20261015_174552,corpus,IP,factor_outlier,cell,2015–2024,up,watch,0.1013,14.5,0.492310,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2017–2018)
+corpus_d1v1s1_20261015_174552,corpus,TPD,factor_outlier,cell,2015–2024,up,watch,0.0767,58.8,0.043433,0,0,0,,no control planted on this line
+corpus_d1v1s1_20261015_174611,corpus,IP,changepoint,shock,2022–2024,up,material,1.1327,2673.3,0.000500,0,0,0,,"window mismatch (claimed 2022–2024, planted 2015–2021)"
+corpus_d1v1s1_20261015_174611,corpus,IP,shape,volatility,2019–2021,,material,39.0000,,0.069652,0,0,0,,"shape mismatch (claimed volatility, planted drift)"
+corpus_d1v1s1_20261015_174611,corpus,CI,changepoint,shock,2015–2018,down,material,0.4434,859.6,0.000500,0,0,0,,"direction mismatch (claimed down, planted up)"
+corpus_d1v1s1_20261015_174611,corpus,CI,period_shift,shock,2015–2019,down,material,0.3719,-5059.1,0.000500,0,0,0,,"direction mismatch (claimed down, planted up)"
+corpus_d1v1s1_20261015_174611,corpus,CI,shape,shock,2019–2024,down,material,0.5566,-7775.9,0.004975,0,0,0,,"window mismatch (claimed 2019–2024, planted 2015–2018)"
+corpus_d1v1s1_20261015_174611,corpus,CI,level,shock,2015–2024,up,material,0.3231,3877.0,0.000500,1,1,0,shock,
+corpus_d1v1s1_20261015_174611,corpus,Death,shape,volatility,2015–2024,,material,7.6130,,1.000000,1,1,1,volatility,
+corpus_d1v1s1_20261015_174611,corpus,CI,hypothesis,cell-shape,2015–2024,,material,0.8669,3877.0,0.000000,0,0,0,,cell-shape claim cannot match a planted shape (nearest: shock 2015–2018)
+corpus_d1v1s1_20261015_174611,corpus,IP,hypothesis,cell-shape,2015–2024,,material,0.8148,-216.0,0.000000,0,0,0,,cell-shape claim cannot match a planted shape (nearest: drift 2015–2021)
+corpus_d1v1s1_20261015_174611,corpus,TPD,changepoint,shock,2015–2021,down,watch,0.0565,-66.6,0.045477,0,0,0,,no control planted on this line
+corpus_d1v1s1_20261015_174611,corpus,TPD,shape,drift,2015–2024,down,watch,0.0854,-434.9,0.044776,0,0,0,,no control planted on this line
+corpus_d1v1s1_20261015_174611,corpus,CI,trend,drift,2015–2024,down,watch,0.9418,3877.0,0.006497,0,0,0,,"shape mismatch (claimed drift, planted shock)"
+corpus_d1v1s1_20261015_174611,corpus,CI,factor_outlier,cell,2015–2024,up,watch,0.0641,122.6,0.000000,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2015–2018)
+corpus_d1v1s1_20261015_174611,corpus,CI,factor_outlier,cell,2015–2024,up,watch,0.0412,494.5,0.000000,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2015–2018)
+corpus_d1v1s1_20261015_174611,corpus,CI,factor_outlier,cell,2015–2024,up,watch,0.0625,327.0,0.000000,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2015–2018)
+corpus_d1v1s1_20261015_174611,corpus,TPD,factor_outlier,cell,2015–2024,down,watch,0.1125,-66.4,0.012889,0,0,0,,no control planted on this line
+corpus_d1v1s1_20261015_174611,corpus,TPD,hypothesis,cell-shape,2015–2024,,watch,0.8888,115.0,0.041865,0,0,0,,no control planted on this line
+corpus_d1v1s1_20261015_193558,corpus,CI,shape,shock,2018–2021,up,material,1.2697,1261.8,0.004975,1,1,1,shock,
+corpus_d1v1s1_20261015_193558,corpus,TPD,changepoint,shock,2015–2019,up,material,0.2495,501.8,0.000500,0,0,0,,"shape mismatch (claimed shock, planted drift)"
+corpus_d1v1s1_20261015_193558,corpus,TPD,period_shift,shock,2015–2019,up,material,0.2495,1075.3,0.000500,0,0,0,,"shape mismatch (claimed shock, planted drift)"
+corpus_d1v1s1_20261015_193558,corpus,CI,changepoint,shock,2015–2021,down,material,0.1354,93.9,0.000500,0,0,0,,"direction mismatch (claimed down, planted up)"
+corpus_d1v1s1_20261015_193558,corpus,CI,level,shock,2015–2024,up,material,0.1088,1305.0,0.000500,0,0,0,,duplicate of the claim already credited to CI · shock · 2018–2021 · up · x1.28
+corpus_d1v1s1_20261015_193558,corpus,IP,shape,volatility,2015–2024,,material,39.0000,,1.000000,1,1,1,volatility,
+corpus_d1v1s1_20261015_193558,corpus,TPD,shape,drift,2015–2024,up,material,0.4706,1672.9,0.004975,1,1,1,drift,
+corpus_d1v1s1_20261015_193558,corpus,TPD,trend,drift,2015–2024,up,material,0.3884,136.0,0.000500,0,0,0,,duplicate of the claim already credited to TPD · drift · 2015–2024 · up · +0.06/yr
+corpus_d1v1s1_20261015_193558,corpus,CI,factor_outlier,cell,2015–2024,up,material,0.4081,67.4,0.000000,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2018–2021)
+corpus_d1v1s1_20261015_193558,corpus,TPD,factor_outlier,cell,2015–2024,up,material,0.1499,78.2,0.000589,0,0,0,,cell claim cannot match a planted shape (nearest: drift 2015–2024)
+corpus_d1v1s1_20261015_193558,corpus,CI,hypothesis,cell-shape,2015–2024,,material,0.7428,1305.0,0.000000,0,0,0,,cell-shape claim cannot match a planted shape (nearest: shock 2018–2021)
+corpus_d1v1s1_20261015_193558,corpus,IP,hypothesis,cell-shape,2015–2024,,material,0.6800,12.0,0.000000,0,0,0,,cell-shape claim cannot match a planted shape (nearest: volatility 2015–2024)
+corpus_d1v1s1_20261015_193558,corpus,TPD,hypothesis,cell-shape,2015–2024,,material,0.9066,136.0,0.000019,0,0,0,,cell-shape claim cannot match a planted shape (nearest: drift 2015–2024)
+corpus_d1v1s1_20261015_193558,corpus,CI,factor_outlier,cell,2015–2024,up,watch,0.0646,158.7,0.000000,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2018–2021)
+corpus_d1v1s1_20261015_193558,corpus,Death,factor_outlier,cell,2015–2024,down,watch,0.1102,-36.0,0.058724,0,0,0,,no control planted on this line
+corpus_d1v1s1_20261015_193558,corpus,TPD,factor_outlier,cell,2015–2024,down,watch,0.0756,-80.5,0.061374,0,0,0,,cell claim cannot match a planted shape (nearest: drift 2015–2024)
+corpus_d1v1s1_20261015_193558,corpus,TPD,factor_outlier,cell,2015–2024,up,watch,0.1201,77.5,0.001956,0,0,0,,cell claim cannot match a planted shape (nearest: drift 2015–2024)
+corpus_d1v1s1r1_20261015_174249,corpus,IP Recovery,recovery,recovery,not year-local,down,material,0.3082,-509.9,0.000000,1,1,1,recovery,
+corpus_d1v1s1r1_20261015_174249,corpus,IP Recovery,recovery,recovery,not year-local,down,material,0.0518,-672.3,0.000048,0,0,0,,duplicate of the claim already credited to IP Recovery · recovery · 2015–2024 · down · Other x0.7
+corpus_d1v1s1r1_20261015_174249,corpus,CI,changepoint,shock,2021–2024,up,material,0.4308,2368.9,0.000500,1,1,1,shock,
+corpus_d1v1s1r1_20261015_174249,corpus,CI,shape,shock,2021–2024,up,material,1.4293,2680.3,0.004975,0,0,0,,duplicate of the claim already credited to CI · shock · 2021–2024 · up · x1.45
+corpus_d1v1s1r1_20261015_174249,corpus,IP,changepoint,shock,2015–2019,up,material,0.0924,277.7,0.004498,0,0,0,,"window mismatch (claimed 2015–2019, planted 2020–2024)"
+corpus_d1v1s1r1_20261015_174249,corpus,CI,period_shift,shock,2020–2024,up,material,0.3319,2505.3,0.000500,0,0,0,,duplicate of the claim already credited to CI · shock · 2021–2024 · up · x1.45
+corpus_d1v1s1r1_20261015_174249,corpus,IP,period_shift,shock,2015–2019,up,material,0.0924,770.8,0.000500,0,0,0,,"window mismatch (claimed 2015–2019, planted 2020–2024)"
+corpus_d1v1s1r1_20261015_174249,corpus,TPD,period_shift,shock,2015–2019,up,material,0.4745,1799.4,0.000500,0,0,0,,"shape mismatch (claimed shock, planted drift)"
+corpus_d1v1s1r1_20261015_174249,corpus,TPD,changepoint,shock,2015–2020,up,material,0.4952,802.6,0.000500,0,0,0,,"shape mismatch (claimed shock, planted drift)"
+corpus_d1v1s1r1_20261015_174249,corpus,CI,level,shock,2015–2024,up,material,0.1753,2103.0,0.000500,0,0,0,,duplicate of the claim already credited to CI · shock · 2021–2024 · up · x1.45
+corpus_d1v1s1r1_20261015_174249,corpus,IP Recovery,level,shock,2015–2024,down,material,0.0518,-672.3,0.000500,0,0,0,,"shape mismatch (claimed shock, planted recovery)"
+corpus_d1v1s1r1_20261015_174249,corpus,TPD,shape,drift,2015–2024,up,material,0.8913,2598.2,0.004975,1,1,0,drift,
+corpus_d1v1s1r1_20261015_174249,corpus,TPD,trend,drift,2015–2024,up,material,0.6122,18.0,0.000500,0,0,0,,duplicate of the claim already credited to TPD · drift · 2019–2024 · up · +0.14/yr
+corpus_d1v1s1r1_20261015_174249,corpus,IP Recovery,factor_outlier,cell,2015–2024,down,material,0.3363,-509.9,0.000000,0,0,0,,duplicate of the claim already credited to IP Recovery · recovery · 2015–2024 · down · Other x0.7
+corpus_d1v1s1r1_20261015_174249,corpus,CI,hypothesis,cell-shape,2015–2024,,material,0.7603,2103.0,0.000000,0,0,0,,cell-shape claim cannot match a planted shape (nearest: shock 2021–2024)
+corpus_d1v1s1r1_20261015_174249,corpus,IP,shape,volatility,2022–2023,,watch,1.2060,,0.089552,1,1,1,volatility,
+corpus_d1v1s1r1_20261015_174249,corpus,IP Recovery,shape,volatility,2016–2019,,watch,1.1440,,0.348259,0,0,0,,"shape mismatch (claimed volatility, planted recovery)"
+corpus_d1v1s1r1_20261015_174249,corpus,CI,factor_outlier,cell,2015–2024,up,watch,0.0898,36.7,0.103819,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2021–2024)
+corpus_d1v1s1r1_20261015_174249,corpus,CI,factor_outlier,cell,2015–2024,up,watch,0.0371,196.6,0.000000,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2021–2024)
+corpus_d1v1s1r1_20261015_174249,corpus,CI,factor_outlier,cell,2015–2024,up,watch,0.0381,243.2,0.000000,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2021–2024)
+corpus_d1v1s1r1_20261015_174249,corpus,Death,factor_outlier,cell,2015–2024,up,watch,0.1248,35.7,0.049004,0,0,0,,no control planted on this line
+corpus_d1v1s1r1_20261015_174249,corpus,TPD,factor_outlier,cell,2015–2024,up,watch,0.1904,29.8,0.021316,0,0,0,,cell claim cannot match a planted shape (nearest: drift 2019–2024)
+corpus_d1v1s1r1_20261015_174640,corpus,IP,shape,shock,2017–2018,up,material,1.7995,2122.5,0.004975,1,1,1,shock,
+corpus_d1v1s1r1_20261015_174640,corpus,Death,changepoint,shock,2022–2024,down,material,0.7855,-1484.8,0.000500,0,0,0,,"shape mismatch (claimed shock, planted drift)"
+corpus_d1v1s1r1_20261015_174640,corpus,IP,changepoint,shock,2015–2018,down,material,0.3001,303.4,0.000500,0,0,0,,"direction mismatch (claimed down, planted up)"
+corpus_d1v1s1r1_20261015_174640,corpus,Death,period_shift,shock,2015–2019,down,material,0.6868,-4140.6,0.000500,0,0,0,,"shape mismatch (claimed shock, planted drift)"
+corpus_d1v1s1r1_20261015_174640,corpus,IP,period_shift,shock,2015–2019,down,material,0.2430,-2921.0,0.000500,0,0,0,,"direction mismatch (claimed down, planted up)"
+corpus_d1v1s1r1_20261015_174640,corpus,CI,shape,volatility,2017–2024,,material,9.4910,,0.452736,1,1,1,volatility,
+corpus_d1v1s1r1_20261015_174640,corpus,IP,level,shock,2015–2024,up,material,0.1691,2537.0,0.000500,0,0,0,,duplicate of the claim already credited to IP · shock · 2017–2018 · up · x1.8
+corpus_d1v1s1r1_20261015_174640,corpus,Death,shape,drift,2015–2024,down,material,0.9265,-12571.9,0.004975,1,1,1,drift,
+corpus_d1v1s1r1_20261015_174640,corpus,Death,trend,drift,2015–2024,down,material,2.3316,-1.0,0.000500,0,0,0,,duplicate of the claim already credited to Death · drift · 2015–2024 · down · -0.1/yr
+corpus_d1v1s1r1_20261015_174640,corpus,Death,hypothesis,cell-shape,2015–2024,,material,1.4040,-1.0,0.000000,0,0,0,,cell-shape claim cannot match a planted shape (nearest: drift 2015–2024)
+corpus_d1v1s1r1_20261015_174640,corpus,IP,hypothesis,cell-shape,2015–2024,,material,0.7201,2537.0,0.000000,0,0,0,,cell-shape claim cannot match a planted shape (nearest: shock 2017–2018)
+corpus_d1v1s1r1_20261015_174640,corpus,TPD,shape,volatility,2015–2024,,watch,1.5270,,1.000000,0,0,0,,no control planted on this line
+corpus_d1v1s1r1_20261015_174640,corpus,IP,factor_outlier,cell,2015–2024,up,watch,0.0395,88.3,0.001126,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2017–2018)
+corpus_d1v1s1r1_20261015_174640,corpus,IP,factor_outlier,cell,2015–2024,up,watch,0.0556,501.1,0.000000,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2017–2018)
+corpus_d1v1s1r1_20261015_174640,corpus,IP,factor_outlier,cell,2015–2024,up,watch,0.1893,57.3,0.000009,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2017–2018)
+corpus_s1_20261015_174304,corpus,TPD,shape,shock,2020–2021,down,material,0.7107,-511.9,0.004975,1,1,1,shock,
+corpus_s1_20261015_174304,corpus,TPD,period_shift,shock,2020–2024,down,material,0.0817,-401.4,0.001000,0,0,0,,duplicate of the claim already credited to TPD · shock · 2020–2021 · down · x0.72
+corpus_s1_20261015_174304,corpus,TPD,changepoint,shock,2015–2021,up,material,0.1406,104.9,0.000500,0,0,0,,"direction mismatch (claimed up, planted down)"
+corpus_s1_20261015_174304,corpus,TPD,level,shock,2015–2024,down,material,0.0439,-351.0,0.000500,0,0,0,,duplicate of the claim already credited to TPD · shock · 2020–2021 · down · x0.72
+corpus_s1_20261015_174304,corpus,CI,level,shock,2015–2024,up,watch,0.0262,314.0,0.017991,0,0,0,,no control planted on this line
+corpus_s1_20261015_174304,corpus,IP Recovery,shape,volatility,2015–2024,,watch,1.7770,,1.000000,0,0,0,,no control planted on this line
+corpus_s1_20261015_174304,corpus,CI,factor_outlier,cell,2015–2024,up,watch,0.0541,90.3,0.028182,0,0,0,,no control planted on this line
+corpus_s1_20261015_174304,corpus,CI,factor_outlier,cell,2015–2024,up,watch,0.0722,79.5,0.021785,0,0,0,,no control planted on this line
+corpus_s1_20261015_174304,corpus,IP,factor_outlier,cell,2015–2024,up,watch,0.1293,37.1,0.036348,0,0,0,,no control planted on this line
+corpus_s1_20261015_174304,corpus,TPD,factor_outlier,cell,2015–2024,down,watch,0.0493,-131.9,0.000859,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2020–2021)
+corpus_s1_20261015_174323,corpus,CI,shape,shock,2018–2021,up,material,1.3981,1890.5,0.004975,1,1,1,shock,
+corpus_s1_20261015_174323,corpus,CI,changepoint,shock,2015–2021,down,material,0.1986,133.4,0.000500,0,0,0,,"direction mismatch (claimed down, planted up)"
+corpus_s1_20261015_174323,corpus,CI,level,shock,2015–2024,up,material,0.1706,2047.0,0.000500,0,0,0,,duplicate of the claim already credited to CI · shock · 2018–2021 · up · x1.45
+corpus_s1_20261015_174323,corpus,CI,hypothesis,cell-shape,2015–2024,,material,0.7669,2047.0,0.000000,0,0,0,,cell-shape claim cannot match a planted shape (nearest: shock 2018–2021)
+corpus_s1_20261015_174323,corpus,Death,hypothesis,cell-shape,2015–2024,,material,1.1487,-20.0,0.000892,0,0,0,,no control planted on this line
+corpus_s1_20261015_174323,corpus,Death,shape,volatility,2015–2024,,watch,1.2010,,1.000000,0,0,0,,no control planted on this line
+corpus_s1_20261015_174323,corpus,TPD,shape,volatility,2015–2024,,watch,1.5210,,1.000000,0,0,0,,no control planted on this line
+corpus_s1_20261015_174323,corpus,CI,factor_outlier,cell,2015–2024,up,watch,0.0376,230.3,0.000000,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2018–2021)
+corpus_s1_20261015_174323,corpus,CI,factor_outlier,cell,2015–2024,up,watch,0.0415,377.9,0.000000,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2018–2021)
+corpus_s1_20261015_174323,corpus,CI,factor_outlier,cell,2015–2024,up,watch,0.0651,85.7,0.004056,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2018–2021)
+corpus_s1_20261015_174323,corpus,IP,factor_outlier,cell,2015–2024,up,watch,0.0508,80.4,0.149227,0,0,0,,no control planted on this line
+corpus_s1_20261015_174323,corpus,IP,factor_outlier,cell,2015–2024,up,watch,0.0553,54.4,0.167829,0,0,0,,no control planted on this line
+corpus_s1_20261015_174625,corpus,CI,changepoint,shock,2022–2024,down,material,0.2920,-1320.6,0.000500,1,1,1,shock,
+corpus_s1_20261015_174625,corpus,CI,shape,shock,2022–2024,down,material,0.7074,-1597.0,0.004975,0,0,0,,duplicate of the claim already credited to CI · shock · 2022–2024 · down · x0.72
+corpus_s1_20261015_174625,corpus,CI,period_shift,shock,2020–2024,down,material,0.2075,-1722.8,0.000500,0,0,0,,duplicate of the claim already credited to CI · shock · 2022–2024 · down · x0.72
+corpus_s1_20261015_174625,corpus,CI,level,shock,2015–2024,down,material,0.0805,-966.0,0.000500,0,0,0,,duplicate of the claim already credited to CI · shock · 2022–2024 · down · x0.72
+corpus_s1_20261015_174625,corpus,TPD,shape,volatility,2017–2019,,watch,1.6540,,0.288557,0,0,0,,no control planted on this line
+corpus_s1_20261015_174625,corpus,IP,shape,volatility,2015–2024,,watch,2.1720,,1.000000,0,0,0,,no control planted on this line
+corpus_s1_20261015_174625,corpus,CI,trend,drift,2015–2024,down,watch,0.4010,-966.0,0.014993,0,0,0,,"shape mismatch (claimed drift, planted shock)"
+corpus_s1_20261015_174625,corpus,CI,factor_outlier,cell,2015–2024,down,watch,0.0497,-146.5,0.000016,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2022–2024)
+corpus_s1_20261015_174625,corpus,IP Recovery,factor_outlier,cell,2015–2024,down,watch,0.0486,-114.0,0.032039,0,0,0,,no control planted on this line
+corpus_s1_20261015_174625,corpus,IP Recovery,factor_outlier,cell,2015–2024,down,watch,0.0610,-80.4,0.036142,0,0,0,,no control planted on this line
+corpus_s1_20261015_174625,corpus,IP Recovery,factor_outlier,cell,2015–2024,up,watch,0.0553,95.2,0.077879,0,0,0,,no control planted on this line
+corpus_s2_20261015_174404,corpus,CI,period_shift,shock,2015–2019,down,material,0.1077,-939.2,0.000500,0,0,0,,"window mismatch (claimed 2015–2019, planted 2020–2022)"
+corpus_s2_20261015_174404,corpus,CI,changepoint,shock,2015–2021,down,material,0.1886,-421.0,0.000500,1,1,0,shock,
+corpus_s2_20261015_174404,corpus,CI,level,shock,2015–2024,up,material,0.0401,481.0,0.000500,1,1,0,shock,
+corpus_s2_20261015_174404,corpus,CI,hypothesis,cell-shape,2015–2024,,material,0.7421,481.0,0.000000,0,0,0,,cell-shape claim cannot match a planted shape (nearest: shock 2020–2022)
+corpus_s2_20261015_174404,corpus,Death,hypothesis,cell-shape,2015–2024,,material,1.1487,72.0,0.000011,0,0,0,,no control planted on this line
+corpus_s2_20261015_174404,corpus,IP,period_shift,shock,2020–2024,down,watch,0.0374,-334.2,0.024488,0,0,0,,no control planted on this line
+corpus_s2_20261015_174404,corpus,IP Recovery,shape,volatility,2015–2024,,watch,0.9580,,1.000000,0,0,0,,no control planted on this line
+corpus_s2_20261015_174404,corpus,CI,factor_outlier,cell,2015–2024,up,watch,0.0555,100.8,0.002661,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2020–2022)
+corpus_s2_20261015_174404,corpus,CI,factor_outlier,cell,2015–2024,up,watch,0.0655,144.9,0.000188,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2020–2022)
+corpus_s2_20261015_174404,corpus,CI,factor_outlier,cell,2015–2024,up,watch,0.0640,86.7,0.003485,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2020–2022)
+corpus_s2_20261015_174404,corpus,Death,factor_outlier,cell,2015–2024,up,watch,0.1007,53.2,0.020031,0,0,0,,no control planted on this line
+corpus_s2_20261015_174404,corpus,IP,factor_outlier,cell,2015–2024,up,watch,0.0449,77.9,0.161975,0,0,0,,no control planted on this line
+corpus_s2_20261015_174404,corpus,IP,factor_outlier,cell,2015–2024,down,watch,0.0479,-77.6,0.041426,0,0,0,,no control planted on this line
+corpus_s2_20261015_174404,corpus,TPD,factor_outlier,cell,2015–2024,down,watch,0.0934,-55.3,0.031940,0,0,0,,no control planted on this line
+corpus_s2_20261015_174531,corpus,IP,shape,volatility,2022–2024,,material,4.0200,,0.293532,0,0,0,,"window mismatch (claimed 2022–2024, planted 2015–2017)"
+corpus_s2_20261015_174531,corpus,IP,changepoint,shock,2015–2021,up,material,0.3775,-94.7,0.000500,0,0,0,,"direction mismatch (claimed up, planted down)"
+corpus_s2_20261015_174531,corpus,IP,level,shock,2015–2024,down,material,0.1853,-2779.0,0.000500,1,1,0,shock,
+corpus_s2_20261015_174531,corpus,IP,period_shift,shock,2015–2019,up,watch,0.1238,830.5,0.007496,0,0,0,,"direction mismatch (claimed up, planted down)"
+corpus_s2_20261015_174531,corpus,CI,factor_outlier,cell,2015–2024,down,watch,0.0640,-104.6,0.012704,0,0,0,,no control planted on this line
+corpus_s2_20261015_174531,corpus,Death,factor_outlier,cell,2015–2024,down,watch,0.0657,-77.6,0.016183,0,0,0,,no control planted on this line
+corpus_s2_20261015_174531,corpus,Death,factor_outlier,cell,2015–2024,up,watch,0.1012,33.5,0.138719,0,0,0,,no control planted on this line
+corpus_s2_20261015_174531,corpus,IP Recovery,factor_outlier,cell,2015–2024,up,watch,0.1186,32.2,0.046851,0,0,0,,no control planted on this line
+corpus_s2_20261015_174531,corpus,IP,factor_outlier,cell,2015–2024,down,watch,0.0406,-299.0,0.000197,0,0,0,,cell claim cannot match a planted shape (nearest: shock 2015–2017)
+corpus_s2_20261015_174531,corpus,TPD,factor_outlier,cell,2015–2024,up,watch,0.0848,73.5,0.036414,0,0,0,,no control planted on this line
+corpus_s2_20261015_174531,corpus,TPD,hypothesis,cell-shape,2015–2024,,watch,0.9009,-77.0,0.029045,0,0,0,,no control planted on this line

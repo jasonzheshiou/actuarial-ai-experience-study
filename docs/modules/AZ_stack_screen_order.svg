@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="760" viewBox="0 0 1360 760" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .t { font-size:22px; font-weight:700; fill:#1b2430; }
+      .s { font-size:13.5px; fill:#5b6b7f; }
+      .h { font-size:13px; font-weight:700; fill:#fff; }
+      .b { font-size:12.5px; fill:#39434f; }
+      .k { font-size:11px; fill:#6b7889; }
+      .p2 { font-size:12px; font-weight:700; fill:#1b2430; }
+      .w { font-size:12.5px; font-weight:700; fill:#a33b3b; }
+      .g { font-size:12px; font-weight:700; fill:#1f7a5c; }
+      .m { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:10.5px; fill:#5b6b7f; }
+      .cap { font-size:13px; fill:#6b7889; font-style:italic; }
+      .p { fill:#fff; stroke:#c7d2de; stroke-width:1.3; }
+      .top { fill:#e9eef3; stroke:#b8c4d2; stroke-width:1.2; }
+      .num { font-size:14px; font-weight:700; fill:#ffffffcc; }
+    </style>
+  </defs>
+  <rect width="1360" height="760" fill="#f5f7fa"/>
+
+  <text class="t" x="60" y="46">The same stack in the order you actually work through it · top to bottom</text>
+  <text class="s" x="60" y="72">Eight screens, in the order they appear. The first four are the same figures viewed four ways, so they cannot disagree with each other.</text>
+
+  <g>
+    <rect x="60" y="136" width="24" height="470" fill="#39434f"/>
+    <g fill="#c9a25e"><rect x="64" y="160" width="4" height="420"/><rect x="71" y="160" width="4" height="420"/></g>
+    <text class="m" x="40" y="626">the same figures</text>
+    <text class="m" x="40" y="640">all the way down</text>
+  </g>
+
+  <g>
+    <path class="top" d="M 104 186 L 122 172 L 462 172 L 444 186 Z"/><rect x="104" y="186" width="340" height="46" rx="6" fill="#1f7a5c"/>
+    <text class="num" x="116" y="215">1</text><text class="h" x="136" y="215">A/E BY YEAR</text>
+
+    <path class="top" d="M 104 240 L 122 226 L 462 226 L 444 240 Z"/><rect x="104" y="240" width="340" height="46" rx="6" fill="#1f7a5c"/>
+    <text class="num" x="116" y="269">2</text><text class="h" x="136" y="269">TERMINATION BY YEAR</text>
+
+    <path class="top" d="M 104 294 L 122 280 L 462 280 L 444 294 Z"/><rect x="104" y="294" width="340" height="46" rx="6" fill="#1f7a5c"/>
+    <text class="num" x="116" y="323">3</text><text class="h" x="136" y="323">ACTUAL RATE BY FACTOR</text>
+
+    <path class="top" d="M 104 348 L 122 334 L 462 334 L 444 348 Z"/><rect x="104" y="348" width="340" height="46" rx="6" fill="#1f7a5c"/>
+    <text class="num" x="116" y="377">4</text><text class="h" x="136" y="377">ACTUAL AGAINST ASSUMPTION</text>
+
+    <path class="top" d="M 104 402 L 122 388 L 462 388 L 444 402 Z"/><rect x="104" y="402" width="340" height="46" rx="6" fill="#b8761f"/>
+    <text class="num" x="116" y="431">5</text><text class="h" x="136" y="431">WHAT LOOKS UNEXPECTED</text>
+
+    <path class="top" d="M 104 456 L 122 442 L 462 442 L 444 456 Z"/><rect x="104" y="456" width="340" height="46" rx="6" fill="#7a4fa3"/>
+    <text class="num" x="116" y="485">6</text><text class="h" x="136" y="485">WHAT IT MIGHT MEAN</text>
+
+    <path class="top" d="M 104 510 L 122 496 L 462 496 L 444 510 Z"/><rect x="104" y="510" width="340" height="46" rx="6" fill="#4a5568"/>
+    <text class="num" x="116" y="539">7</text><text class="h" x="136" y="539">ASK THE DATA</text>
+
+    <path class="top" d="M 104 564 L 122 550 L 462 550 L 444 564 Z"/><rect x="104" y="564" width="340" height="46" rx="6" fill="#0f766e"/>
+    <text class="num" x="116" y="593">8</text><text class="h" x="136" y="593">BUILD THE REPORT</text>
+  </g>
+
+  <g>
+    <text class="b" x="494" y="204">four views of one table</text>
+    <text class="k" x="494" y="221">so a number cannot mean two things on two tabs</text>
+    <text class="b" x="494" y="258">who laps, and when they stop paying</text>
+    <text class="b" x="494" y="312">where the money actually went</text>
+    <text class="b" x="494" y="366">what we priced, against what happened</text>
+    <text class="g" x="494" y="420">automatic · 12 checks · 11.5 s</text>
+    <text class="k" x="494" y="437">each finding shows its evidence and its threshold</text>
+    <text class="w" x="494" y="474">only on request · about 2.5 minutes</text>
+    <text class="k" x="494" y="491">five writers, one at a time, each kept once written</text>
+    <text class="w" x="494" y="528">only on request · about 8 s a question</text>
+    <text class="k" x="494" y="545">answers are matched from the figures, then worded</text>
+    <text class="b" x="494" y="582">last, because there is something to say by then</text>
+    <text class="w" x="494" y="599">it wants the charts from 1 to 4 and cannot have them</text>
+  </g>
+
+  <rect class="p" x="940" y="104" width="360" height="556" rx="10"/>
+  <text class="p2" x="956" y="132">Why this order is the honest one</text>
+  <text class="b" x="956" y="154">It is the order the work hap-</text>
+  <text class="b" x="956" y="171">pens in: look at the experience,</text>
+  <text class="b" x="956" y="188">ask what is odd, ask what it</text>
+  <text class="b" x="956" y="205">means, then write it down. And</text>
+  <text class="b" x="956" y="222">it is the order a newcomer can</text>
+  <text class="b" x="956" y="239">follow without being told.</text>
+  <text class="g" x="956" y="268">The four graphs are one thing</text>
+  <text class="b" x="956" y="290">Four angles on a single set of</text>
+  <text class="b" x="956" y="307">figures, built once from the</text>
+  <text class="b" x="956" y="324">same definition of A/E. That is</text>
+  <text class="b" x="956" y="341">why the assumption tab and the</text>
+  <text class="b" x="956" y="358">actual rate tab cannot contradict</text>
+  <text class="b" x="956" y="375">each other, and neither can the</text>
+  <text class="b" x="956" y="392">checker disagree with a graph.</text>
+  <text class="w" x="956" y="422">What this order hides</text>
+  <text class="b" x="956" y="444">Nothing here shows that the</text>
+  <text class="b" x="956" y="461">review starts from nothing each</text>
+  <text class="b" x="956" y="478">time: tabs 1 to 7 are this sitting</text>
+  <text class="b" x="956" y="495">only. Close it and there is no</text>
+  <text class="b" x="956" y="512">record of what was looked at,</text>
+  <text class="b" x="956" y="529">what was decided, or what the</text>
+  <text class="b" x="956" y="546">figures said last quarter.</text>
+  <text class="w" x="956" y="576">The two missing pieces</text>
+  <text class="b" x="956" y="598">Charts that could be kept for</text>
+  <text class="b" x="956" y="615">tab 8, and a record behind all</text>
+  <text class="b" x="956" y="632">eight tabs. Neither is analysis;</text>
+  <text class="b" x="956" y="649">both are storage.</text>
+
+  <text class="cap" x="60" y="676">Screens one to four are drawn from one table; screen five reads that table; six words what five found; seven answers questions about it; eight writes it up without the pictures.</text>
+</svg>
