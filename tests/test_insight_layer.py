@@ -300,7 +300,28 @@ def test_report_build_is_self_contained(store, config):
     markdown = _build.build(context, [])
     assert "Experience investigation" in markdown
     assert "methods and provenance" in markdown.lower()
-    assert "Machine-generated" not in markdown
+    # A good actuarial report opens by saying what it is for and what it is not:
+    # purpose, audience, in-scope, data basis — stated by the chassis, not the model.
+    assert "## Purpose and basis" in markdown
+    assert "not a valuation" in markdown and "aggregate fact sheet" in markdown
+    # Data and Methodology are chassis sections: A/E calculation, the statistical
+    # models, how the model was fed, and how a human signed its words.
+    assert "## Data" in markdown and "## Methodology" in markdown
+    assert "cell by cell" in markdown and "Theil–Sen" in markdown
+    prompted = _build.build_prompted(
+        context, [{"id": "executive_summary", "title": "1. Executive summary",
+                   "body": "Lead.", "provenance": ""},
+                  {"id": "overall_experience", "title": "2. Overall experience",
+                   "body": "Body.", "provenance": ""}], [])
+    assert (prompted.index("## 1. Executive summary") < prompted.index("## Data")
+            < prompted.index("## Methodology") < prompted.index("## 2. Overall experience"))
+    # The contract changed once a reviewer could file model consensus claims in the
+    # knowledge base: those claims belong with the advice half and enter even an
+    # advice-less build — the house rule is not "never any model prose" but "model
+    # prose never appears without the in-document Machine-generated warning".
+    if "Machine-generated" in markdown:
+        assert "not independently verified" in markdown
+        assert "curated by the reviewer" in markdown
 
 
 # -------------------------------------------------------------------------- 4. limits
@@ -654,3 +675,38 @@ def test_the_evidence_drawer_refuses_invented_plot_kinds():
     assert "histogram" not in PLOT_KINDS
     assert _build(EvidenceDetail(rows=[{"x": 1}], plot={"kind": "histogram", "x": "x"}), "#000") is None
     assert _build(EvidenceDetail(rows=[], plot={"kind": "series", "x": "x"}), "#000") is None
+
+
+def test_pareto_axes_stay_readable_with_long_level_names():
+    """
+    Factor-level names like ``"Distribution Channel=Super Default"`` cannot be printed
+    flat across a 10-inch chart: the live concentration chart printed all 28 on top of
+    each other. Tilted, truncated to fit, and never with more ticks than the axis can
+    show — the full name lives in the hover.
+    """
+    from pipeline.slides.slide_05_statistical_screen._render_evidence import _build
+    from pipeline.insights.stats._schema import EvidenceDetail
+
+    def drawn(labels):
+        rows = [{"level": label, "excess": 100 - i, "share": 0.05 * (i + 1)}
+                for i, label in enumerate(labels)]
+        figure = _build(EvidenceDetail(rows=rows, plot={
+            "kind": "pareto", "x": "level", "x_label": "Factor level",
+            "y": {"key": "excess", "label": "Excess claims"},
+            "cumulative": "share", "y_unit": "excess claims"}), "#c0392b")
+        return figure, figure.to_plotly_json()["layout"]["xaxis"]
+
+    long_labels = [f"Distribution Channel=Super Default {i}" for i in range(28)]
+    _, axis = drawn(long_labels)
+    assert axis["tickangle"] == -45
+    assert axis["tickmode"] == "array"
+    assert all(len(str(text)) <= 16 for text in axis["ticktext"])
+    assert any(str(text).endswith("…") for text in axis["ticktext"])
+    # Every bar still has its tick — truncation, not omission.
+    assert len(axis["tickvals"]) == 28
+
+    # A crowded axis takes the labels back rather than squeezing them: past 80
+    # categories the hover carries the names, and the ticks are left to plotly.
+    _, axis = drawn([f"Age {i} · Male · Occ Hazardous · 2018" for i in range(90)])
+    assert axis.get("tickmode") != "array"
+    assert axis["tickangle"] == -45

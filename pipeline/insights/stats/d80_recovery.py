@@ -48,6 +48,11 @@ WHAT_IT_TESTS = (
     "Whether IP terminations are running at the rate the bundle's assumed recovery curves "
     "predict — in total, over the years, and for each diagnosis the curves are keyed on."
 )
+INFERENCE = (
+    "The level and trend machinery re-applied to claim-year exposure: dispersion-"
+    "corrected Poisson deviance on the overall recovery A/E, Theil–Sen/Mann–Kendall "
+    "drift over the years, and one-sample tests per diagnosis."
+)
 
 #: A total drift of this much in recovery A/E across the window is worth calling material
 #: rather than merely significant. Same bar as the trend detector draws for the incidence

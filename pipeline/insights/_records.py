@@ -45,7 +45,12 @@ logger = get_logger("insights.records")
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_PATH = REPO_ROOT / "records" / "history.sqlite3"
-SCHEMA_VERSION = 5   # 5: llm_calls — what each model call cost, so a run can promise a finish time
+SCHEMA_VERSION = 7   # 7: section_prompts + section_drafts — the Report Builder keeps
+                   #    its per-section prompts (per bundle and globally) and the
+                   #    generated section texts here, so prompts and drafts outlive
+                   #    the browser that wrote them.
+                   # 6: llm_calls keeps the raw reply and the diagnostics, so the
+                   #    prompt tab can be rebuilt after the session that ran it dies.
 
 #: Statistics preferred when comparing a finding with its own predecessor. Order matters:
 #: the first key present in both runs is the one quoted, so the same measure is always
@@ -176,6 +181,8 @@ CREATE TABLE IF NOT EXISTS llm_calls (
     ok              INTEGER NOT NULL DEFAULT 1,
     error           TEXT NOT NULL DEFAULT '',
     repeat_sample   INTEGER NOT NULL DEFAULT 0,
+    raw_text        TEXT NOT NULL DEFAULT '',
+    diag            TEXT NOT NULL DEFAULT '{}',
     created         TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS llm_calls_recent ON llm_calls (created, id);
@@ -187,6 +194,26 @@ CREATE TABLE IF NOT EXISTS report_blocks (
     heading TEXT NOT NULL,
     text    TEXT NOT NULL,
     PRIMARY KEY (sha, ord)
+);
+CREATE TABLE IF NOT EXISTS section_prompts (
+    scope_key  TEXT NOT NULL,           -- bundle content hash; '' for the global defaults
+    section_id TEXT NOT NULL,
+    title      TEXT NOT NULL,
+    prompt     TEXT NOT NULL,
+    included   INTEGER NOT NULL DEFAULT 1,
+    position   INTEGER NOT NULL DEFAULT 0,
+    updated    TEXT NOT NULL,
+    PRIMARY KEY (scope_key, section_id)
+);
+CREATE TABLE IF NOT EXISTS section_drafts (
+    scope_key  TEXT NOT NULL,           -- same key as the prompts it was generated against
+    section_id TEXT NOT NULL,
+    prompt_sha TEXT NOT NULL,           -- hash of the prompt text when generated
+    cfg_sha    TEXT NOT NULL,           -- analysis settings when generated
+    body       TEXT NOT NULL,
+    diag       TEXT NOT NULL DEFAULT '{}',
+    created    TEXT NOT NULL,
+    PRIMARY KEY (scope_key, section_id)
 );
 """
 
@@ -276,6 +303,8 @@ def _upgrade(conn: sqlite3.Connection) -> None:
     for table, column, definition in (
         ("runs", "inputs", "TEXT NOT NULL DEFAULT '{}'"),
         ("reports", "cited", "TEXT NOT NULL DEFAULT '{}'"),
+        ("llm_calls", "raw_text", "TEXT NOT NULL DEFAULT ''"),
+        ("llm_calls", "diag", "TEXT NOT NULL DEFAULT '{}'"),
     ):
         have = {row["name"] for row in conn.execute(f"PRAGMA table_info({table})").fetchall()}
         if column not in have:
@@ -1289,7 +1318,8 @@ def record_judgement(run_id: Optional[int], results: Iterable[Any], *,
 def record_llm_calls(run_id: Optional[int], results: Iterable[Any], *,
                      batch: Optional[str] = None, model: str = "",
                      thinking: str = "", findings_scope: str = "",
-                     repeat_sample: bool = False) -> Optional[str]:
+                     repeat_sample: bool = False,
+                     diag: Optional[Dict[str, Any]] = None) -> Optional[str]:
     """
     Store what each model call cost. Returns the batch id it was written under.
 
@@ -1308,13 +1338,18 @@ def record_llm_calls(run_id: Optional[int], results: Iterable[Any], *,
     if conn is None:
         return None
     stamp = batch or _now()
+    # The raw reply and the run's diagnostics are what let the prompt tab be rebuilt
+    # from the record after its session dies; they travel with every call row so any
+    # row alone can answer "what was asked, what came back, under what settings".
+    diag_json = json.dumps({k: str(v) for k, v in (diag or {}).items()
+                            if k != "analysts"}, ensure_ascii=False)
     try:
         for result in results or []:
             conn.execute(
                 "INSERT INTO llm_calls (run_id, batch, analyst, model, thinking, findings_scope,"
                 " prompt_version, prompt_tokens, total_tokens, max_tokens_sent, items,"
-                " latency_ms, finish_reason, ok, error, repeat_sample, created)"
-                " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                " latency_ms, finish_reason, ok, error, repeat_sample, raw_text, diag, created)"
+                " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (run_id, stamp, str(getattr(result, "analyst", "")),
                  str(getattr(result, "model", "") or model), thinking, findings_scope,
                  str(getattr(result, "prompt_version", "")),
@@ -1326,7 +1361,9 @@ def record_llm_calls(run_id: Optional[int], results: Iterable[Any], *,
                  str(getattr(result, "finish_reason", "") or ""),
                  1 if getattr(result, "ok", True) else 0,
                  str(getattr(result, "error", ""))[:400],
-                 1 if repeat_sample else 0, _now()))
+                 1 if repeat_sample else 0,
+                 str(getattr(result, "raw_text", "") or ""),
+                 diag_json, _now()))
         conn.commit()
     except sqlite3.Error as exc:
         logger.warning(f"could not record the model calls: {exc}")
@@ -1451,6 +1488,46 @@ def judgements_for_view(*, fingerprint: str = "", scope: str = "", factor: str =
     finally:
         conn.close()
     return [_judgement_row(r) for r in rows]
+
+
+def last_llm_batch(*, fingerprint: str = "", scope: str = "", factor: str = "") -> Dict[str, Any]:
+    """
+    The most recent recorded model-call batch for one view, raw replies included.
+
+    The prompt tab was session-scoped, so a reload or a server restart left a reader
+    staring at "nothing generated" next to a tally proving twenty samplings happened.
+    The record already kept every call's cost and conclusions; with the raw reply and
+    the run's diagnostics now stored beside them, this reads the newest batch back
+    whole so the transparency view no longer depends on the browser that ran it.
+    """
+    conn = connect()
+    if conn is None:
+        return {}
+    try:
+        runs = conn.execute(
+            "SELECT id FROM runs WHERE fingerprint = ? AND scope = ? AND factor = ?"
+            " ORDER BY id DESC LIMIT 3", (fingerprint, scope, factor)).fetchall()
+        for run in runs:
+            latest = conn.execute(
+                "SELECT batch FROM llm_calls WHERE run_id = ? AND raw_text != ''"
+                " ORDER BY created DESC, id DESC LIMIT 1", (int(run["id"]),)).fetchone()
+            if not latest:
+                continue
+            rows = _rows(conn,
+                         "SELECT * FROM llm_calls WHERE run_id = ? AND batch = ?"
+                         " ORDER BY id", (int(run["id"]), latest["batch"]))
+            diag: Dict[str, Any] = {}
+            for row in rows:
+                try:
+                    diag = json.loads(row["diag"] or "{}") or diag
+                except (ValueError, TypeError):
+                    pass
+            return {"batch": latest["batch"], "calls": rows, "diag": diag}
+    except sqlite3.Error:
+        return {}
+    finally:
+        conn.close()
+    return {}
 
 
 def judgement_batches(run_id: Optional[int]) -> List[Dict[str, Any]]:
@@ -1736,5 +1813,164 @@ def purge_conversations(chat_ids: Iterable[int], *, actor: str = "user") -> Dict
     except sqlite3.Error as exc:
         gone["error"] = f"the purge could not be completed: {exc}"
         return gone
+    finally:
+        conn.close()
+
+
+# ---------------------------------------------------------------------------
+# Report Builder: section prompts and generated drafts
+# ---------------------------------------------------------------------------
+#: The scope key for the shared, editable default prompts — the ones a fresh bundle
+#: copies from, and the ones a reviewer can revise once for every bundle.
+GLOBAL_SCOPE = ""
+
+
+def load_section_prompts(scope_key: str) -> List[Dict[str, Any]]:
+    """
+    The prompt catalogue for one scope, in order.
+
+    ``scope_key`` is the bundle's content hash, or :data:`GLOBAL_SCOPE` for the
+    shared defaults. An empty list means nothing has been saved for that scope —
+    which is not the same as the catalogue being empty, because a scope with no
+    rows should be seeded from the defaults by the caller.
+    """
+    conn = connect()
+    if conn is None:
+        return []
+    try:
+        rows = conn.execute(
+            "SELECT section_id, title, prompt, included, position, updated "
+            "FROM section_prompts WHERE scope_key = ? ORDER BY position, section_id",
+            (scope_key,)).fetchall()
+        return [dict(r) for r in rows]
+    finally:
+        conn.close()
+
+
+def save_section_prompt(scope_key: str, section_id: str, *, title: str, prompt: str,
+                        included: bool = True, position: int = 0) -> None:
+    """Create or overwrite one section prompt in place (upsert)."""
+    conn = connect()
+    if conn is None:
+        return
+    try:
+        conn.execute(
+            "INSERT INTO section_prompts (scope_key, section_id, title, prompt, "
+            "included, position, updated) VALUES (?, ?, ?, ?, ?, ?, ?) "
+            "ON CONFLICT (scope_key, section_id) DO UPDATE SET "
+            "title = excluded.title, prompt = excluded.prompt, "
+            "included = excluded.included, position = excluded.position, "
+            "updated = excluded.updated",
+            (scope_key, section_id, title, prompt, 1 if included else 0,
+             position, _now()))
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def set_section_prompt_flag(scope_key: str, section_id: str, *,
+                            included: Optional[bool] = None,
+                            position: Optional[int] = None) -> None:
+    """Change just the include flag or just the order slot of a stored prompt."""
+    conn = connect()
+    if conn is None:
+        return
+    try:
+        if included is not None:
+            conn.execute("UPDATE section_prompts SET included = ?, updated = ? "
+                         "WHERE scope_key = ? AND section_id = ?",
+                         (1 if included else 0, _now(), scope_key, section_id))
+        if position is not None:
+            conn.execute("UPDATE section_prompts SET position = ?, updated = ? "
+                         "WHERE scope_key = ? AND section_id = ?",
+                         (position, _now(), scope_key, section_id))
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def delete_section_prompt(scope_key: str, section_id: str) -> None:
+    conn = connect()
+    if conn is None:
+        return
+    try:
+        conn.execute("DELETE FROM section_prompts WHERE scope_key = ? AND section_id = ?",
+                     (scope_key, section_id))
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def replace_section_prompts(scope_key: str, sections: List[Dict[str, Any]]) -> None:
+    """
+    Overwrite a whole scope with ``sections`` — used when a bundle loads the global
+    defaults, and when it is restored to them. Each dict needs section_id, title,
+    prompt; included and position are optional.
+    """
+    conn = connect()
+    if conn is None:
+        return
+    try:
+        conn.execute("DELETE FROM section_prompts WHERE scope_key = ?", (scope_key,))
+        for position, entry in enumerate(sections):
+            conn.execute(
+                "INSERT INTO section_prompts (scope_key, section_id, title, prompt, "
+                "included, position, updated) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (scope_key, str(entry["section_id"]), str(entry.get("title") or ""),
+                 str(entry.get("prompt") or ""), 1 if entry.get("included", True) else 0,
+                 int(entry.get("position", position)), _now()))
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def load_section_draft(scope_key: str, section_id: str) -> Optional[Dict[str, Any]]:
+    """The generated text for one section, if one was ever generated for this scope."""
+    conn = connect()
+    if conn is None:
+        return None
+    try:
+        row = conn.execute("SELECT * FROM section_drafts WHERE scope_key = ? "
+                           "AND section_id = ?", (scope_key, section_id)).fetchone()
+        return dict(row) if row else None
+    finally:
+        conn.close()
+
+
+def save_section_draft(scope_key: str, section_id: str, *, prompt_sha: str,
+                       cfg_sha: str, body: str,
+                       diag: Optional[Dict[str, Any]] = None) -> None:
+    """
+    Store the text a section was generated to, with the two hashes that decide whether
+    it is still current. A draft is reused only while its ``prompt_sha`` (the prompt as
+    written) and ``cfg_sha`` (the analysis settings it was answered under) both still
+    match the live view — the same staleness discipline as the report itself.
+    """
+    conn = connect()
+    if conn is None:
+        return
+    try:
+        conn.execute(
+            "INSERT INTO section_drafts (scope_key, section_id, prompt_sha, cfg_sha, "
+            "body, diag, created) VALUES (?, ?, ?, ?, ?, ?, ?) "
+            "ON CONFLICT (scope_key, section_id) DO UPDATE SET "
+            "prompt_sha = excluded.prompt_sha, cfg_sha = excluded.cfg_sha, "
+            "body = excluded.body, diag = excluded.diag, created = excluded.created",
+            (scope_key, section_id, prompt_sha, cfg_sha, body,
+             json.dumps({str(k): str(v) for k, v in (diag or {}).items()},
+                        ensure_ascii=False), _now()))
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def delete_section_draft(scope_key: str, section_id: str) -> None:
+    conn = connect()
+    if conn is None:
+        return
+    try:
+        conn.execute("DELETE FROM section_drafts WHERE scope_key = ? AND section_id = ?",
+                     (scope_key, section_id))
+        conn.commit()
     finally:
         conn.close()

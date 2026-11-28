@@ -31,16 +31,42 @@ def temp_records(tmp_path, monkeypatch):
     return path
 
 
-def test_schema_version_5_has_the_cost_table(temp_records):
+def test_schema_version_7_has_the_report_prompt_tables(temp_records):
     conn = _records.connect()
     try:
         names = {r["name"] for r in conn.execute("PRAGMA table_info(llm_calls)")}
+        tables = {r["name"] for r in conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='table'")}
         version = conn.execute("SELECT value FROM meta WHERE key = 'schema'").fetchone()["value"]
     finally:
         conn.close()
-    assert version == str(_records.SCHEMA_VERSION) == "5"
+    assert version == str(_records.SCHEMA_VERSION) == "7"
+    assert {"section_prompts", "section_drafts"} <= tables
     assert {"latency_ms", "prompt_tokens", "total_tokens", "findings_scope",
-            "thinking", "repeat_sample"} <= names
+            "thinking", "repeat_sample", "raw_text", "diag"} <= names
+
+
+def test_raw_replies_survive_the_session_that_ran_them(temp_records):
+    """The prompt tab must rebuild from the record, not from a browser that may be gone."""
+    import types
+    run_id = _records.record_run(
+        types.SimpleNamespace(findings=[], tests_run=12, alpha=0.05, duration_ms=1000.0),
+        scope="All", factor="No factor", fingerprint="bookA")
+    result = _Result(analyst="reading")
+    result.raw_text = '{"recommendations": [{"headline": "drift"}]}'
+    batch = _records.record_judgement(run_id, [result])
+    _records.record_llm_calls(run_id, [result], batch=batch, thinking="full",
+                              findings_scope="material+watch",
+                              diag={"provider": "local_openai", "timeout_s": "600"})
+    got = _records.last_llm_batch(fingerprint="bookA", scope="All", factor="No factor")
+    assert got["batch"] == batch
+    assert got["calls"][0]["raw_text"].startswith('{"recommendations"')
+    assert got["diag"] == {"provider": "local_openai", "timeout_s": "600"}
+    # Another view must not see this batch: the same transparency, not shared evidence.
+    assert _records.last_llm_batch(fingerprint="other", scope="All",
+                                   factor="No factor") == {}
+    assert _records.last_llm_batch(fingerprint="bookA", scope="IP",
+                                   factor="No factor") == {}
 
 
 def test_calls_are_recorded_under_the_judgement_batch(temp_records):

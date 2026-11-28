@@ -11,7 +11,7 @@ was not given cannot be a legitimate citation either.
 from __future__ import annotations
 
 import re
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 import streamlit as st
 
@@ -30,7 +30,8 @@ class Answer:
                  max_tokens_sent: int = 0, unsourced: Optional[List[str]] = None,
                  explanation: str = "", retrieved_lines: int = 0,
                  prompt_tokens: int = 0, truncated: bool = False,
-                 report: str = "", unquoted: Optional[List[str]] = None):
+                 report: str = "", unquoted: Optional[List[str]] = None,
+                 charts: Optional[List[str]] = None):
         self.text = text
         self.error = error
         self.model = model
@@ -44,6 +45,11 @@ class Answer:
         self.truncated = truncated
         self.report = report
         self.unquoted = unquoted or []
+        # Finding ids the answer asked to be plotted. The model names them; the
+        # dashboard draws them, from its own calculated evidence — a chat answer
+        # gets exactly the figure the statistical screen would draw for the same
+        # finding, never a model-fabricated chart.
+        self.charts = charts or []
 
     @property
     def ok(self) -> bool:
@@ -61,20 +67,66 @@ class Answer:
             "truncated": self.truncated,
             "report": self.report,
             "unquoted": self.unquoted,
+            "charts": self.charts,
         }
 
 
-def answer_question(question: str, store) -> Answer:
+#: Words that mean "draw it for me". Chart ids are only ever offered for a plot
+#: request, so ordinary answers stay plain text and the strip below never lies.
+_PLOT_INTENT = re.compile(
+    r"\b(plot|graph|chart|visuali[sz]e|draw|show(?:\s+me)?\s+(?:me\s+)?(?:a\s+|the\s+)?"
+    r"(?:graph|chart|plot|visual))\b", re.I)
+
+
+def plot_requested(question: str) -> bool:
+    return bool(_PLOT_INTENT.search(question))
+
+
+_CHART_LINE = re.compile(r"(?im)^\s*CHART\s*[:：]\s*(.+?)\s*$")
+
+
+def split_chart_line(text: str) -> Tuple[str, List[str]]:
+    """Pull the ``CHART: id1, id2`` directive out of an answer; return both parts."""
+    match = _CHART_LINE.search(text)
+    if not match:
+        return text, []
+    raw = match.group(1)
+    ids: List[str] = []
+    for piece in re.split(r"[,;]\s*|\s+", raw):
+        piece = piece.strip().strip(".").strip("`*")
+        if piece and piece.lower() not in ("none", "n/a"):
+            ids.append(piece)
+    stripped = (text[:match.start()] + text[match.end():]).strip()
+    return stripped, ids
+
+
+def _chartable(findings) -> List[Any]:
+    """Findings the screen can actually draw: a plot payload or a table payload."""
+    return [f for f in findings or []
+            if f.detail and (f.detail.plot or f.detail.rows)]
+
+
+def answer_question(question: str, store, thinking: Optional[str] = None,
+                    extra_evidence: str = "") -> Answer:
     """
     Answer one question about the current view.
 
     Retrieval is per turn, so a follow-up about a different factor level gets a
     different evidence subset than the question before it — which is what makes the
     conversation tractable instead of one ever-growing prompt.
+
+    ``thinking`` overrides the configured reasoning depth for this turn only, with the
+    same fast/full values the recommendations tab uses; a chat turn is interactive, so
+    the page decides per question rather than forcing the whole session onto one depth.
+
+    ``extra_evidence`` is an additional labelled block the *caller* vouches for — today
+    the reviewer's curated insights for this book. It joins the prompt as its own
+    section and joins the number-check ledger, so figures quoted from an insight are
+    neither invented nor silently allowed: they are sourced to the reviewer.
     """
     from pipeline.slides.slide_06_llm_recommendations import _runner
 
-    config = load_llm_config()
+    config = load_llm_config({"thinking": thinking} if thinking else None)
     if not config.enabled:
         return Answer(error="LLM layer disabled ([llm] enabled = false).")
 
@@ -90,8 +142,10 @@ def answer_question(question: str, store) -> Answer:
     prior = prior_report(question, store)
 
     system = f"{SYSTEM_RULES}\n{CHAT_RULES}\n(Shared rules v{BASE_VERSION}.)"
+    want_plot = plot_requested(question)
     user = _build_user_prompt(question, selection, store, recorded=recorded,
-                              report=prior["text"])
+                              report=prior["text"], want_plot=want_plot,
+                              extra_evidence=extra_evidence)
 
     try:
         provider = get_provider(config)
@@ -100,6 +154,30 @@ def answer_question(question: str, store) -> Answer:
         return Answer(error=str(exc))
     except Exception as exc:  # noqa: BLE001 - the chat must fail softly
         return Answer(error=f"{type(exc).__name__}: {exc}")
+
+    # The figure directive is plumbing, not prose: strip it before anyone reads
+    # the answer or checks its figures, so a chart id never trips the number check.
+    text, chart_ids = split_chart_line(response.text)
+    charts: List[str] = []
+    if want_plot:
+        from pipeline.slides.slide_06_llm_recommendations._render_cards import (
+            pick_figure_finding, resolve_citations,
+        )
+
+        drawable = _chartable(report.findings)
+        try:
+            charts = [f.id for f in resolve_citations(chart_ids, report) if f in drawable]
+        except Exception:  # noqa: BLE001 - a mis-named id falls through to the picker
+            charts = []
+        charts = charts[:2]
+        if not charts:
+            # The model asked for no figure, or named one that cannot be drawn.
+            # A plot request deserves a plot, and the subject-aware picker is the
+            # same deterministic one the consensus view uses — model phrasing
+            # cannot conjure a chart the calculated findings do not support.
+            picked = pick_figure_finding(drawable, question)
+            if picked is not None:
+                charts = [picked.id]
 
     from pipeline.insights._ledger import Ledger
 
@@ -112,7 +190,7 @@ def answer_question(question: str, store) -> Answer:
     # about the past, which is what the prompt says, and the quotation check below is what
     # stops "quoted from the report" becoming a licence to paraphrase into figures.
     turn_ledger = Ledger(text=selection.text + "\n" + selection.findings + "\n" + recorded
-                              + "\n" + prior["text"],
+                              + "\n" + prior["text"] + "\n" + extra_evidence,
                          facts=len(selection.lines), fingerprint=ledger.fingerprint,
                          scope=ledger.scope, factor=ledger.factor)
     from pipeline.insights import _records
@@ -121,18 +199,19 @@ def answer_question(question: str, store) -> Answer:
                 if prior["sha"] else [])
 
     return Answer(
-        text=response.text,
+        text=text,
         model=response.model,
         total_tokens=int((response.usage or {}).get("total_tokens") or 0),
         latency_ms=response.latency_ms,
         max_tokens_sent=response.max_tokens_sent,
-        unsourced=unsourced_numbers(response.text, turn_ledger),
+        unsourced=unsourced_numbers(text, turn_ledger),
         explanation=selection.explain(),
         retrieved_lines=len(selection.lines),
         prompt_tokens=int(response.prompt_tokens or 0),
         truncated=response.truncated,
         report=prior["sha"][:12],
         unquoted=unquoted,
+        charts=charts,
     )
 
 
@@ -159,7 +238,8 @@ def recorded_history(question: str, store) -> str:
 
 
 def _build_user_prompt(question: str, selection, store, recorded: str = "",
-                       report: str = "") -> str:
+                       report: str = "", want_plot: bool = False,
+                       extra_evidence: str = "") -> str:
     from pipeline.slides.slide_06_llm_recommendations import _runner
 
     history = _history.recent_turns(6)
@@ -187,7 +267,22 @@ def _build_user_prompt(question: str, selection, store, recorded: str = "",
             "words, do not use quotation marks. Nothing in here is a current figure unless "
             f"the date says so:\n{report}\n\n" if report else ""
         )
+        + (
+            "CURATED REVIEWER INSIGHTS FOR THIS BOOK (each was written by the reviewer "
+            "after reviewing a figure, with the date it was recorded; treat each as the "
+            "reviewer's own recorded observation — quote its figures only as given "
+            f"here, never invent new ones):\n{extra_evidence}\n\n" if extra_evidence else ""
+        )
         + "Answer now, in short markdown, citing figure ids or line labels inline."
+        + (
+            "\n\nPLOT REQUESTED IN THIS QUESTION. You do not draw anything and must not "
+            "describe a drawing as if you made one: the dashboard draws figures from its "
+            "own calculations. After your prose, end with one final line exactly of the "
+            "form `CHART: <id>` — naming up to two ids from CALCULATED FINDINGS RELEVANT "
+            "TO THIS QUESTION that best show what was asked to be plotted, comma "
+            "separated; if no listed finding shows it, write exactly `CHART: none`."
+            if want_plot else ""
+        )
     )
 
 

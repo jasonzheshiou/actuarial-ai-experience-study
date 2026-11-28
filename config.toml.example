@@ -71,6 +71,18 @@ enabled = true
 path     = "records/history.sqlite3"
 
 
+# The report knowledge base: the insights added with "Add to report" on the Statistical
+# Screen and the LLM Recommendations slide. The Report Builder writes a document from
+# this curated set only — a calculated finding becomes report content when a reviewer
+# adds it, not before. Items are free to add and remove while a report is being shaped.
+# Every entry is bound to the bundle's content hash (the actual file bytes), so a data
+# change gives the report a fresh empty knowledge base associated with the new data,
+# and the old data's curation waits untouched for its return.
+[knowledge]
+enabled = true
+path     = "records/knowledge.sqlite3"
+
+
 # What is presented. Lapse is computed and kept in the transforms, but not shown while
 # the bundle carries no assumed lapse basis: there is no A/E to test it against, so a
 # lapse figure beside a priced A/E view would look like the same kind of evidence and is

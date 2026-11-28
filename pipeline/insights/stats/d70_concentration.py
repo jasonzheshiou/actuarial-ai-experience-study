@@ -39,6 +39,11 @@ WHAT_IT_TESTS = (
     "Whether the excess claims sit in a handful of factor levels or are spread across the "
     "whole cut — which decides whether to investigate a segment or the pricing basis."
 )
+INFERENCE = (
+    "Gini coefficient and top-level share of the non-negative excess (actual minus "
+    "expected claims, floored at zero), shown with the cumulative Pareto curve — a "
+    "measurement of size, deliberately with no p-value."
+)
 
 TOP_N = 3
 

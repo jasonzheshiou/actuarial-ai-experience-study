@@ -47,6 +47,11 @@ WHAT_IT_TESTS = (
     "Whether each line's A/E over the whole window is distinguishable from 1.000, and how "
     "many claims the book is off its assumption by."
 )
+INFERENCE = (
+    "Poisson deviance test of A/E = 1, corrected for the line's measured overdispersion, "
+    "cross-checked against the Byar counting-error interval — the two must agree or the "
+    "verdict is withheld."
+)
 
 _COLUMNS = [
     {"key": "year", "label": "Year", "unit": "year"},

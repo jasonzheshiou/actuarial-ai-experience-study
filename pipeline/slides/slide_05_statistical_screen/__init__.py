@@ -58,29 +58,50 @@ def render(data_store: Dict[str, Any], tab_index: int = 0) -> None:
 
     from pipeline.insights.stats._engine import detectors as _detector_modules
 
-    # Counted from the registry rather than written out: this sentence used to name every
-    # test by hand, which is how it went on advertising a lapse test that had been parked.
+    # One line on what the tab is doing, then the models one click away. The whole
+    # inventory of tests used to be printed up front as two paragraphs of prose ahead of
+    # any result; the reviewer's ask was to say what the page does and keep the detail
+    # behind a fold, so the registry itself now writes the list when it is opened.
+    _WHAT = {
+        0: "**What this tab does.** Statistical models run over the current view to "
+           "identify the insights worth investigating; this tab keeps only the findings "
+           "the screen judged **material** — worst and biggest first, each with its "
+           "chart. Everything else is on **Other results**.",
+        1: "**What this tab does.** Statistical models run over the current view to "
+           "identify the insights worth investigating; this tab is the rest of the "
+           "picture — watch items, context, and the tests that ran and came back clean "
+           "— so an empty page can be told apart from an untested one. The headline "
+           "results are on **Calculated findings**.",
+        2: "**What this tab does.** The machinery page: which detectors ran, how long "
+           "each took, any that failed, and the raw stored report.",
+    }
+    st.markdown(_WHAT.get(tab_index, _WHAT[0])
+                + " No AI is involved — every number is calculated deterministically "
+                "from the bundle.")
+
     try:
-        _count = len(_detector_modules())
+        _modules = sorted(_detector_modules(),
+                          key=lambda m: str(getattr(m, "DETECTOR_ID", "")))
     except Exception:  # noqa: BLE001 - an unreadable registry should not blank the page
-        _count = None
-    _opening = (f"**{_count} detectors** run deterministically over the current view"
-                if _count else "A set of deterministic detectors runs over the current view")
-    st.markdown(
-        f"{_opening}: level against assumption, trend and the best single break, level "
-        "outliers against the book, the credibility budget, goodness of fit, half-window "
-        "shift, excess concentration, recovery and pricing coverage. Nothing here uses a "
-        "model — these are the numbers the recommendations slide is allowed to talk about."
-    )
-    st.caption(
-        "Each result is one line — which line, cut how, what was found, over what span — "
-        "with its chart underneath; open it for the figures, the assumption it was measured "
-        "against, the method and the rows. Only what the screen judged **material** is on "
-        "this tab; watch items, context and the tests that came back clean sit on **Other "
-        "results**. Only *Tested* results carry a p-value; a *Descriptive* one is a "
-        "measurement with no test behind it, and a *Caveat* says how much the data can "
-        "support the others."
-    )
+        _modules = []
+    with st.expander(f"The {len(_modules)} statistical models behind this screen",
+                     expanded=False):
+        st.caption("The inference each one actually runs, and what it is for. All run "
+                   "deterministically over the current view when statistics are "
+                   "calculated.")
+        for _module in _modules:
+            _label = str(getattr(_module, "LABEL", "")
+                         or getattr(_module, "DETECTOR_ID", "?"))
+            _ask = str(getattr(_module, "WHAT_IT_TESTS", "") or "")
+            _how = str(getattr(_module, "INFERENCE", "") or "")
+            if _how and _ask:
+                st.markdown(f"- **{_label}** — {_how}\n  \n  *What it's for:* {_ask}")
+            elif _how:
+                st.markdown(f"- **{_label}** — {_how}")
+            elif _ask:
+                st.markdown(f"- **{_label}** — *What it's for:* {_ask}")
+            else:
+                st.markdown(f"- **{_label}**")
     st.divider()
 
     report = render_trigger(data_store)

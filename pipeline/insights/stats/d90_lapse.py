@@ -41,6 +41,11 @@ WHAT_IT_TESTS = (
     "which policy durations the lapses fall in — with no assumed lapse basis to compare "
     "against, so nothing here can be called a deviation."
 )
+INFERENCE = (
+    "No benchmark exists to test against, so none is invented: lapse share by duration "
+    "plus Theil–Sen/Mann–Kendall drift of the yearly lapse rate with a "
+    "leave-one-year-out check."
+)
 
 #: Mirrors ``transform_01_termination.DURATION_LABELS``. Repeated rather than imported so
 #: the insight layer does not depend on a transform module, and alphabetical order is

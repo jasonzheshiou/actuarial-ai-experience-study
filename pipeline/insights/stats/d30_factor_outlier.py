@@ -60,6 +60,11 @@ WHAT_IT_TESTS = (
     "rest of its own line — so a level can be off its pricing, unusual within this book, "
     "both, or neither."
 )
+INFERENCE = (
+    "Dispersion-corrected one-sample Poisson deviance tests of each level against 1.00 "
+    "plus two-rate Poisson tests of each level against the measure's own overall A/E, "
+    "with results ranked by deviation weighted by credibility."
+)
 
 MAX_PER_MEASURE = 3
 

@@ -139,11 +139,18 @@ def _finish(body: List[str], footer: str) -> str:
     return "\n".join(body)
 
 
-def _scale(minimum: float, maximum: float, low: float, high: float) -> float:
+def _scale(minimum: float, maximum: float, value: float, height: float) -> float:
+    """
+    Position ``value`` inside ``[minimum, maximum]`` as a pixel offset within
+    ``height`` — 0.0 sits on the axis, ``height`` at the top of the plot.
+
+    A degenerate axis (span zero) puts everything on the axis rather than
+    dividing by zero: a line is more honest than a crash in a report figure.
+    """
     span = maximum - minimum
     if span <= 0:
-        return low
-    return low + (high - low) * span
+        return 0.0
+    return (value - minimum) / span * height
 
 
 def _axis(body: List[str], plot_x: int, plot_y: int, plot_w: int, plot_h: int,
@@ -155,7 +162,7 @@ def _axis(body: List[str], plot_x: int, plot_y: int, plot_w: int, plot_h: int,
     for value in ticks:
         if not (low <= value <= high):
             continue
-        y = plot_y + plot_h - _scale(low, high, value, 0.0)
+        y = plot_y + plot_h - _scale(low, high, value, plot_h)
         body.append(f'<line x1="{plot_x}" y1="{y:.1f}" x2="{plot_x + plot_w}" y2="{y:.1f}" '
                     f'stroke="#e7ebf0" stroke-width="1"/>')
         body.append(f'<text x="{plot_x - 8}" y="{y + 4:.1f}" text-anchor="end" font-size="10.5" '
@@ -206,7 +213,7 @@ def line_chart(title: str, subtitle: str, x_labels: Sequence[str],
                 current = []
                 continue
             x = plot_x + step * (index + 0.5)
-            y = plot_y + plot_h - _scale(low, high, float(value), 0.0)
+            y = plot_y + plot_h - _scale(low, high, float(value), plot_h)
             current.append(f"{x:.1f},{y:.1f}")
             body.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.6" fill="{colour}"/>')
         if len(current) > 1:
@@ -219,7 +226,7 @@ def line_chart(title: str, subtitle: str, x_labels: Sequence[str],
                     f'{_escape(name)}</text>')
 
     if reference is not None and low <= reference <= high:
-        y = plot_y + plot_h - _scale(low, high, reference, 0.0)
+        y = plot_y + plot_h - _scale(low, high, reference, plot_h)
         body.append(f'<line x1="{plot_x}" y1="{y:.1f}" x2="{plot_x + plot_w}" y2="{y:.1f}" '
                     f'stroke="#a33b3b" stroke-width="1.2" stroke-dasharray="6 4"/>')
         body.append(f'<text x="{plot_x + plot_w}" y="{y - 5:.1f}" text-anchor="end" font-size="10" '
@@ -250,8 +257,8 @@ def bar_chart(title: str, subtitle: str, labels: Sequence[str], values: Sequence
 
     for index, (label, value) in enumerate(clean):
         x = plot_x + step * index + (step - bar_w) / 2
-        base = plot_y + plot_h - _scale(low, high, 0.0, 0.0)
-        top = plot_y + plot_h - _scale(low, high, float(value), 0.0)
+        base = plot_y + plot_h - _scale(low, high, 0.0, plot_h)
+        top = plot_y + plot_h - _scale(low, high, float(value), plot_h)
         shade = "#a33b3b" if index == highlight else colour
         body.append(f'<rect x="{x:.1f}" y="{min(top, base):.1f}" width="{bar_w:.1f}" '
                     f'height="{abs(base - top):.1f}" fill="{shade}" opacity="0.9"/>')
@@ -260,7 +267,7 @@ def bar_chart(title: str, subtitle: str, labels: Sequence[str], values: Sequence
             body.append(f'<text x="{label_x:.1f}" y="{plot_y + plot_h + 16}" text-anchor="middle" '
                         f'font-size="9.5" fill="#6b7889">{_escape(label)}</text>')
     if reference is not None:
-        y = plot_y + plot_h - _scale(low, high, reference, 0.0)
+        y = plot_y + plot_h - _scale(low, high, reference, plot_h)
         body.append(f'<line x1="{plot_x}" y1="{y:.1f}" x2="{plot_x + plot_w}" y2="{y:.1f}" '
                     f'stroke="#a33b3b" stroke-width="1.2" stroke-dasharray="6 4"/>')
     return _finish(body, footer)

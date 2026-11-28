@@ -19,12 +19,16 @@ from typing import Any, Dict, List, Optional, Tuple
 import streamlit as st
 
 from pipeline.insights._config import load_llm_config
+from pipeline.insights import _knowledge
 from pipeline.insights._store import RECOMMENDATIONS, get, put
 from pipeline.insights.provider import probe
-from pipeline.slides.slide_06_llm_recommendations import _runner
+from pipeline.slides._knowledge_ui import knowledge_toggle
+from pipeline.slides.slide_06_llm_recommendations import _jobs, _render_cards, _runner
 from pipeline.slides.slide_06_llm_recommendations._schema import AnalystResult
 
-_PRIORITY_LABEL = {1: "1 · act now", 2: "2 · near term", 3: "3 · monitor"}
+#: The default of every Subject picker on this slide: see everything, drill into one
+#: line — Death, TPD, IP, CI, IP Termination — only when wanted.
+ALL_SUBJECTS = "All subjects"
 
 
 def panel_signature(store) -> str:
@@ -80,6 +84,89 @@ def _hm(seconds: float) -> str:
     return f"{hours} h {minutes:02d} min"
 
 
+def _job_lines(job: dict) -> list:
+    with _jobs._LOCK:
+        return list(job["lines"])
+
+
+def _job_panel(job: dict) -> None:
+    """
+    Tick only while there is something to tick for.
+
+    A run_every fragment refreshes forever once mounted; the old always-live panel
+    kept the page polling seconds after a generation had been collected (and
+    forever after it had failed) — the "something is always calculating" symptom.
+    """
+    if (job["status"] == "running"
+            or (job["status"] == "done" and (not job["stored"] or not job["seen"]))):
+        _job_panel_live(job)
+    else:
+        _job_panel_static(job)
+
+
+@st.fragment(run_every=4)
+def _job_panel_live(job: dict) -> None:
+    """
+    Live view of the background generation: refreshes itself every few seconds, so
+    "is it still running?" is answered without touching anything. Leaving the page
+    costs nothing — the worker is independent; returning re-renders this fragment
+    from the job's own state, and the collection happens on the first look after it
+    ends: results move into the session once, a toast says so once, and the page
+    reloads so the cards below are drawn from the new sampling.
+    """
+    elapsed = (job["finished"] or time.perf_counter()) - job["started"]
+    lines = _job_lines(job)
+    if job["status"] == "running":
+        with st.status(f"Generating in the background — {job['done']} of {job['total']} "
+                       f"sampling(s) recorded · {elapsed:,.0f} s so far", expanded=True):
+            for line in lines:
+                st.write(line)
+            st.write("Safe to leave this page — generation continues on the server and "
+                     "every finished sampling is recorded the moment it lands.")
+        return
+
+    if job["status"] not in ("running", "done") and not job["seen"]:
+        job["seen"] = True
+        st.rerun()  # hand the failed state to the quiet panel instead of re-ticking here
+
+    done_ok = job["status"] == "done"
+    with st.status(f"Generation {'complete' if done_ok else 'failed'} in {elapsed:,.0f} s",
+                   state="complete" if done_ok else "error",
+                   expanded=not done_ok):
+        for line in lines:
+            st.write(line)
+
+    if job["results"] is not None and not job["stored"]:
+        put(RECOMMENDATIONS, {"signature": job["signature"], "results": job["results"],
+                              "diagnostics": job["diagnostics"]})
+        job["stored"] = True
+    if job["stored"] and not job["seen"]:
+        job["seen"] = True
+        st.toast(f"Recommendations ready — {job['answered']} answered per sampling, "
+                 f"{job['total']} sampling(s), {elapsed:,.0f} s.",
+                 icon="✅" if done_ok else "⚠️")
+        st.rerun()  # the cards below the gate are drawn from the freshly stored results
+    elif job["stored"]:
+        st.caption(f"{'✅' if done_ok else '⚠️'} Last generation: {job['total']} sampling(s), "
+                   f"{job['answered']} answered each, {elapsed:,.0f} s.")
+
+
+def _job_panel_static(job: dict) -> None:
+    """Quiet record of the last finished generation — no timer, no polling."""
+    elapsed = (job["finished"] or time.perf_counter()) - job["started"]
+    done_ok = job["status"] == "done"
+    with st.status(f"Generation {'complete' if done_ok else 'failed'} in {elapsed:,.0f} s",
+                   state="complete" if done_ok else "error", expanded=False):
+        for line in _job_lines(job):
+            st.write(line)
+    if done_ok:
+        st.caption(f"✅ Last generation: {job['total']} sampling(s), "
+                   f"{job['answered']} answered each, {elapsed:,.0f} s.")
+    else:
+        st.caption("⚠️ The last generation did not finish cleanly — the box above holds "
+                   "the detail. Press Generate to try again.")
+
+
 def render_gate(store) -> Tuple[Optional[List[AnalystResult]], Dict[str, str], bool]:
     """
     Status line plus the Generate control.
@@ -113,12 +200,26 @@ def render_gate(store) -> Tuple[Optional[List[AnalystResult]], Dict[str, str], b
     results, diagnostics = _rehydrate(stored)
     stale = bool(results) and stored.get("signature") != signature
 
+    # A background generation is not a lock on the page — but it is a lock on the
+    # endpoint: a second press while one runs only doubles calls for the same data,
+    # so the button says what is happening instead of starting an unintended second.
+    job = _jobs.get(_jobs.key_for_session())
+    running = bool(job and job["status"] == "running")
+
     actions = st.columns([1.1, 1.35, 1.35, 3.2])
-    pressed = actions[0].button("Generate recommendations", type="primary", width="stretch")
+    pressed = actions[0].button(
+        "Generate recommendations" if not running else f"Generating… {job['done']}/{job['total']}",
+        type="primary", width="stretch", disabled=running,
+        help=("Generation runs on the server, not on this page: switch slides, refresh, "
+              "close the tab — every finished sampling is still recorded, and this button "
+              "frees up when the run ends."))
     thinking = actions[1].selectbox(
         "Reasoning depth",
         options=("fast", "full"),
-        index=0 if llm_cfg.thinking != "on" else 1,
+        # Full reasoning is the default: the depth changes judgement and wording, and
+        # a reviewer should get the more considered answer unless they opt into the
+        # cheaper one. fast stays listed and one click away.
+        index=1,
         format_func=lambda mode: "fast — no thinking tokens" if mode == "fast" else "full reasoning",
         help=(
             "Measured on this bundle against the local server: a fast call is about 24 s "
@@ -142,43 +243,31 @@ def render_gate(store) -> Tuple[Optional[List[AnalystResult]], Dict[str, str], b
         if error:
             st.error("Cannot generate while the model endpoint is unreachable.", icon="⛔")
         else:
-            with st.status(f"Asking the model {samples} time(s)…", expanded=True) as status:
-                started = time.perf_counter()
-                fresh, diag, ok = [], {}, 0
-                for index in range(samples):
-                    # Every sampling of a multi-sampling press is a fresh call. Serving one
-                    # of them from the cache would inflate the count that the whole advice tab
-                    # is built on, and the record would say "10 of 10" about one call.
-                    fresh, diag = _runner.run_all_analysts(
-                        store, progress=st.write, thinking=thinking,
-                        use_cache=(samples == 1))
-                    ok = sum(1 for r in fresh if r.ok)
-                    _record_judgement(fresh, llm_cfg=llm_cfg,
-                                      batch=f"{time.strftime('%Y-%m-%dT%H:%M:%S')}#{index + 1}")
-                    st.write(f"sampling {index + 1} of {samples} — {ok}/{len(fresh)} answered "
-                             f"in {time.perf_counter() - started:,.0f} s so far")
-                elapsed = time.perf_counter() - started
-                put(RECOMMENDATIONS, {
-                    "signature": signature,
-                    "results": [r.to_dict() for r in fresh],
-                    "diagnostics": diag,
-                })
-                results, diagnostics, stale = fresh, diag, False
-                status.update(label=f"{samples} sampling(s), {ok}/{len(fresh)} answered, "
-                                    f"in {elapsed:,.0f} s",
-                              state="error" if ok == 0 else "complete")
+            # The loop itself lives in _jobs off this thread: a page rerun can no
+            # longer cancel it, because it was never on the page.
+            job = _jobs.start(store, samples, thinking, signature=signature,
+                              key=_jobs.key_for_session())
+
+    if job is not None:
+        _job_panel(job)
 
     if results is None:
-        actions[2].info(
-            "No recommendations generated yet. Press **Generate recommendations** — the "
-            "deterministic statistics are calculated first, then each analyst is asked a "
-            "separate question about them.",
-            icon="💡",
-        )
+        # Full width, not crammed into the Samplings column: this line is the whole
+        # instruction for a first-time reader, and a third-width info box wrapped it
+        # into six unreadable lines beside the slider. With a run in flight the panel
+        # above already says what is happening — this line would contradict it.
+        if not (job and job["status"] == "running"):
+            st.info(
+                "Nothing generated yet. Press **Generate recommendations** — the statistics "
+                "already calculated for this view are reused as they stand, and are only "
+                "calculated now if this view has never had them. Each analyst is then asked "
+                "its own question about them.",
+                icon="💡",
+            )
         return None, diagnostics, False
 
     if stale:
-        actions[2].warning(
+        st.warning(
             "These were generated for a different measure/factor/window. Regenerate to "
             "match the current view.",
             icon="⚠️",
@@ -210,37 +299,68 @@ def render_consensus(store, llm_cfg) -> None:
     if not subjects:
         st.caption("Nothing recorded to count yet. Each sampling you run adds to this.")
         return
+    # The claims' citations point at calculated findings of the current view; the
+    # figures those findings draw are what each claim's picture must be. Reused
+    # as they stand, never recomputed if this view already has them.
+    try:
+        report = _runner.ensure_statistics(store)
+    except Exception:  # noqa: BLE001 - counts stand without the pictures
+        report = None
+    # Curation from the consensus view binds to the same content hash as everything
+    # else: the claim is an insight about *these bytes*, and follows them.
+    data_sha, fingerprint = _knowledge.data_identity(store)
 
-    controls = st.columns([1.5, 1.7, 1.8, 2.6])
-    subject = controls[0].selectbox(
-        "Subject", subjects, index=subjects.index(scope) if scope in subjects else 0,
+    controls = st.columns([1.8, 1.9, 3.2])
+    picked = controls[0].selectbox(
+        "Subject", [ALL_SUBJECTS] + subjects,
         help="Advice is counted per subject: a TPD point and a CI point are answers about "
-             "different things.")
+             "different things. All subjects lists them together, each labelled with its "
+             "own line.")
     share = controls[1].slider(
-        "Show advice from", 20, 80, int(cons.DEFAULT_SHARE * 100), 5,
+        "Show advice from", 5, 100, int(cons.DEFAULT_SHARE * 100), 5,
         help="The share of samplings a point needs before it is listed as advice. Half is "
              "the default because half is what a reader reads as a majority. It is a "
-             "presentation choice; nothing is deleted by falling below it.") / 100
-    strict = controls[2].checkbox(
-        "Require 95% confidence", value=False,
-        help="Ask the stricter question: not 'did half the samplings say it' but 'is the "
-             "underlying rate above half'. At a handful of samplings this refuses most "
-             "points — 4 of 7 has a true rate anywhere plausible between 25% and 84% — which "
-             "is the honest state of a small sample, not a malfunction.")
-    data = cons.for_view(fingerprint=fingerprint, scope=scope, factor=factor, subject=subject,
-                         prompt_versions=versions, analysts=wanted, share=share,
-                         require_confidence=strict)
+             "presentation choice; nothing is deleted by falling below it. The 95% range "
+             "printed beside every count says how much that small sample can actually "
+             "support — no second threshold needed.") / 100
+    show_all = picked == ALL_SUBJECTS
+    data = cons.for_view(fingerprint=fingerprint, scope=scope, factor=factor,
+                         subject=None if show_all else picked,
+                         prompt_versions=versions, analysts=wanted, share=share)
     total = data["samplings"]
     adopted, exempt, hidden = data["adopted"], data["exempt"], data["hidden"]
-    controls[3].markdown(
-        f"**{total}** comparable sampling(s) for this view · threshold "
-        f"**{'true rate above' if strict else 'at least'} {int(share * 100)}%**"
+    controls[2].markdown(
+        f"**{total}** comparable sampling(s) for this view · a point is listed when "
+        f"**at least {int(share * 100)}%** of the samplings made it"
         + (f" · {len(data['incomparable'])} set aside as a different question"
            if data["incomparable"] else ""))
     if data["incomparable"]:
         st.caption("Set aside because they were asked differently: "
                    + "; ".join(sorted(set(data["incomparable"].values())))
                    + ". Pooling them would blend two questions into one share.")
+    if data["all"]:
+        # A slider that changes nothing looks broken even when it is perfectly
+        # wired. So the caption speaks in the record's own numbers, live at the
+        # current setting: what is listed, where the nearest point that a move
+        # WOULD change sits, and in which direction to move to reach it.
+        v = int(share * 100)
+        pts = sorted((round(c.share * 100) for c in data["all"]), reverse=True)
+        listed = [s for s in pts if s >= v]
+        hid = [s for s in pts if s < v]
+        msg = f"🎚️ At {v}% this view lists **{len(listed)} of {len(pts)}** recorded points"
+        if listed:
+            msg += f" — shares {min(listed)}% to {max(listed)}%"
+            nxt_up = min(listed)
+            if nxt_up + 5 <= 100:
+                msg += f"; raising to {nxt_up + 5}% would move the {nxt_up}% point(s) to Everything recorded"
+        if hid:
+            nearest = hid[0]
+            reach = nearest // 5 * 5
+            if reach >= 5:
+                msg += f". The nearest hidden point sits at {nearest}% — lower the slider to {reach}% to list it"
+            else:
+                msg += f". The nearest hidden point sits at {nearest}%, below this slider's reach"
+        st.caption(msg)
     if total == 0:
         st.info("Nothing comparable recorded under this prompt yet. The samplings you run "
                 "will be the count.", icon="ℹ️")
@@ -256,14 +376,18 @@ def render_consensus(store, llm_cfg) -> None:
                 f"support was {max((c.count for c in data['all']), default=0)} of {total}.",
                 icon="⚠️")
         for claim in adopted:
-            _claim_block(claim, share, strict, shown=True)
+            _claim_block(claim, share, shown=True, show_subject=show_all,
+                         report=report, key_ns="advice",
+                         data_sha=data_sha, fingerprint=fingerprint)
         if exempt:
             st.markdown(
                 "**Below the threshold and listed anyway, because these are instructions.** A "
                 "check that came back in a third of the samplings is a weak statement about "
                 "the data and a perfectly reasonable thing still to do.")
             for claim in exempt:
-                _claim_block(claim, share, strict, shown=False)
+                _claim_block(claim, share, shown=False, show_subject=show_all,
+                             report=report, key_ns="advice-exempt",
+                             data_sha=data_sha, fingerprint=fingerprint)
         if hidden:
             st.caption(f"{len(hidden)} point(s) raised by fewer than {int(share * 100)}% of "
                        f"the samplings are not shown here — Everything recorded tab.")
@@ -271,13 +395,30 @@ def render_consensus(store, llm_cfg) -> None:
         if not data["all"]:
             st.caption("No advice recorded for this subject yet.")
         for claim in data["all"]:
-            _claim_block(claim, share, strict, shown=claim in adopted or claim in exempt,
-                         list_all=True)
+            _claim_block(claim, share, shown=claim in adopted or claim in exempt,
+                         show_subject=show_all, list_all=True,
+                         report=report, key_ns="all",
+                         data_sha=data_sha, fingerprint=fingerprint)
 
 
-def _claim_block(claim, share: float, strict: bool, *, shown: bool,
-                 list_all: bool = False) -> None:
-    """One claim, its count as a bar, and the model's own sentence underneath it."""
+def _claim_block(claim, share: float, *, shown: bool, show_subject: bool = False,
+                 list_all: bool = False, report=None, key_ns: str = "",
+                 data_sha: str = "", fingerprint: str = "") -> None:
+    """
+    One claim, its count as a bar, and the model's own sentence underneath it.
+
+    The 95% range is printed on every count, not behind a checkbox: it was the
+    stricter alternative to the share threshold, and a reader who can see that 4 of 7
+    might be anywhere between 25% and 84% does not need a second control to ask the
+    same question. A ⚠ marks a claim whose observed share clears the threshold but
+    whose range straddles it — listed, but not yet solid.
+
+    A claim that cites calculated findings gets its figure drawn between the claim
+    and the model's wording — insight first, then the picture, in exactly the
+    Statistical Screen's format (same evidence, same severity colour). A claim
+    that cites nothing calculated gets no picture: an honest absence beats a
+    decorative one.
+    """
     _point, lower, upper = claim.interval
     width = max(2, int(round(120 * claim.share)))
     colour = "#2f6f8f" if shown else "#b9c4d0"
@@ -292,12 +433,22 @@ def _claim_block(claim, share: float, strict: bool, *, shown: bool,
     with cols[0]:
         st.markdown(
             f"<div style='border-left:4px solid {'#2f6f8f' if shown else '#d8dfe7'};"
-            f"padding-left:.7rem'><b>{claim.identity}</b>"
+            f"padding-left:.7rem'><b>"
+            + (f"{claim.subject} · " if show_subject else "")
+            + f"{claim.identity}</b>"
             f"<div style='color:#6b7889;font-size:.86rem'>{claim.kind} · "
             f"{', '.join(claim.analysts)} · {len(claim.wordings)} wording(s)"
-            + (f" · 95% range {int(lower * 100)}–{int(upper * 100)}%" if list_all else "")
-            + "</div></div>",
+            f" · 95% range {int(lower * 100)}–{int(upper * 100)}%"
+            "</div></div>",
             unsafe_allow_html=True)
+        cited = (_render_cards.resolve_citations(claim.citations, report)
+                 if report is not None else [])
+        if cited:
+            finding = _render_cards.pick_figure_finding(
+                cited, statement=f"{claim.subject} · {claim.identity}. {claim.wording}")
+            if finding is not None:
+                _render_cards.render_figure(
+                    finding, f"cons::{key_ns}::{claim.subject}::{claim.identity}")
         st.caption(f"“{claim.wording}”")
         if claim.figures:
             st.caption("figures quoted: " + ", ".join(f"`{f}`" for f in claim.figures[:4]))
@@ -308,19 +459,62 @@ def _claim_block(claim, share: float, strict: bool, *, shown: bool,
         if list_all and not shown:
             st.caption(f"hidden: {claim.count} of {claim.total_samplings} is under "
                        f"{int(share * 100)}%")
+
+        # The same report button the statistical screen puts on its cards, on the
+        # claim itself: what a reviewer adds from the consensus view is report
+        # content; what was merely counted is not. The claim's resolved citations
+        # go into ``matches``, so "is this the same insight as something already
+        # added?" has one answer everywhere it is asked.
+        claim_ref = f"consensus|{claim.subject}|{claim.identity}"
+        matches = ", ".join(f.id for f in cited)
+        selection = _knowledge.selection(data_sha) if data_sha else None
+        known = _knowledge.has(_knowledge.LLM, claim_ref, data_sha)
+        if selection is not None and cited:
+            overlap_stat = [f.id for f in cited if f.id in selection.stat]
+            if overlap_stat and not known:
+                st.caption("📚 The same insight is already in the report knowledge base as "
+                           "calculated "
+                           + ("finding" if len(overlap_stat) == 1 else "findings")
+                           + " " + ", ".join(f"`{f}`" for f in overlap_stat[:3])
+                           + " — adding this claim writes what the samplings agree on "
+                             "beside it, not a second copy of the finding.")
+            elif overlap_stat:
+                st.caption("Both are curated for this data: "
+                           + ", ".join(f"`{f}`" for f in overlap_stat[:3])
+                           + " contribute the numbers in their section; this claim "
+                             "contributes what the repeated samplings agree, labelled "
+                             "as model commentary.")
+            overlap_rec = [e.ref for e in selection.entries
+                           if e.kind == _knowledge.LLM
+                           and not str(e.ref).startswith("consensus|")
+                           and set(e.match_ids) & {f.id for f in cited}]
+            if overlap_rec and not known:
+                st.caption("🤖 The same insight is already in the report as curated model "
+                           "advice — adding this claim also adds what repeated samplings "
+                           "independently agreed on.")
+        knowledge_toggle(
+            st, kind=_knowledge.LLM, ref=claim_ref,
+            data_sha=data_sha, fingerprint=fingerprint,
+            subject=str(claim.subject or ""), headline=str(claim.identity or ""),
+            matches=matches,
+            key=f"kbcons::{key_ns}::{claim.subject}::{claim.identity}")
     with cols[1]:
         st.markdown(bar + count, unsafe_allow_html=True)
-    if strict and not claim.firm and claim.share >= share:
+    if shown and claim.share >= share and claim.interval[1] < share:
         cols[2].markdown("⚠")
 
 
 def render_recommendations(results: List[AnalystResult], diagnostics: Dict[str, str],
                            *, store=None, llm_cfg=None) -> None:
-    """The count across samplings first, then the latest sampling in full."""
-    if store is not None and llm_cfg is not None:
-        render_consensus(store, llm_cfg)
-        st.divider()
+    """
+    The advice as insight cards, in the Statistical Screen's format.
 
+    The subject-grouped claim list and the raw "latest sampling in full" dump are
+    gone by review: the page now reads like *Calculated findings* — the insight
+    first, the figure it cites underneath, and recommendations that cite the same
+    figure sharing one picture below their combined text. Every card also says
+    whether statistical evidence identified it before or the model added it new.
+    """
     failed = [r for r in results if not r.ok]
     if failed:
         st.warning(
@@ -328,44 +522,20 @@ def render_recommendations(results: List[AnalystResult], diagnostics: Dict[str, 
             icon="⚠️",
         )
 
-    with st.expander("The latest sampling in full", expanded=False):
-        """Every recommendation from the most recent asking, with its citations.
-
-        The counts above are the finding; this is the evidence they were counted from,
-        shown at full length so a single number in a tally can always be read back
-        into the sentence it came from.
-        """
-        for result in results:
-            if not result.ok or not result.recommendations:
-                continue
-            st.subheader(result.label)
-            ordered = sorted(result.recommendations, key=lambda r: (r.priority, r.subject))
-            for recommendation in ordered:
-                badge = _PRIORITY_LABEL.get(recommendation.priority, f"{recommendation.priority}")
-                st.markdown(
-                    f"<div style='border-left:4px solid #2b6cb0;padding-left:.7rem;margin:.4rem 0'>"
-                    f"**{badge} · {recommendation.subject}** — {recommendation.headline}</div>",
-                    unsafe_allow_html=True,
-                )
-                if recommendation.actions:
-                    for action in recommendation.actions:
-                        st.markdown(f"&nbsp;&nbsp;&nbsp;• {action}")
-                if recommendation.rationale:
-                    st.caption(f"_{recommendation.rationale}_")
-
-                foot = []
-                if recommendation.citations:
-                    foot.append("**Cites:** " + ", ".join(f"`{c}`" for c in recommendation.citations))
-                foot.append(f"confidence: {recommendation.confidence}")
-                st.caption(" · ".join(foot))
-
-                if not recommendation.clean:
-                    st.error(
-                        "⚠️ Figure(s) not present in the fact sheet given to the model: "
-                        + ", ".join(f"`{value}`" for value in recommendation.unsourced)
-                        + ". Treat this item as unverified — do not copy it into a report.",
-                    )
-            st.divider()
+    if store is not None:
+        report = _runner.ensure_statistics(store)
+        subjects = sorted({rec.subject for result in results if result.ok
+                           for rec in result.recommendations if rec.subject})
+        picked = ALL_SUBJECTS
+        if len(subjects) > 1:
+            picked = st.selectbox(
+                "Subject", [ALL_SUBJECTS] + subjects,
+                help="Keep All subjects to see every recommendation, or focus the cards "
+                     "below on one line — Death, TPD, IP, CI, IP Termination.")
+        _render_cards.render_cards(
+            results, report, subject=None if picked == ALL_SUBJECTS else picked,
+            store=store)
+        return
 
     if all(not r.recommendations for r in results):
         st.info("No analysts produced usable recommendations for this view.")
@@ -374,7 +544,10 @@ def render_recommendations(results: List[AnalystResult], diagnostics: Dict[str, 
 def render_prompt_view(results: List[AnalystResult], diagnostics: Dict[str, str]) -> None:
     """Model configuration in force, plus each call's raw reply and cost."""
     st.subheader("Model in force")
-    st.table([{"Setting": key.replace("_", " ").title(), "Value": value}
+    # Values arrive as whatever the runner recorded; one stray int in an all-string
+    # column makes pyarrow refuse the whole table and Streamlit paints a red
+    # exception where the config table should be. Strings in, table renders.
+    st.table([{"Setting": key.replace("_", " ").title(), "Value": str(value)}
               for key, value in diagnostics.items() if key != "analysts"])
 
     st.caption(
@@ -415,6 +588,48 @@ def render_prompt_view(results: List[AnalystResult], diagnostics: Dict[str, str]
             st.code(result.raw_text or "(empty)", language="json" if result.ok else "text")
 
 
+def render_prompt_from_record(store) -> bool:
+    """
+    Rebuild the transparency view from the record, when this session never made the calls.
+
+    True when a batch was found and drawn. Each stored call row carries its raw reply and
+    its measurements — the same shape the live view draws — so the honesty of the tab no
+    longer depends on a browser tab that may have closed, reloaded, or outlived a restart.
+    """
+    from pipeline.helpers._measure import selected_factor, selected_measure
+    from pipeline.insights import _records
+    from pipeline.slides.slide_06_llm_recommendations.analysts import catalogue
+
+    meta = store.get("bundle_meta") or {}
+    batch = _records.last_llm_batch(fingerprint=str(meta.get("fingerprint") or ""),
+                                    scope=selected_measure(store),
+                                    factor=selected_factor())
+    calls = batch.get("calls") or []
+    if not calls:
+        return False
+    labels = {c["id"]: c.get("label", "") for c in catalogue()}
+    results = [AnalystResult(
+        analyst=r["analyst"], label=labels.get(r["analyst"], ""), ok=bool(r["ok"]),
+        error=r["error"],
+        # The per-analyst table counts recommendations; the count was stored with
+        # the call, so the count shows even though the structured advice lives in
+        # the judgements table, not here.
+        recommendations=[None] * int(r["items"] or 0),
+        model=r["model"], latency_ms=float(r["latency_ms"] or 0.0),
+        total_tokens=int(r["total_tokens"] or 0),
+        max_tokens_sent=int(r["max_tokens_sent"] or 0),
+        prompt_tokens=int(r["prompt_tokens"] or 0),
+        finish_reason=r["finish_reason"], prompt_version=r["prompt_version"],
+        raw_text=r["raw_text"]) for r in calls]
+    st.info(
+        f"Rebuilt from the record — batch **{batch['batch']}**, the most recent calls "
+        f"recorded for this view. This browser session did not make them; the raw replies "
+        f"and measurements below are exactly what was stored when they were made.",
+        icon="📄")
+    render_prompt_view(results, batch.get("diag") or {})
+    return True
+
+
 def _rehydrate(stored) -> Tuple[Optional[List[AnalystResult]], Dict[str, str]]:
     """Turn a stored artifact back into typed results."""
     if not stored:
@@ -442,7 +657,9 @@ def _rehydrate(stored) -> Tuple[Optional[List[AnalystResult]], Dict[str, str]]:
 
 
 def _record_judgement(results: List[Any], *, llm_cfg: Any = None,
-                      repeat_sample: bool = False, batch: Optional[str] = None) -> None:
+                      repeat_sample: bool = False, batch: Optional[str] = None,
+                      store: Optional[dict] = None,
+                      diag: Optional[dict] = None) -> None:
     """
     Write what the analysts concluded, what they said they were looking at, and what it cost.
 
@@ -460,7 +677,9 @@ def _record_judgement(results: List[Any], *, llm_cfg: Any = None,
 
         if not _records.is_enabled():
             return
-        store = st.session_state.get("data_store") or {}
+        # The background worker passes its store in; a page-thread call falls back
+        # to the session, which is only trustworthy inside a script run.
+        store = store if store is not None else (st.session_state.get("data_store") or {})
         meta = store.get("bundle_meta") or {}
         from pipeline.helpers._measure import selected_factor, selected_measure
 
@@ -476,6 +695,6 @@ def _record_judgement(results: List[Any], *, llm_cfg: Any = None,
             _records.record_llm_calls(
                 run_id, results, batch=stamp, thinking=str(getattr(llm_cfg, "thinking", "")),
                 findings_scope=str(getattr(llm_cfg, "prompt_findings", "")),
-                repeat_sample=repeat_sample or already)
+                repeat_sample=repeat_sample or already, diag=diag)
     except Exception:  # noqa: BLE001 - the page still stands without the record
         pass

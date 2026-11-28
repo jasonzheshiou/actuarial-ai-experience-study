@@ -53,7 +53,9 @@ def render(data_store: Dict[str, Any], tab_index: int = 0) -> None:
         Shared store; read-only, and read through the statistics layer rather than
         directly, so the model never sees an unverified figure.
     tab_index : int
-        0 = advice, 1 = prompts, raw replies and token cost.
+        0 = advice (and the only place advice can be generated); 1 = prompts, raw
+        replies and token cost — a record of calls already made, with no controls
+        of its own, so the same sampling cannot be started twice by accident.
     """
     if not _AVAILABLE:
         st.error("The LLM recommendation layer is unavailable.")
@@ -63,27 +65,58 @@ def render(data_store: Dict[str, Any], tab_index: int = 0) -> None:
     from pipeline.slides.slide_06_llm_recommendations import _render
 
     st.markdown(
-        "The model is asked **one question** about the **calculated findings**: what they "
-        "mean, what must not be concluded from them, and what to do next. Every figure it "
-        "can quote was computed by the statistical screen; a number that was not in its "
-        "prompt is named on the card. Ask more than once and the panel counts how often "
-        "the answer repeats — one reply is an anecdote, and how often the model agrees "
-        "with itself is part of the evidence."
+        "**What this tab does.** A large language model analyses the calculated "
+        "findings from the statistical screen — what they mean, what must not be "
+        "concluded from them, and what to do next. It writes no numbers of its own: "
+        "every figure it quotes was calculated by the statistical screen."
     )
     st.divider()
 
-    results, diagnostics, _stale = _render.render_gate(data_store)
-    if results is None:
-        # The counts come from the record, not from this session, so a page opened cold still
-        # shows what previous samplings agreed on. Withholding that until someone presses a
-        # button would hide evidence that is already stored.
-        if tab_index == 0:
-            _render.render_consensus(data_store, _llm_for_view())
+    if tab_index == 1:
+        # One Generate, in one place. Both tabs read the same stored sampling, so a
+        # second button here was only ever a way to fire an extra sampling by accident.
+        from pipeline.insights._store import RECOMMENDATIONS, get
+
+        results, diagnostics = _render._rehydrate(get(RECOMMENDATIONS))
+        if results is None:
+            if _render.render_prompt_from_record(data_store):
+                return  # rebuilt from the record — the honest full view, no session needed
+            from pipeline.helpers._measure import selected_factor, selected_measure
+            from pipeline.insights import _records
+
+            meta = data_store.get("bundle_meta") or {}
+            older = bool(_records.judgements_for_view(
+                fingerprint=str(meta.get("fingerprint") or ""),
+                scope=selected_measure(data_store), factor=selected_factor(),
+                limit_runs=1))
+            if older:
+                st.info(
+                    "Samplings **are** recorded for this view — but their raw replies were "
+                    "made before the record started keeping replies (schema v6), so there "
+                    "is nothing stored to show here. The counts and claims on the "
+                    "Recommendations tab are built from them, and the next generation's "
+                    "raw record will be stored and stay readable from here.", icon="📄")
+            else:
+                st.info(
+                    "No recorded calls exist for this view yet — no prompts, no raw "
+                    "replies, nothing to show. Press **Generate recommendations** on the "
+                    "Recommendations tab; the prompt each analyst actually received, the "
+                    "raw reply, and the token cost then appear here and stay readable "
+                    "from the record afterwards.", icon="📄")
+            return
+        _render.render_prompt_view(results, diagnostics)
         return
 
-    st.divider()
-    if tab_index == 1:
-        _render.render_prompt_view(results, diagnostics)
-    else:
+    results, diagnostics, _stale = _render.render_gate(data_store)
+    if results is not None:
+        st.divider()
         _render.render_recommendations(results, diagnostics, store=data_store,
-                                               llm_cfg=_llm_for_view())
+                                       llm_cfg=_llm_for_view())
+
+    # The cross-sampling tally always follows the cards. It is the reason anyone runs
+    # ten samplings, so it must not be the first thing to vanish when they succeed:
+    # the counts come from the record, not from this session, so they survive a
+    # reload, a cancellation, and a run still in flight — each recorded sampling
+    # raises them.
+    st.divider()
+    _render.render_consensus(data_store, _llm_for_view())

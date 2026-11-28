@@ -9,37 +9,44 @@ Three things changed here, all of them answering the same complaint — "there a
 findings, I do not know what they mean, and I cannot see the numbers or the chart behind
 them":
 
-1. Every finding now shows its evidence next to its headline: the formatted figures on
+1. Every finding shows its evidence next to its headline: the formatted figures on
    the left, the chart of the rows they came from on the right, and the rows themselves
    one click down.
 2. Findings are grouped into topic cards by (subject matter, measure), because CI was
    being reported five times over as five separate rows — level, trend, changepoint,
    period shift and goodness of fit are five questions about one deterioration, and
    sixty-six rows read as an alarm when about eighteen facts are in play.
-3. Severity is shown together with the *kind* of claim, since a measurement with no test
-   behind it and a caveat about the data were previously wearing the same colours as a
-   rejected hypothesis.
+3. A figure that several findings draw identically is drawn once: their comments are
+   listed one after another first, and the single figure they all read comes underneath.
+   The factor-outlier detector hands the same A/E-by-level bar chart to every outlier
+   level it reports; repeating the picture under each copy taught reviewers to skim
+   past it.
+
+The severity/kind/topic checkboxes were removed on review: the two tabs already say what
+is in scope, and the page is meant to be simple to investigate — one scroll, worst first,
+one figure per picture.
 """
 
 from __future__ import annotations
 
+import hashlib
+import json
+from collections import Counter
 from typing import Dict, List, Optional
 
 import pandas as pd
 import streamlit as st
 
+from pipeline.insights import _knowledge
 from pipeline.insights.stats._schema import (
     INFO,
-    KIND_CAVEAT,
-    KIND_DESCRIPTIVE,
-    KIND_HELP,
     KIND_LABEL,
-    KIND_TEST,
     MATERIAL,
     WATCH,
     StatFinding,
     StatReport,
 )
+from pipeline.slides._knowledge_ui import knowledge_toggle
 from pipeline.slides.slide_05_statistical_screen._format import (
     cross_check_warning,
     format_statistics,
@@ -48,10 +55,8 @@ from pipeline.slides.slide_05_statistical_screen._format import (
 )
 from pipeline.slides.slide_05_statistical_screen._render_evidence import render_chart, render_table
 
-_SEVERITIES = (MATERIAL, WATCH, INFO)
 _LABELS = {MATERIAL: "Material", WATCH: "Watch", INFO: "Context"}
 _RULE_COLOUR = {MATERIAL: "#c0392b", WATCH: "#e5a50a", INFO: "#b0b7bd"}
-_KIND_ORDER = (KIND_TEST, KIND_DESCRIPTIVE, KIND_CAVEAT)
 
 #: Which question each detector is answering, for grouping. This is presentation only —
 #: the flat list is still what gets exported, ranked and cited.
@@ -125,35 +130,19 @@ def render_findings(report: StatReport, store: Optional[dict] = None,
             f"judge material — {counts.get(WATCH, 0)} watch, {counts.get(INFO, 0)} context — "
             f"of {len(report.findings)} in the run. The "
             f"**{counts.get(MATERIAL, 0)}** material ones are on the **Calculated findings** "
-            "tab. Each row below is one line and its chart; open it for the figures, the "
-            "method and the rows."
+            "tab. Each row below is one line and its chart — results drawn from the same "
+            "figure are listed together, one after another, above the single figure they "
+            "share — and opening a row gives the figures, the method and the rows."
         )
-
-    col_sev, col_kind, col_group = st.columns([2.4, 2.4, 1.6])
-    with col_sev:
-        chosen_sev = [
-            level for level in _SEVERITIES
-            if level in in_scope
-            if st.checkbox(_LABELS[level], value=True, key=f"stat_filter_{level}")
-        ]
-    with col_kind:
-        chosen_kind = [
-            kind for kind in _KIND_ORDER
-            if st.checkbox(
-                KIND_LABEL[kind], value=True, key=f"stat_kind_{kind}",
-                help=KIND_HELP[kind],
-            )
-        ]
-    with col_group:
-        grouped = st.checkbox("Group into topics", value=True,
-                              help="One card per subject and measure, instead of one row per test.")
 
     st.divider()
 
-    visible = [f for f in report.sorted()
-               if f.severity in in_scope and f.severity in chosen_sev and f.kind in chosen_kind]
+    # The tabs already say what is in scope, so the old severity/kind checkbox row only
+    # added clicks and a second, contradicting answer to "what is on this page". The tab
+    # filter is the filter now; findings are always grouped into topic cards.
+    visible = [f for f in report.sorted() if f.severity in in_scope]
     if not visible:
-        st.info("Nothing here at the selected severities or kinds." if scope != "material"
+        st.info("Nothing here the screen judged watch or context." if scope != "material"
                 else "No finding on this view reached the material threshold. "
                      "The other results are on the **Other results** tab.")
         return
@@ -166,12 +155,8 @@ def render_findings(report: StatReport, store: Optional[dict] = None,
         else:
             st.caption(f"All {len(report.findings)} findings, worst and biggest first.")
 
-    if grouped:
-        for card in _cards(visible):
-            _render_card(card, report, store)
-    else:
-        for finding in visible:
-            _render_one(finding, report, store)
+    for card in _cards(visible):
+        _render_card(card, report, store)
 
     if scope != "material":
         _render_clean([f for f in visible if not getattr(f, "found", True)], store)
@@ -425,11 +410,83 @@ def _render_card(card: Dict[str, object], report: StatReport, store: Optional[di
             f"{len(found)} supporting result{'s' if len(found) != 1 else ''} "
             f"· {tests} test{'s' if tests != 1 else ''} run to get here"
         )
-        for finding in found:
-            _render_one(finding, report, store)
+        for block in _graph_blocks(found):
+            if len(block) == 1:
+                _render_one(block[0], report, store)
+            else:
+                _render_shared(block, report, store)
         if quiet:
             asked = ", ".join(_INSIGHT.get(f.detector, f.detector.replace("_", " ")) for f in quiet)
             st.caption(f"Nothing to report on this line — {asked} came back inside noise.")
+
+
+# ---------------------------------------------------------------------------
+# One graph, many findings
+# ---------------------------------------------------------------------------
+
+def _graph_key(finding: StatFinding) -> Optional[str]:
+    """
+    Identity of the *figure* a finding draws, not of the finding.
+
+    Several detectors hand the same picture to every finding they cut from one frame —
+    the factor-outlier card repeats one A/E-by-level bar chart once per outlier level.
+    Two findings with the same key would render pixel-identical charts, so they render it
+    once and share the picture. The plot title is excluded because it is the finding's own
+    caption; the rows are included because the picture is drawn from them.
+    """
+    detail = finding.detail
+    if detail is None:
+        return None
+    if detail.plot:
+        spec = {k: v for k, v in detail.plot.items() if k != "title"}
+        payload: Dict[str, object] = {"plot": spec, "rows": detail.rows}
+    elif detail.rows:
+        payload = {"columns": detail.columns, "rows": detail.rows, "source": detail.source}
+    else:
+        return None
+    try:
+        blob = json.dumps(payload, sort_keys=True, default=str)
+    except (TypeError, ValueError):
+        return None
+    return hashlib.sha1(blob.encode("utf-8")).hexdigest()
+
+
+def _graph_blocks(findings: List[StatFinding]) -> List[List[StatFinding]]:
+    """
+    Findings split into render blocks: a shared block per repeated graph, singles alone.
+
+    Order is the card's own worst-first order, keyed on first appearance; the members of
+    a shared block are the findings that drew it, in that same order.
+    """
+    keyed = [(f, _graph_key(f)) for f in findings]
+    counts = Counter(key for _f, key in keyed if key)
+    blocks: List[List[StatFinding]] = []
+    claimed: set = set()
+    for finding, key in keyed:
+        if key is None or counts[key] < 2:
+            blocks.append([finding])
+        elif key not in claimed:
+            claimed.add(key)
+            blocks.append([f for f, k in keyed if k == key])
+    return blocks
+
+
+def _render_shared(findings: List[StatFinding], report: StatReport, store: Optional[dict]) -> None:
+    """
+    One block per repeated figure: the findings' comments first, one after another,
+    then the single figure they all read — so the claims are gathered before the
+    picture, not scattered underneath it.
+    """
+    for finding in findings:
+        _render_comment(finding, report, store)
+    first = findings[0]
+    colour = _RULE_COLOUR.get(first.severity, "#b0b7bd")
+    detail = first.detail
+    st.caption(f"The {len(findings)} results above share this one figure.")
+    if detail and detail.plot:
+        render_chart(detail, colour, key=f"{first.id}::shared-chart")
+    elif detail and detail.rows:
+        render_table(detail, key=f"{first.id}::shared-table")
 
 
 def _render_one(finding: StatFinding, report: StatReport, store: Optional[dict]) -> None:
@@ -443,16 +500,31 @@ def _render_one(finding: StatFinding, report: StatReport, store: Optional[dict])
     on the page when wanted, just not in the way of the twelve things that matter.
     """
     colour = _RULE_COLOUR.get(finding.severity, "#b0b7bd")
+    _render_line(finding, store)
+    if finding.detail and finding.detail.plot:
+        render_chart(finding.detail, colour, key=f"{finding.id}::chart")
+    elif finding.detail and finding.detail.rows:
+        render_table(finding.detail, key=f"{finding.id}::table")
+    _render_comment(finding, report, store)
+
+
+def _render_line(finding: StatFinding, store: Optional[dict]) -> None:
+    """The plain-language claim line with its severity colour beside it."""
+    colour = _RULE_COLOUR.get(finding.severity, "#b0b7bd")
     st.markdown(
         f"<div style='border-left:4px solid {colour};padding-left:.7rem;margin:.6rem 0 .2rem 0;"
         f"font-size:1.02rem'>{_plain(finding, store)}</div>",
         unsafe_allow_html=True,
     )
-    if finding.detail and finding.detail.plot:
-        render_chart(finding.detail, colour, key=f"{finding.id}::chart")
-    elif finding.detail and finding.detail.rows:
-        render_table(finding.detail, key=f"{finding.id}::table")
 
+
+def _render_comment(finding: StatFinding, report: StatReport, store: Optional[dict]) -> None:
+    """
+    Everything one finding says about a figure it may be sharing: warnings, caveats
+    and the fold of its own figures, method and rows — plus the one button that turns
+    a calculated finding into report content.
+    """
+    _render_line(finding, store)
     warning = cross_check_warning(finding)
     if warning:
         st.warning(warning, icon="\u26a0\ufe0f")
@@ -462,6 +534,30 @@ def _render_one(finding: StatFinding, report: StatReport, store: Optional[dict])
                      expanded=False):
         st.markdown(f"**What was found** \u2014 {finding.headline}")
         _detail(finding, report, store)
+
+    # The report is written only from what a reviewer adds here — a calculated
+    # finding becomes report content when a person says it matters, not before.
+    # The addition is bound to the bundle's content hash, not the generator's
+    # fingerprint, so replacing the data files gives the report a fresh empty
+    # knowledge base instead of old verdicts about different numbers.
+    data_sha, fingerprint = _knowledge.data_identity(store)
+    knowledge_toggle(
+        st, kind=_knowledge.STAT, ref=finding.id, data_sha=data_sha,
+        fingerprint=fingerprint,
+        scope=str(getattr(report, "scope", "") or ""),
+        factor=str(getattr(report, "factor", "") or ""),
+        subject=str(finding.subject or finding.measure or ""),
+        headline=finding.headline, key=f"kb::{finding.id}",
+    )
+    # Backlink: when curated advice cites this finding, the two are the same
+    # insight — the numbers here, the model's reading there — and the reviewer
+    # should know the commentary half is already spoken for.
+    advice = [e for e in _knowledge.entries(_knowledge.LLM, data_sha)
+              if finding.id in e.match_ids]
+    if advice:
+        st.caption("🤖 A model recommendation for this same insight is already in the "
+                   "report knowledge base — it will appear as labelled commentary "
+                   "beside these numbers, not as a second finding.")
 
 
 def _detail(finding: StatFinding, report: StatReport, store: Optional[dict]) -> None:

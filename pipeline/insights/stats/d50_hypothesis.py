@@ -52,6 +52,11 @@ WHAT_IT_TESTS = (
     "occupation class and year — matches the shape the assumption priced, which is a "
     "different question from whether the overall level matched."
 )
+INFERENCE = (
+    "The χ² goodness-of-fit the pricing transform already ran across the ~6,200 priced "
+    "policy-year cells, read back with Cohen's w, the smallest departure the test could "
+    "detect, and a Pareto of the per-cell (O−E)²/E contributions driving the statistic."
+)
 
 _COLUMNS = [
     {"key": "cell", "label": "Cell (Age · Gender · Occ · Year)"},

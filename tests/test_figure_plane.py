@@ -11,6 +11,7 @@ opinion about it.
 
 from __future__ import annotations
 
+import re
 import xml.etree.ElementTree as ET
 
 import pandas as pd
@@ -187,3 +188,29 @@ def test_published_figures_can_be_listed(figure_home):
                      _figures.line_chart("t", "", ["2019"], [("A/E", [1.2])]))
     listed = _figures.list_published()
     assert listed and listed[0]["relative"].startswith("figures/")
+
+
+def test_scale_maps_a_value_across_the_plot_height():
+    # The exporter's one line of real maths, and it had been collapsing every
+    # series onto the axis: the mapping must actually scale.
+    assert _figures._scale(0.0, 1.0, 0.0, 100.0) == 0.0
+    assert _figures._scale(0.0, 1.0, 1.0, 100.0) == 100.0
+    assert _figures._scale(2.0, 4.0, 3.0, 100.0) == 50.0
+    assert _figures._scale(1.0, 1.0, 1.0, 100.0) == 0.0     # degenerate axis
+
+
+def test_line_chart_points_actually_move(figure_home):
+    svg = _figures.line_chart("t", "s", ["2020", "2021", "2022"],
+                              [("A/E", [1.02, 1.42, 0.94])], reference=None)
+    cys = [float(v) for v in re.findall(r'<circle[^>]*cy="([\d.]+)"', svg)]
+    assert len(cys) == 3
+    assert max(cys) - min(cys) > 60, "series collapsed onto one line — the axis scale is wrong"
+    # higher A/E must sit higher on the page (smaller y)
+    assert cys[1] < cys[0] and cys[2] > cys[0]
+
+
+def test_y_axis_ticks_are_spaced_not_stacked(figure_home):
+    svg = _figures.line_chart("t", "s", ["2020", "2021"], [("A/E", [1.0, 1.1])])
+    axis_ys = [float(v) for v in re.findall(r'<text x="\d+" y="([\d.]+)" text-anchor="end"', svg)]
+    assert len(axis_ys) >= 4
+    assert max(axis_ys) - min(axis_ys) > 100, "ticks stacked — the axis scale is wrong"

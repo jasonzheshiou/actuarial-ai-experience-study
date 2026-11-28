@@ -53,6 +53,11 @@ WHAT_IT_TESTS = (
     "with the shape and its window chosen by penalised likelihood and calibrated against "
     "simulated lines that have no shape in them."
 )
+INFERENCE = (
+    "Model selection by quasi-BIC (penalised likelihood) across five candidate shapes, "
+    "with significance calibrated by Monte-Carlo simulation of shapeless lines rather "
+    "than a χ², because the shape's window was searched for."
+)
 
 #: Below this the shape cannot be told from noise; the contest says so rather than guessing.
 MIN_YEARS = _shapes.MIN_YEARS

@@ -47,6 +47,11 @@ WHAT_IT_TESTS = (
     "Whether the line's A/E path steps from one level to another at one identifiable "
     "year, or whether the biggest step to be found is no bigger than noise."
 )
+INFERENCE = (
+    "Poisson likelihood-ratio scan of every candidate split year — the deviance fall "
+    "over one constant level, dispersion-corrected and tested on 1 d.f., graded against "
+    "a simulated floor because the split was searched for, not nominated."
+)
 
 #: Years required either side of a candidate split — mirrors ``_stats``'s default, and
 #: the reason a series shorter than four years yields no finding at all.

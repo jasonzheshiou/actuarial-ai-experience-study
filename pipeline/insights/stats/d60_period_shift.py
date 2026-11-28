@@ -43,6 +43,11 @@ WHAT_IT_TESTS = (
     "Whether the first half of the window ran at a different level from the second half, "
     "with the split fixed at the middle year instead of chosen by the data."
 )
+INFERENCE = (
+    "Two-rate Poisson deviance test of the first half against the second half at a "
+    "midpoint fixed before the data was looked at — immune to split-shopping — with "
+    "each half's interval and a leave-one-year-out check."
+)
 
 #: Below this many usable years there is no honest way to halve the window: the two
 #: halves would be one or two years each, and a single year can be any level at all.

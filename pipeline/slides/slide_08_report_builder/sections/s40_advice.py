@@ -9,7 +9,8 @@ _PRIORITY = {1: "Act now", 2: "Near term", 3: "Monitor"}
 
 
 def build(ctx) -> str:
-    if not ctx.advice:
+    claims = ctx.curated_claims()
+    if not ctx.advice and not claims:
         return ""
 
     flagged = [r for _, r in ctx.advice if not r.clean]
@@ -42,6 +43,22 @@ def build(ctx) -> str:
                 lines.append(f"  - {action}")
             if recommendation.citations:
                 lines.append(f"  - _Cites: {', '.join(recommendation.citations)}_")
+        lines.append("")
+
+    if claims:
+        lines += [
+            "### What repeated samplings agreed on",
+            "",
+            "_Points a reviewer added from the Advice view: independent samplings of this "
+            "view kept returning these, and the reviewer endorsed the consensus wording. "
+            "The wording is the model's, not a person's._",
+            "",
+        ]
+        for entry in claims:
+            ctx.cite(SECTION_ID, entry.ref)
+            for matched in entry.match_ids:
+                ctx.cite(SECTION_ID, matched)
+            lines.append(f"- **{entry.subject or 'Advice'}** — {entry.headline}")
         lines.append("")
 
     if flagged:

@@ -111,3 +111,64 @@ def test_the_default_line_is_a_plain_majority_of_samplings(hits, total, adopt):
                        total_samplings=total, analysts=("reading",), wordings=("w",),
                        figures=(), kind=cons.KIND_FACT)
     assert (claim in cons.split([claim], share=cons.DEFAULT_SHARE)[0]) is adopt
+
+
+# ---------------------------------------------------------------------------
+# Which picture a claim gets (pure logic — the drawing itself is shared with
+# the statistical screen and proven figure-identical there).
+# ---------------------------------------------------------------------------
+
+def _fig_finding(fid: str, detail=None):
+    from pipeline.insights.stats._schema import StatFinding
+    return StatFinding(id=fid, detector=fid.split("|")[0], subject="CI", measure="CI",
+                       severity="material", headline=f"headline for {fid}",
+                       method=f"method for {fid}", detail=detail)
+
+
+def test_a_claim_figure_is_the_lead_cited_finding_own_picture():
+    from pipeline.insights.stats._schema import EvidenceDetail, StatReport
+    from pipeline.slides.slide_06_llm_recommendations._render_cards import (
+        claim_figure_finding,
+    )
+    detail = EvidenceDetail(source="ae_by_year:CI", rows=[{"year": 2015}],
+                            plot={"kind": "line"})
+    level = _fig_finding("level|CI")                       # no figure of its own
+    shape = _fig_finding("shape|CI", detail)               # drawn
+    report = StatReport(findings=[level, shape])
+
+    # A statement that names no cut keeps the first cited finding that is drawn.
+    assert claim_figure_finding(("shape|CI", "level|CI"), report) is shape
+    assert claim_figure_finding(("level|CI", "shape|CI"), report) is shape
+    # A claim citing nothing calculated gets no picture: an honest absence.
+    assert claim_figure_finding(("FIT CI",), report) is None
+    assert claim_figure_finding((), report) is None
+
+
+def test_a_claim_about_a_named_cut_gets_that_cut_figure_not_the_overall_one():
+    """The mental-health case from review: the picture must show what the words say."""
+    from pipeline.insights.stats._schema import EvidenceDetail, StatFinding, StatReport
+    from pipeline.slides.slide_06_llm_recommendations._render_cards import (
+        claim_figure_finding,
+    )
+
+    def with_fig(fid, subject):
+        return StatFinding(id=fid, detector=fid.split("|")[0], subject=subject,
+                           measure="IP Termination", severity="material",
+                           headline=f"headline for {fid}", method="m",
+                           detail=EvidenceDetail(source="s", rows=[{"y": 1}],
+                                                 plot={"kind": "line"}))
+
+    overall = with_fig("level|IP Termination", "IP Termination")
+    mh = with_fig("recovery|diagnosis", "IP termination \u00b7 Diagnosis = Mental Health")
+    report = StatReport(findings=[overall, mh])
+    citations = ("level|IP Termination", "recovery|overall", "recovery|diagnosis")
+
+    # The live claim: its words name Mental Health, its citations put overall first.
+    picked = claim_figure_finding(
+        citations, report,
+        statement="IP Termination \u00b7 Mental Health lives behave differently "
+                  "from the assumption")
+    assert picked is mh
+    # A statement that names no cut still takes the lead citation's figure.
+    assert claim_figure_finding(citations, report,
+                                statement="IP Termination runs below assumption") is overall

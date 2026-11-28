@@ -9,10 +9,11 @@ _GROUPS = (("trend", "Trend"), ("changepoint", "Best single break"), ("period_sh
 
 
 def build(ctx) -> str:
+    curated = getattr(ctx, "knowledge", None) is not None
     lines = ["## Movement over the window", ""]
     wrote = False
     for detector, heading in _GROUPS:
-        findings = [f for f in ctx.stats.findings if f.detector == detector]
+        findings = ctx.known([f for f in ctx.stats.findings if f.detector == detector])
         if not findings:
             continue
         lines += [f"### {heading}", ""]
@@ -23,5 +24,8 @@ def build(ctx) -> str:
         lines.append("")
         wrote = True
     if not wrote:
-        lines.append("_No movement findings for this view — the run may predate the movement detectors._")
+        lines.append("_Nothing movement-related from this view has been added to the "
+                     "report knowledge base._" if curated
+                     else "_No movement findings for this view — the run may predate "
+                          "the movement detectors._")
     return "\n".join(lines).strip()

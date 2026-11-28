@@ -1,8 +1,12 @@
-# Experience Investigation Dashboard
+# Actuarial AI Continuum — AI experience study & investigation
 
-Streamlit dashboard for investigating Actual/Expected (A/E) experience in synthetic
-life-insurance data produced by
-[`Life_insurance_data_generator_new`](../Life_insurance_data_generator_new).
+AI actuarial experience investigation and analysis workbench: a deterministic
+Actual/Expected (A/E) statistical screen, reviewer-gated LLM insights, and
+provenance-bound reports — new AI capability is added in rings around a core
+that never breaks.
+
+Streamlit dashboard for investigating Actual/Expected (A/E) experience in
+synthetic life-insurance data produced by `Life_insurance_data_generator_new`.
 
 It answers one question in two steps: **is a benefit running off assumption, and in
 which year?** then **which factor explains it?**

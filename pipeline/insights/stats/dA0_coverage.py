@@ -42,6 +42,11 @@ WHAT_IT_TESTS = (
     "How much of the Expected side was priced from the assumption tables as opposed to "
     "extrapolated from them — which sets how much weight every other finding here can carry."
 )
+INFERENCE = (
+    "Exposure-weighted share of the Expected side priced on the assumption tables versus "
+    "clamped at their edges or defaulted off them, plus the unmatched-claims share — a "
+    "caveat on evidence quality, not a test of the experience."
+)
 
 WATCH_SHARE = 0.05
 MATERIAL_SHARE = 0.15

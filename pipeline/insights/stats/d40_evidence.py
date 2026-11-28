@@ -43,6 +43,11 @@ WHAT_IT_TESTS = (
     "Whether this view has enough claims behind each number to carry the conclusion being "
     "drawn from it — nothing about the experience itself."
 )
+INFERENCE = (
+    "No test of the experience, a test of the evidence: classical limited-fluctuation "
+    "credibility (claims ÷ full-credibility requirement) with the Byar interval "
+    "half-width quoted as the relative precision."
+)
 
 THIN_Z = 0.5
 

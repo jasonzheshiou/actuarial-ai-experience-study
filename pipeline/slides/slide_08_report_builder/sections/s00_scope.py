@@ -25,6 +25,23 @@ def build(ctx) -> str:
         f"**Rate basis**: {view.get('rate_scale')}  ",
         f"**Bundle**: `{view.get('fingerprint')}`",
         "",
+        "## Purpose and basis",
+        "",
+        "- **What this report is for** — compare the book's actual experience with the "
+        "pricing assumptions over the study window above, so the reviewer can decide "
+        "which assumptions still stand and which warrant a re-rate. The charts carry "
+        "the figures; the text carries the direction and what it means.",
+        "- **Who it is for** — the pricing and experience-study actuary and anyone "
+        "acting on their review. It is an internal experience investigation, not a "
+        "statutory statement or an audit opinion.",
+        "- **What is in scope** — actual-versus-expected claim incidence for the "
+        "benefit lines above and the termination pattern of disabled claims. It is "
+        "not a valuation, a re-pricing, or a profit test.",
+        "- **What it was built from** — the aggregate fact sheet calculated from this "
+        "bundle's own data and assumption tables; no policy- or claim-level detail "
+        "appears anywhere in it, and reviewer-curated insights are labelled where "
+        "they are used.",
+        "",
         "## Read this first",
         "",
         "- Expected is priced cell by cell from the bundle's own assumption tables, so a "

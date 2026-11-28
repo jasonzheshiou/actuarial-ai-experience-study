@@ -22,10 +22,11 @@ _KIND_TEXT = {
 
 def build(ctx) -> str:
     stats = ctx.stats
+    curated = getattr(ctx, "knowledge", None) is not None
     lines = ["## Appendix — methods and provenance", "", "### Methods used", ""]
 
     seen: dict = {}
-    for finding in stats.sorted():
+    for finding in ctx.known(stats.sorted()):
         seen.setdefault(finding.detector, finding.method)
     for detector, method in sorted(seen.items()):
         lines.append(f"- **{detector}** — {method or 'no method recorded'}")
@@ -45,10 +46,16 @@ def build(ctx) -> str:
         "",
         "### Findings, with the kind of claim each is making",
         "",
+    ]
+    if curated:
+        lines += ["_Only the findings added to the report knowledge base are listed. "
+                  "The screen calculated the full run behind this view; the counts are "
+                  "in the provenance footer._", ""]
+    lines += [
         "| Finding | Kind | Severity | Size | Headline |",
         "|---|---|---|---|---|",
     ]
-    for finding in stats.sorted():
+    for finding in ctx.known(stats.sorted()):
         size = finding.size.one_line() if finding.size else "—"
         headline = finding.headline.replace("|", "/")
         lines.append(

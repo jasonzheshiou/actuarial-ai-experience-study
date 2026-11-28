@@ -268,10 +268,16 @@ def run_all_analysts(store, progress=None, thinking: Optional[str] = None, *,
 
     if progress is not None:
         idle = [mid for mid in by_id if mid not in wanted]
-        progress(f"{len(registry)} analyst(s) — {', '.join(wanted)}"
-                 + (f"; {len(idle)} not run ({', '.join(idle)})" if idle else "")
-                 + f", {workers} in flight, shown {llm_cfg.prompt_findings} findings, "
-                   f"each capped at {llm_cfg.resolved_max_tokens(caps):,} completion tokens.")
+        line = f"About to ask {len(registry)} analyst(s): " + ", ".join(wanted) + "."
+        if idle:
+            line += (f" {len(idle)} other analyst(s) are switched off by config "
+                     f"(`analysts` under `[llm]` in config.toml): {', '.join(idle)}.")
+        line += (" Calls go out "
+                 + (f"{workers} at a time" if workers > 1 else "one at a time"))
+        line += f" with {llm_cfg.thinking} reasoning,"
+        line += (f" the prompt carries {llm_cfg.prompt_findings} findings, and each reply"
+                 f" is capped at {llm_cfg.resolved_max_tokens(caps):,} completion tokens.")
+        progress(line)
         if missing:
             progress("Requested analysts with no module on disk: " + ", ".join(missing))
 
@@ -306,7 +312,7 @@ def run_all_analysts(store, progress=None, thinking: Optional[str] = None, *,
         "parallel_workers": str(workers),
         "facts_in_prompt": str(ledger.facts),
         "ledger_chars": str(len(ledger.text)),
-        "findings_chars": len(stats.for_prompt()),
+        "findings_chars": str(len(stats.for_prompt())),
         "statistics_key": stats.key,
         "probe_error": error or "",
         "analysts": json.dumps(analyst_registry.catalogue()),

@@ -48,6 +48,11 @@ WHAT_IT_TESTS = (
     "Whether the line's A/E path over the window is really drifting up or down rather "
     "than wobbling year to year, and how many claims that drift is worth."
 )
+INFERENCE = (
+    "Theil–Sen robust slope for the size and direction of the drift, Mann–Kendall rank "
+    "test for whether the year ordering carries signal, and a leave-one-year-out check "
+    "that no single year carries the trend."
+)
 
 #: A total drift of this much in A/E over the whole window counts as worth reporting.
 MATERIAL_DRIFT = 0.30

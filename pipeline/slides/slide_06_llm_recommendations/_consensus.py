@@ -243,24 +243,30 @@ def comparable(sam: Dict[str, List[_records.JudgementRow]], *, prompt_versions: 
     return keep, set_aside
 
 
-def claims(sam: Dict[str, List[_records.JudgementRow]], subject: str,
+def claims(sam: Dict[str, List[_records.JudgementRow]], subject: Optional[str],
            total_samplings: Optional[int] = None) -> List[Claim]:
     """
-    Cluster one subject's advice across samplings, crediting each sampling once.
+    Cluster advice across samplings, crediting each sampling once.
+
+    ``subject=None`` clusters across every subject at once: the bucket key grows the
+    subject so Death's drift and TPD's drift stay two points, each Claim still
+    carrying the subject it belongs to so the page can label it.
 
     Returns most-supported first, and every claim carries the sentences behind it, because a
     count without its evidence is the thing this whole slide exists to avoid.
     """
     total = total_samplings if total_samplings is not None else len(sam)
-    bucket: Dict[str, Dict[str, object]] = {}
+    bucket: Dict[Tuple[str, str], Dict[str, object]] = {}
     for batch, rows in sam.items():
         for row in rows:
-            if row.subject != subject:
+            if subject is not None and row.subject != subject:
                 continue
-            identity = claim_identity(concepts_in(row.headline), subject)
-            entry = bucket.setdefault(identity, {"samplings": set(), "analysts": set(),
-                                                 "wordings": [], "figures": [], "priorities": [],
-                                                 "citations": [], "unsourced": []})
+            owner = subject or (row.subject or "—")
+            identity = claim_identity(concepts_in(row.headline), owner)
+            key = (owner, identity)
+            entry = bucket.setdefault(key, {"samplings": set(), "analysts": set(),
+                                            "wordings": [], "figures": [], "priorities": [],
+                                            "citations": [], "unsourced": []})
             entry["samplings"].add(batch)
             entry["analysts"].add(row.analyst)
             if row.headline and row.headline not in entry["wordings"]:
@@ -271,15 +277,15 @@ def claims(sam: Dict[str, List[_records.JudgementRow]], subject: str,
             entry["priorities"].append(row.priority)
             entry["citations"].extend(row.citations)
             entry["unsourced"].extend(row.unsourced)
-    out = [Claim(identity=identity, subject=subject, samplings=tuple(sorted(e["samplings"])),
+    out = [Claim(identity=identity, subject=owner, samplings=tuple(sorted(e["samplings"])),
                  total_samplings=total, analysts=tuple(sorted(e["analysts"])),
                  wordings=tuple(e["wordings"]), figures=tuple(e["figures"]),
                  kind=kind_of(e["wordings"], e["analysts"]),
                  priorities=tuple(sorted(set(e["priorities"]))),
                  citations=tuple(dict.fromkeys(e["citations"])),
                  unsourced=tuple(dict.fromkeys(e["unsourced"])))
-           for identity, e in bucket.items()]
-    return sorted(out, key=lambda c: (-c.count, c.identity))
+           for (owner, identity), e in bucket.items()]
+    return sorted(out, key=lambda c: (-c.count, c.subject, c.identity))
 
 
 def split(found: Sequence[Claim], *, share: float = DEFAULT_SHARE,
@@ -326,11 +332,13 @@ def subjects_for_view(*, fingerprint: str, scope: str, factor: str) -> List[str]
     return sorted(counts, key=lambda s: (-counts[s], s))
 
 
-def for_view(*, fingerprint: str, scope: str, factor: str, subject: str,
+def for_view(*, fingerprint: str, scope: str, factor: str, subject: Optional[str],
              prompt_versions: Sequence[str] = (), analysts: Sequence[str] = (),
              share: float = DEFAULT_SHARE, require_confidence: bool = False,
              tasks_exempt: bool = True) -> Dict[str, object]:
-    """Everything the advice tab needs for one subject, in one call."""
+    """Everything the advice tab needs for one subject — or every subject at once —
+    in one call. ``subject=None`` counts across all of them, each claim labelled with
+    the subject it belongs to."""
     rows = _records.judgements_for_view(fingerprint=fingerprint, scope=scope, factor=factor)
     grouped = samplings(rows)
     keep, set_aside = comparable(grouped, prompt_versions=prompt_versions, analysts=analysts)

@@ -121,6 +121,24 @@ def _build(detail: EvidenceDetail, colour: str) -> Optional[go.Figure]:
             annotation_position="bottom right",
         )
 
+    xaxis = dict(title=str(spec.get("x_label") or ""),
+                 tickangle=-30 if kind == "bars" else 0)
+    if kind == "pareto":
+        # Pareto categories are full factor-level names — "Distribution Channel=Super
+        # Default", "Age 23 · Male · Occ Hazardous · 2018" — and there can be dozens.
+        # Flat, they print on top of each other; tilted, size-limited and truncated,
+        # with the full name always in the hover, the axis stays readable without
+        # hiding which level a bar is. Past ~80 categories the axis takes its labels
+        # back one at a time on hover — honest absence beats an illegible squeeze.
+        labels = list(dict.fromkeys(str(v) for v in xs))
+        if len(labels) <= 80:
+            keep = 16 if len(labels) <= 24 else 12
+            xaxis.update(tickmode="array", tickvals=labels,
+                         ticktext=[label if len(label) <= keep else label[:keep - 1] + "…"
+                                   for label in labels],
+                         tickfont=dict(size=9))
+        xaxis.update(tickangle=-45, automargin=True)
+
     figure.update_layout(
         height=_HEIGHT,
         margin=_MARGIN,
@@ -131,7 +149,7 @@ def _build(detail: EvidenceDetail, colour: str) -> Optional[go.Figure]:
         legend=dict(orientation="h", y=1.14, x=0, font=dict(size=10)),
         font=dict(size=11),
         yaxis=dict(title=str(spec.get("y_unit") or ""), gridcolor="#eceef0"),
-        xaxis=dict(title=str(spec.get("x_label") or ""), tickangle=-30 if kind == "bars" else 0),
+        xaxis=xaxis,
         hovermode="x unified" if kind in ("series", "step") else "closest",
     )
     if spec.get("cumulative"):
