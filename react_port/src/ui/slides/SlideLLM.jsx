@@ -1,6 +1,7 @@
 // SlideLLM.jsx — LLM Recommendations: recommendations from the computed figures via an
 // OpenAI-compatible endpoint, plus the raw prompt/response for audit.
 import React, { useState } from "react";
+import { loadJSON, saveJSON } from "../persist.js";
 import { SegTabs, Info, Warn, MD, Note } from "../common.jsx";
 import { loadLLMSettings, saveLLMSettings, llmReady, chat } from "../../core/llm.js";
 import { contextPack, SYSTEM_RULES } from "../llmpacks.js";
@@ -9,13 +10,15 @@ import { LLMSettings } from "../LLMSettings.jsx";
 
 const TABS = ["Recommendations", "Prompt and raw response"];
 
+const RECS_KEY = "eid.recs";
+
 export function SlideLLM({ store, state }) {
   const [tab, setTab] = useState(0);
   const [settings, setSettings] = useState(loadLLMSettings);
   const [busy, setBusy] = useState(false);
-  const [answer, setAnswer] = useState(null);
+  const [answer, setAnswer] = useState(() => loadJSON(RECS_KEY, null)?.answer || null);
   const [error, setError] = useState("");
-  const [prompt, setPrompt] = useState("");
+  const [prompt, setPrompt] = useState(() => loadJSON(RECS_KEY, null)?.prompt || "");
 
   const setS = (patch) => { const s = { ...settings, ...patch }; setSettings(s); saveLLMSettings(s); };
 
@@ -35,12 +38,14 @@ export function SlideLLM({ store, state }) {
         { role: "user", content: userPrompt },
       ]);
       setAnswer(text);
+      saveJSON(RECS_KEY, { answer: text, prompt: SYSTEM_RULES + "\n\n===\n\n" + userPrompt, at: Date.now() });
     } catch (e) {
       setError(String((e && e.message) || e));
     } finally {
       setBusy(false);
     }
   };
+
 
   return (
     <>

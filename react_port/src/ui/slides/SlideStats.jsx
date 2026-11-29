@@ -852,7 +852,7 @@ function DetectorsTab({ report, store }) {
 }
 
 // ---------------------------------------------------------------- slide shell
-export function SlideStats({ store, state, set, runStats, initialTab = 0 }) {
+export function SlideStats({ store, state, set, runStats, clearStats, initialTab = 0 }) {
   const [tab, setTab] = useState(initialTab);
   const report = store.stats;
   const banner = report?.banner || {};
@@ -875,6 +875,10 @@ export function SlideStats({ store, state, set, runStats, initialTab = 0 }) {
       <div style={{ display: "flex", gap: ".8rem", alignItems: "center", flexWrap: "wrap", margin: ".4rem 0" }}>
         <button className="eid-btn" disabled={store.statsBusy || !store.frames}
           onClick={() => runStats && runStats()}>Calculate statistics</button>
+        {report && clearStats ? (
+          <button className="eid-btn" title="Discard the cached report — a refresh will then start clean."
+            disabled={store.statsBusy} onClick={() => clearStats()}>Clear cached result</button>
+        ) : null}
         <label title="Off by default so a manual result is not replaced mid-investigation." style={{ cursor: "pointer" }}>
           <input type="checkbox" checked={!!state.recalcAuto}
             onChange={(e) => set({ recalcAuto: e.target.checked })} /> Recalculate when view changes
@@ -888,6 +892,7 @@ export function SlideStats({ store, state, set, runStats, initialTab = 0 }) {
       {report ? (
         <>
           <Info>{`✅ ${report.findings.length} findings (■ ${counts.material} · ▲ ${counts.watch} · ⓘ ${counts.info}) from ${banner.detectors_run.length} detectors · ${fmtInt(report.testsRun)} tests at α=${g4g(banner.alpha)} · ${Math.round(banner.duration_ms || 0)} ms at ${banner.created} · key \`${String(report.reportKey).slice(0, 10)}\``}</Info>
+          {store.statsRestoredAt ? <Note>This report was restored from an earlier run ({new Date(store.statsRestoredAt).toLocaleString()}), kept because the view and configuration are unchanged — press <b>Calculate statistics</b> to run it again.</Note> : null}
           {errors.length ? <Warn>{"Detector(s) failed and reported no findings: " + errors.map(([k, v]) => `\`${k}\` — ${v}`).join("; ")}</Warn> : null}
           <hr className="hair" />
           <SegTabs options={TABS} index={tab} set={setTab} />

@@ -1,19 +1,27 @@
 // SlideAsk.jsx — Ask the Data: one question answered against the figures on this
 // page, with the retrieved lines shown alongside. Without an endpoint, the figures
 // themselves are shown instead of an invented answer.
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { loadJSON, saveJSON } from "../persist.js";
 import { Info, Warn, MD, Note } from "../common.jsx";
 import { loadLLMSettings, saveLLMSettings, llmReady, chat } from "../../core/llm.js";
 import { contextPack, SYSTEM_RULES, summaryPack, yearPack, findingsPack } from "../llmpacks.js";
 import { LLMSettings } from "../LLMSettings.jsx";
 
+const CHAT_KEY = "eid.chat";
+
 export function SlideAsk({ store, state }) {
   const [settings, setSettings] = useState(loadLLMSettings);
-  const [msgs, setMsgs] = useState([]);
+  const [msgs, setMsgs] = useState(() => loadJSON(CHAT_KEY, []));
   const [q, setQ] = useState("");
   const [busy, setBusy] = useState(false);
   const endRef = useRef(null);
   const setS = (patch) => { const s = { ...settings, ...patch }; setSettings(s); saveLLMSettings(s); };
+
+  // One thread, like the Streamlit original: it survives refreshes in localStorage (the same
+  // storage the controls use). Changing the view does not hide it; each answer carries its
+  // own figure pack, so the citation beside an old answer still shows what it was drawn from.
+  useEffect(() => { saveJSON(CHAT_KEY, msgs.slice(-40)); }, [msgs]);
 
   const scroll = () => setTimeout(() => endRef.current && endRef.current.scrollIntoView({ behavior: "smooth" }), 30);
 
@@ -76,6 +84,8 @@ export function SlideAsk({ store, state }) {
         <input type="text" value={q} placeholder="Ask about this bundle's experience…"
           onChange={(e) => setQ(e.target.value)} />
         <button className="eid-btn primary" type="submit" disabled={busy || !q.trim()}>Ask</button>
+        <button className="eid-btn" type="button" disabled={!msgs.length} title="Forget this thread on this measure"
+          onClick={() => { saveJSON(CHAT_KEY, []); setMsgs([]); }}>Clear</button>
       </form>
     </>
   );

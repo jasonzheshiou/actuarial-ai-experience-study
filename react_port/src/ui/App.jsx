@@ -5,7 +5,8 @@ import React, { useEffect, useMemo, useState } from "react";
 import { SLIDES } from "./slides.jsx";
 import { EMBED, startHeightReporter } from "../core/embed.js";
 import { buildAll } from "../core/pipeline.js";
-import { runStatEngine } from "../core/stats-engine.js";
+import { runStatEngine, formatFindingsPack } from "../core/stats-engine.js";
+import { loadJSON, saveJSON, dropJSON } from "./persist.js";
 import { MEASURES, ALL, FACTOR_NONE, FACTOR_OPTIONS, LABELS } from "./slices.js";
 import { StatusLine } from "./common.jsx";
 
@@ -79,6 +80,7 @@ export function App({ bundle }) {
   // Statistical screen: computed on demand (or when "recalculate when view changes" is
   // on). Keyed by scope + analysis config so a stale report is never shown after a change.
   const statsKey = JSON.stringify([state.measure, cfg]);
+  const STATS_CACHE = "eid.statscache";
   const [statsOut, setStatsOut] = useState(null); // { key, report, ms }
   const [statsBusy, setStatsBusy] = useState(false);
   const [statsError, setStatsError] = useState("");
@@ -90,7 +92,12 @@ export function App({ bundle }) {
         const t0 = performance.now();
         const report = runStatEngine(pipeline.frames, cfg, state.measure);
         const ms = Math.round(performance.now() - t0);
-        setStatsOut({ key: JSON.stringify([state.measure, cfg]), report, ms });
+        const key = JSON.stringify([state.measure, cfg]);
+        setStatsOut({ key, report, ms });
+        // Cache for refresh (the engine is deterministic for this key, so the cache
+        // stays valid until the key changes). forPrompt is a function — reattached on load.
+        const { forPrompt, ...plain } = report;
+        saveJSON(STATS_CACHE, { key, ms, at: Date.now(), report: plain });
       } catch (e) {
         setStatsError(String((e && e.message) || e));
       } finally {
@@ -103,11 +110,25 @@ export function App({ bundle }) {
     if (state.recalcAuto && pipeline && !pipeline.stale) runStats();
   }, [statsKey, state.recalcAuto, pipeline?.stale]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // A refresh finds the last run waiting, provided the view and config still match its key.
+  useEffect(() => {
+    if (!pipeline || pipeline.stale || statsOut) return;
+    const c = loadJSON(STATS_CACHE, null);
+    if (c && c.key === statsKey && c.report) {
+      const r = c.report;
+      r.forPrompt = (scope) => formatFindingsPack(r, scope);
+      setStatsOut({ key: c.key, report: r, ms: c.ms, restoredAt: c.at });
+    }
+  }, [pipeline?.stale, statsKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const clearStats = React.useCallback(() => { setStatsOut(null); dropJSON(STATS_CACHE); }, []);
+
   const store = pipeline
     ? {
         bundle, cfg, ...pipeline,
         stats: statsOut && statsOut.key === statsKey ? statsOut.report : null,
         statsKey, statsMs: statsOut && statsOut.key === statsKey ? statsOut.ms : null,
+        statsRestoredAt: statsOut && statsOut.key === statsKey ? statsOut.restoredAt || null : null,
         statsBusy, statsError,
       }
     : null;
@@ -230,7 +251,7 @@ export function App({ bundle }) {
         ) : (
           <>
             <StatusLine ms={store.ms} stale={store.stale} frames={frameCount} />
-            <active.Render store={store} state={state} set={set} bundle={bundle} runStats={runStats} />
+            <active.Render store={store} state={state} set={set} bundle={bundle} runStats={runStats} clearStats={clearStats} />
           </>
         )}
       </main>
