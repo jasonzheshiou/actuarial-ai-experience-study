@@ -244,7 +244,9 @@ h2.slide-h { margin-top:.4rem; }
 .eid-shell.side-closed ~ .eid-side-opener { display:inline-block; }
 .eid-backdrop { display:none; }
 @media (min-width: 901px){
-  .eid-shell.side-closed { grid-template-columns: 0 minmax(0,1fr); }
+  /* single full-width track: with the aside display:none, main is auto-placed into
+     the first track — a 0-width first column squeezed it word-per-line */
+  .eid-shell.side-closed { grid-template-columns: minmax(0,1fr); }
   .eid-shell.side-closed .eid-side { display:none; }
 }
 @media (max-width: 900px){
