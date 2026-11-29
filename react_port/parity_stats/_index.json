@@ -31,7 +31,7 @@
   },
   "detectors_ran": 11,
   "detector_errors": {},
-  "bytes": 97683
+  "bytes": 97679
  },
  "CI": {
   "findings": 13,
@@ -46,7 +46,7 @@
   },
   "detectors_ran": 11,
   "detector_errors": {},
-  "bytes": 94440
+  "bytes": 94441
  },
  "TPD": {
   "findings": 13,
@@ -61,7 +61,7 @@
   },
   "detectors_ran": 11,
   "detector_errors": {},
-  "bytes": 95545
+  "bytes": 95544
  },
  "IP": {
   "findings": 13,
