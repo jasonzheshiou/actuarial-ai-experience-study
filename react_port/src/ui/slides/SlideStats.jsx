@@ -612,8 +612,13 @@ function FindingShared({ findings, report, store }) {
 }
 
 function FindingCard({ card, report, store }) {
-  const found = card.findings.filter((f) => f.found !== false);
-  const quiet = card.findings.filter((f) => f.found === false);
+  // The live Streamlit app round-trips the report through StatFinding.from_dict,
+  // which does not carry `found` — every finding rehydrates as found=True, so its
+  // cards draw every finding's claim line and chart, inside-noise ones included
+  // ("Movement across the window — Death" shows its quiet break as a normal card).
+  // Verified against the running app on 2026-11-29; React matches the app, not the
+  // never-reached quiet branch in _render_findings.py.
+  const found = card.findings;
   const tests = card.findings.reduce((a, f) => a + Math.max(1, f.tests_run || 1), 0);
   return (
     <div className="eid-box">
@@ -622,28 +627,7 @@ function FindingCard({ card, report, store }) {
       {_graphBlocks(found).map((block, i) => block.length === 1
         ? <FindingOne key={i} f={block[0]} report={report} store={store} />
         : <FindingShared key={i} findings={block} report={report} store={store} />)}
-      {quiet.length ? (
-        <Note>{`Nothing to report on this line — ${quiet.map((f) => _INSIGHT[f.detector] || f.detector.replace("_", " ")).join(", ")} came back inside noise.`}</Note>
-      ) : null}
     </div>
-  );
-}
-
-function CleanTests({ quiet, store }) {
-  if (!quiet.length) return null;
-  const rows = quiet.map((f) => {
-    const [line, cut] = _lineAndCut(f);
-    return { Line: line, Cut: cut, Question: _INSIGHT[f.detector] || f.detector.replace("_", " "), Period: _period(f, store) || "—", Tests: Math.max(1, f.tests_run || 1) };
-  });
-  return (
-    <Expander title={`Tests that came back clean (${quiet.length})`}>
-      <Note>These ran properly and found nothing beyond noise. They are listed so that an empty page above is not mistaken for an untested one.</Note>
-      <DataTable rows={rows} cols={[
-        { key: "Line", label: "Line", num: false }, { key: "Cut", label: "Cut", num: false },
-        { key: "Question", label: "Question", num: false }, { key: "Period", label: "Period", num: false },
-        { key: "Tests", label: "Tests" },
-      ]} />
-    </Expander>
   );
 }
 
@@ -698,7 +682,7 @@ function FindingsTab({ report, store, scope }) {
               : `All ${report.findings.length} findings, worst and biggest first.`}</Note>
           ) : null}
           {cards.map((c, i) => <FindingCard key={i} card={c} report={report} store={store} />)}
-          {scope !== "material" ? <CleanTests quiet={visible.filter((f) => f.found === false)} store={store} /> : null}
+          { /* live Streamlit never renders the clean-tests table: found round-trips true */ }
         </>
       )}
     </>
