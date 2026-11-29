@@ -81,6 +81,9 @@ export function App({ bundle }) {
   // on). Keyed by scope + analysis config so a stale report is never shown after a change.
   const statsKey = JSON.stringify([state.measure, cfg]);
   const STATS_CACHE = "eid.statscache";
+  // Bump when the engine's finding shape or the screen's reading of it changes, so
+  // browsers holding an older cached report recompute instead of restoring stale output.
+  const STATS_CACHE_V = 2;
   const [statsOut, setStatsOut] = useState(null); // { key, report, ms }
   const [statsBusy, setStatsBusy] = useState(false);
   const [statsError, setStatsError] = useState("");
@@ -97,7 +100,7 @@ export function App({ bundle }) {
         // Cache for refresh (the engine is deterministic for this key, so the cache
         // stays valid until the key changes). forPrompt is a function — reattached on load.
         const { forPrompt, ...plain } = report;
-        saveJSON(STATS_CACHE, { key, ms, at: Date.now(), report: plain });
+        saveJSON(STATS_CACHE, { v: STATS_CACHE_V, key, ms, at: Date.now(), report: plain });
       } catch (e) {
         setStatsError(String((e && e.message) || e));
       } finally {
@@ -114,7 +117,7 @@ export function App({ bundle }) {
   useEffect(() => {
     if (!pipeline || pipeline.stale || statsOut) return;
     const c = loadJSON(STATS_CACHE, null);
-    if (c && c.key === statsKey && c.report) {
+    if (c && c.v === STATS_CACHE_V && c.key === statsKey && c.report) {
       const r = c.report;
       r.forPrompt = (scope) => formatFindingsPack(r, scope);
       setStatsOut({ key: c.key, report: r, ms: c.ms, restoredAt: c.at });

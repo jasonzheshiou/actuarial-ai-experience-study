@@ -255,10 +255,12 @@ function _cards(visible, rank) {
   for (const [key, items] of grouped) {
     const topic = key.slice(0, key.lastIndexOf("|"));
     const measure = key.slice(key.lastIndexOf("|") + 1);
-    const rmax = Math.max(...items.map((f) => rank.get(f.id) || 0));
+    // Python ranks cards by the severity tier of the card's worst finding
+    // (max(item.rank) = SEVERITY_ORDER), not by list position.
+    const rmax = Math.max(...items.map((f) => TIER[sevOf(f)] ?? 0));
     cards.push({
       topic, measure, rank: rmax,
-      findings: items.slice().sort((a, b) => (rank.get(b.id) || 0) - (rank.get(a.id) || 0) || String(a.detector).localeCompare(String(b.detector))),
+      findings: items.slice().sort((a, b) => ((TIER[sevOf(b)] ?? 0) - (TIER[sevOf(a)] ?? 0)) || String(a.detector).localeCompare(String(b.detector))),
       weight: Math.max(...items.map(_weight)),
     });
   }
