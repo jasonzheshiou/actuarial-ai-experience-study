@@ -2444,11 +2444,13 @@ export function formatFindingsPack(report, scope = "all") {
   lines.push(`null-calibrated floors: ${report.calibrationNote}`);
   const allowed = _SCOPE_SEVERITIES[scope] === undefined ? null : _SCOPE_SEVERITIES[scope];
   for (const f of findings) {
-    const sev = f.finalSeverity || f.severity;
-    if (allowed && !allowed.includes(sev)) continue;
-    const kind = (f.kind || KIND_TEST).slice(0, 3);
+    // Python render_text filters and prints the RAW severity; the final (damped) one is a
+    // presentation grade for screens, not the model's citable line. And the line carries
+    // the finding id — without `id=` the model invents citation tokens ("MATERIAL tes IP",
+    // "CALCULATED FINDING tes IP") that never resolve twice, and consensus cannot group.
+    if (allowed && !allowed.includes(f.severity)) continue;
     const stats = Object.entries(f.statistics || {}).map(([k, v]) => `${k}=${pyNumRepr(v)}`).join(", ");
-    lines.push(`- [${sev.toUpperCase()}] ${kind} ${f.subject || "?"}: ${f.headline || ""}${stats ? ` (${stats})` : ""}`);
+    lines.push(`- id=${f.id} kind=${f.kind || KIND_TEST} severity=${f.severity} subject=${f.subject || "?"} headline=${f.headline || ""}${stats ? ` | ${stats}` : ""}`);
   }
   return lines.join("\n");
 }

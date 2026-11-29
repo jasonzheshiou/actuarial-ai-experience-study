@@ -41,11 +41,12 @@ export function findingsPack(stats, scope) {
     return String(text || "").trim() ? [String(text)] : [];
   }
   if (!stats.findings) return [];
-  const sev = { material: "MATERIAL", watch: "WATCH", info: "info" };
+  // Same line format as formatFindingsPack (python render_text): the id is the
+  // citable handle; a pack without ids makes citations unresolvable across samplings.
   return stats.findings
-    .filter((f) => (f.finalSeverity || f.severity) === "material" || (f.finalSeverity || f.severity) === "watch")
+    .filter((f) => f.severity === "material" || f.severity === "watch")
     .filter((f) => !f.benefit || scope === "All" || f.benefit === scope)
-    .map((f) => "- [" + (sev[f.finalSeverity || f.severity] || "") + "] " + (f.headline || ""));
+    .map((f) => `- id=${f.id} kind=${f.kind || "test"} severity=${f.severity} subject=${f.subject || "?"} headline=${f.headline || ""}`);
 }
 
 export function contextPack(store, scope, stats) {
