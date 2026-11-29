@@ -4,13 +4,17 @@
 // one-at-a-time generation jobs that survive navigating away (module-level, like
 // Streamlit's daemon threads writing straight to the record), and the deterministic
 // document frame the model-written sections sit inside. Every string here is copied
-// byte-for-byte from the python build.
+// byte-for-byte from the python build. EXCEPT the report-hash line and the eid.reports
+// build ledger: the audit requirement (prove the report traces back to the exact bytes
+// that produced it) goes beyond what Streamlit writes, so those additions are React-only
+// by user instruction.
 import { useSyncExternalStore } from "react";
 import { loadJSON, saveJSON } from "./persist.js";
 
 const SECTIONS_KEY = "eid.sections";
 const GLOBAL_KEY = "eid.gsections";
 const DRAFTS_KEY = "eid.drafts";
+const REPORTS_KEY = "eid.reports";
 
 // ---------------------------------------------------------------- the catalogue
 export const DEFAULT_SECTIONS = [
@@ -419,3 +423,30 @@ export function buildPrompted(ctx, entries, promptsUsed, curated = []) {
   blocks.push(footer(ctx));
   return blocks.filter(Boolean).join("\n\n").trim() + "\n";
 }
+
+// ---------------------------------------------------------------- report hashing
+// Beyond Streamlit by user instruction: every built report carries a SHA-256 of its own
+// content, so a downloaded .md can be proved unchanged AND traced to the build record
+// (eid.reports) that logged which data, which curated insights and which section
+// drafts produced it. The hash covers every character ABOVE the hash line, so
+// verification is one command:  head -n -1 report.md | sha256sum
+export async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+export async function finalizeReport(text) {
+  const canon = text.replace(/\s+$/, "") + "\n";
+  const sha256 = await sha256Hex(canon);
+  const line = `- **Report hash**: \`sha256:${sha256}\` — the hash of every character above this line. Re-computing it (\`head -n -1 this-file | sha256sum\`) proves the file is unchanged since it was built; the build record in this browser (eid.reports) links this hash to the data bytes, curated insights and section drafts that produced it.`;
+  return { text: canon + line + "\n", sha256 };
+}
+
+// Append-only build ledger: the trace from a report back to its data and inputs.
+export function recordBuild(entry) {
+  const l = loadJSON(REPORTS_KEY, []) || [];
+  l.push(entry);
+  saveJSON(REPORTS_KEY, l.slice(-50));
+}
+export function builds() { return (loadJSON(REPORTS_KEY, []) || []).slice().reverse(); }
+export function forgetBuilds() { saveJSON(REPORTS_KEY, []); }

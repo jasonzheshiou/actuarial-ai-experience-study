@@ -23,7 +23,8 @@ for (const scope of ["Death", "CI", "TPD", "IP", "IP Termination"]) {
 }
 if (typeof SlideStats !== "function") throw new Error("default export missing");
 const pack = formatFindingsPack(report, "material+watch");
-if (!pack.includes("[MATERIAL]")) throw new Error("pack empty");
+if (!pack.includes("severity=material")) throw new Error("pack empty");
+if (!pack.includes("id=")) throw new Error("pack lines carry no finding id — citations cannot resolve");
 const html2 = renderToString(React.createElement(Named, { store: { ...store, stats: null }, state: {}, set() {}, bundle, runStats() {} }));
 if (!html2.includes("Nothing calculated yet")) throw new Error("empty state missing");
 console.log("RENDER OK", html.length, "chars;", pack.split("\n").length, "pack lines");

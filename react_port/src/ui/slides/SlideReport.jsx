@@ -12,7 +12,7 @@ import { STAT, LLM, dataIdentity, entries as kbEntries, remove as kbRemove } fro
 import {
   catalog, saveSection, addSection, removeSection, toggleSection, loadDraft, draftState,
   cfgSha, startSection, jobFor, useJobs, nextMissing, hm,
-  curatedBlock, CURATED_LABEL, buildPrompted,
+  curatedBlock, CURATED_LABEL, buildPrompted, finalizeReport, recordBuild, promptSha,
   loadGlobalInto, restoreBuiltins, globalCatalog, restoreGlobalBuiltins,
 } from "../reportkit.js";
 
@@ -172,7 +172,7 @@ export function SlideReport({ store, state }) {
     .join("\n").split("\n").length;
   const settings = loadLLMSettings();
 
-  const build = () => {
+  const build = async () => {
     setErr("");
     const included = sections.filter((s) => s.included !== false);
     if (!included.length) { setErr("Tick at least one section to include first."); return; }
@@ -199,8 +199,21 @@ export function SlideReport({ store, state }) {
       threshold: store.cfg.full_credibility_threshold ?? 1082.41,
       generated: stamp(new Date()),
     };
-    const text = buildPrompted(ctx, entries, promptsUsed, selection.entries);
-    setBuilt({ text, at: new Date(), n: entries.length });
+    const raw = buildPrompted(ctx, entries, promptsUsed, selection.entries);
+    // Hash the deterministic build; the hash line is appended after hashing, so the hash
+    // never covers itself. recordBuild keeps the trace from this hash back to the inputs.
+    finalizeReport(raw).then(({ text, sha256 }) => {
+      recordBuild({
+        at: new Date().toISOString(), sha256, dataSha,
+        fingerprint: meta.fingerprint || "",
+        view: `${measureLabel(store.measure)} / ${store.factor || "No factor"}`,
+        n_sections: entries.length, facts, model: settings.model,
+        kb_stat: selection.entries.filter((e) => e.kind === STAT).map((e) => e.ref),
+        kb_llm: selection.entries.filter((e) => e.kind === LLM).map((e) => e.ref),
+        prompts_used: promptsUsed.map((p) => ({ title: p.title, prompt_sha: promptSha(p.title, p.prompt) })),
+      });
+      setBuilt({ text, sha256, at: new Date(), n: entries.length });
+    });
   };
 
   const download = () => {
@@ -279,7 +292,7 @@ export function SlideReport({ store, state }) {
           {built ? (
             <>
               <div className="eid-dim" style={{ fontSize: ".85rem", margin: ".3rem 0" }}>
-                {`${built.text.length.toLocaleString("en-US")} characters · ${built.n} sections · generated ${stamp(built.at)} for ${view.measure} / ${view.factor}`}
+                {`${built.text.length.toLocaleString("en-US")} characters · ${built.n} sections · generated ${stamp(built.at)} for ${view.measure} / ${view.factor} · sha256 \`${(built.sha256 || "").slice(0, 16)}…\``}
               </div>
               <pre className="eid-pre" style={{ maxHeight: "60vh", overflow: "auto" }}>{built.text}</pre>
             </>
