@@ -1,5 +1,6 @@
 // common.jsx — shared UI atoms: tabs, tables, boxes, markdown-lite, formatters.
 import React from "react";
+import { useKnowledge, has, toggle, toggleButtonLabel, toggleHelp } from "./knowledge.js";
 
 export const fmt3 = (v) => v == null ? "—" : Number(v).toFixed(3);
 export const fmt2 = (v) => v == null ? "—" : Number(v).toFixed(2);
@@ -89,6 +90,24 @@ export function StatusLine({ ms, stale, frames }) {
       {stale
         ? <><span className="eid-spin" /> recomputing the pipeline…</>
         : <>Ready · {frames} frames built in {ms} ms</>}
+    </div>
+  );
+}
+
+// Port of _knowledge_ui.py: the one button that moves an insight into the report
+// knowledge base. Same widget on every card of both slides — added means added,
+// a second press takes it back out, and the label is the state.
+export function KnowledgeToggle({ kind, refId, dataSha, scope = "", factor = "", subject = "", headline = "", matches = "", fingerprint = "" }) {
+  useKnowledge();
+  const known = has(kind, refId, dataSha);
+  return (
+    <div style={{ margin: ".45rem 0 .15rem 0" }}>
+      <button
+        className="eid-btn"
+        style={{ fontSize: ".88rem" }}
+        title={toggleHelp(known)}
+        onClick={() => toggle({ kind, ref: refId, dataSha, scope, factor, subject, headline, matches, fingerprint })}
+      >{toggleButtonLabel(known)}</button>
     </div>
   );
 }

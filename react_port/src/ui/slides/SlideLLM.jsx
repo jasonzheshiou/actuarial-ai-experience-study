@@ -6,7 +6,8 @@
 // exact prompt and reply of every call.
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { loadJSON, saveJSON } from "../persist.js";
-import { SegTabs, Info, Warn, MD, Note, Expander, inline } from "../common.jsx";
+import { SegTabs, Info, Warn, MD, Note, Expander, inline, KnowledgeToggle } from "../common.jsx";
+import { STAT, LLM, dataIdentity, has as kbHas, entries as kbEntries, llmRef, useKnowledge } from "../knowledge.js";
 import { loadLLMSettings, saveLLMSettings, llmReady, chat } from "../../core/llm.js";
 import { summaryPack, yearPack, findingsPack } from "../llmpacks.js";
 import { measureLabel } from "../slices.js";
@@ -66,8 +67,19 @@ function evidenceNote(item) {
   return "🆕 **New** — nothing cited: the model's own reading beyond what the statistical screen established.";
 }
 
-function RecBody({ item, group, multi }) {
+function RecBody({ item, group, multi, store }) {
   const rec = item.rec;
+  // Port of _render_cards' knowledge block: the same report button the statistical
+  // screen puts on its cards, and the same-insight cross-talk captions — advice is
+  // the same insight as any finding its citations resolved to, so say who is
+  // already curated before the reviewer decides.
+  useKnowledge();
+  const { dataSha, fingerprint } = dataIdentity(store.bundle);
+  const ref = llmRef(READING_ANALYST.id, rec.id);
+  const known = kbHas(LLM, ref, dataSha);
+  const matched = item.findings.map((f) => f.id).join(", ");
+  const statSet = new Set(kbEntries(STAT, dataSha).map((e) => e.ref));
+  const overlap = item.findings.map((f) => f.id).filter((id) => statSet.has(id));
   // Restore-tolerant: a run stored by an older build may hold object-shaped actions.
   const actions = (rec.actions || []).map((a) =>
     a && typeof a === "object" ? String(a.text ?? a.headline ?? JSON.stringify(a)) : String(a));
@@ -85,6 +97,15 @@ function RecBody({ item, group, multi }) {
         <Note>{`**Analyst** \`reading\` · **id** \`${rec.id}\` · **confidence** ${rec.confidence}`}</Note>
         <Note>{rec.citations.length ? "**Cites** " + rec.citations.map((c) => `\`${c}\``).join(", ") : "**Cites** nothing."}</Note>
       </Expander>
+      {overlap.length && !known ? (
+        <Note>{`📚 The same insight is already in the report knowledge base as calculated ${overlap.length === 1 ? "finding" : "findings"} ${overlap.slice(0, 3).map((f) => "`" + f + "`").join(", ")} — adding this advice writes the model's reading beside it, not a second copy of the finding.`}</Note>
+      ) : overlap.length ? (
+        <Note>{`Both are curated for this data: ${overlap.slice(0, 3).map((f) => "`" + f + "`").join(", ")} contribute the numbers in their section; this advice contributes the model's commentary, labelled as such.`}</Note>
+      ) : null}
+      <KnowledgeToggle
+        kind={LLM} refId={ref} dataSha={dataSha} fingerprint={fingerprint}
+        subject={String(rec.subject || "")} headline={rec.headline || ""} matches={matched}
+      />
     </>
   );
 }
@@ -108,7 +129,7 @@ function RecCard({ group, store, multi }) {
       </div>
       {hasPlot ? <DetailChart detail={detail} color={sevColour(f)} />
         : hasRows ? <DetailTable detail={detail} /> : null}
-      <RecBody item={item} group={group} multi={multi} />
+      <RecBody item={item} group={group} multi={multi} store={store} />
     </div>
   );
 }

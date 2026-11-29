@@ -4,12 +4,14 @@
 // Presentation only: every number, word of headline and statistic comes from
 // core/stats-engine.js; this file decides order, wording shells and what folds away.
 //
-// Adaptations from Streamlit (documented): no records/knowledge-base layer here (nothing
-// is written to disk), so the "Recorded as run #N" line and the per-finding knowledge
-// toggle are absent; the plotly figures render through the port's SVG chart components.
+// Adaptations from Streamlit (documented): the "Recorded as run #N" line is absent
+// (nothing is written to disk); the per-finding knowledge toggle lives in the browser's
+// localStorage knowledge base (knowledge.js); the plotly figures render through the
+// port's SVG chart components.
 import React, { useMemo, useState } from "react";
 import { LineBand, MultiLine, BarAE } from "../charts.jsx";
-import { SegTabs, DataTable, Expander, Info, Warn, Note, MD, fmtInt } from "../common.jsx";
+import { SegTabs, DataTable, Expander, Info, Warn, Note, MD, fmtInt, KnowledgeToggle } from "../common.jsx";
+import { STAT, dataIdentity, has as kbHas, adviceForFinding } from "../knowledge.js";
 import { formatFindingsPack } from "../../core/stats-engine.js";
 
 export { formatFindingsPack };
@@ -577,12 +579,25 @@ export function FindingLine({ f, store }) {
 
 function FindingComment({ f, report, store }) {
   const warning = crossCheckWarning(f);
+  // Port of _render_comment's knowledge block: the report button on every finding,
+  // bound to the bundle's content hash, plus the backlink when curated advice cites
+  // this finding — the numbers half and the commentary half of one insight.
+  const { dataSha, fingerprint } = dataIdentity(store.bundle);
+  const advice = adviceForFinding(f.id, dataSha);
   return (
     <>
       <FindingLine f={f} store={store} />
       {warning ? <Warn>{warning}</Warn> : null}
       <SensitivityNote f={f} />
       <FindingDetail f={f} report={report} store={store} />
+      <KnowledgeToggle
+        kind={STAT} refId={f.id} dataSha={dataSha} fingerprint={fingerprint}
+        scope={String(store.measure || "")} factor={String(store.factor || "")}
+        subject={String(f.subject || f.measure || "")} headline={f.headline || ""}
+      />
+      {advice.length ? (
+        <Note>🤖 A model recommendation for this same insight is already in the report knowledge base — it will appear as labelled commentary beside these numbers, not as a second finding.</Note>
+      ) : null}
     </>
   );
 }

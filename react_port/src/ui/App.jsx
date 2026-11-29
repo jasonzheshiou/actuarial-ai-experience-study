@@ -129,6 +129,7 @@ export function App({ bundle }) {
   const store = pipeline
     ? {
         bundle, cfg, ...pipeline,
+        measure: state.measure, factor: state.factor,
         stats: statsOut && statsOut.key === statsKey ? statsOut.report : null,
         statsKey, statsMs: statsOut && statsOut.key === statsKey ? statsOut.ms : null,
         statsRestoredAt: statsOut && statsOut.key === statsKey ? statsOut.restoredAt || null : null,
