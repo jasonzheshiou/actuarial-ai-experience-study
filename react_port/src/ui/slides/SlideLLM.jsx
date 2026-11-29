@@ -87,7 +87,7 @@ function RecBody({ item, group, multi, store }) {
     <>
       <Note>{`The model's own wording — _${rec.headline}_`}</Note>
       {actions.map((a, i) => <div key={i} style={{ paddingLeft: "1.2rem" }}>• {a}</div>)}
-      {rec.rationale ? <Note><i>{rec.rationale}</i></Note> : null}
+      {rec.rationale ? <Note>{`_${rec.rationale}_`}</Note> : null}
       {multi ? <Note>{`Made by ${group.count} of ${group.total} samplings.`}</Note> : null}
       <Note>{evidenceNote(item)}</Note>
       {rec.unsourced.length ? (
