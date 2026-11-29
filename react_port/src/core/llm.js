@@ -12,7 +12,7 @@ export const LLM_DEFAULTS = {
   baseUrl: "http://192.168.1.59:8080/v1",
   model: "Qwen3.8-Flash-Next",
   apiKey: "",
-  temperature: 0.2,
+  temperature: 1.0,
   enabled: false,
   reasoningEffort: "xhigh",
   maxTokens: 65536,

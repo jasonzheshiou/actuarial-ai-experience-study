@@ -3,10 +3,14 @@
 // copy follows the Streamlit app.
 import React, { useEffect, useMemo, useState } from "react";
 import { SLIDES } from "./slides.jsx";
+import { EMBED, startHeightReporter } from "../core/embed.js";
 import { buildAll } from "../core/pipeline.js";
 import { runStatEngine } from "../core/stats-engine.js";
 import { MEASURES, ALL, FACTOR_NONE, FACTOR_OPTIONS, LABELS } from "./slices.js";
 import { StatusLine } from "./common.jsx";
+
+// The embedded (?embed=1) copy drops the model-driven slides: it ships no endpoint.
+const VIEWS = EMBED ? SLIDES.filter((s) => !s.hideInEmbed) : SLIDES;
 
 const DEFAULTS = {
   confidence_level: 0.95,
@@ -48,7 +52,7 @@ export function App({ bundle }) {
     studyStart: ymdStrTo(bundle.meta.study_start),
     studyEnd: ymdStrTo(bundle.meta.study_end),
   }));
-  const [slideId, setSlideId] = useState(SLIDES[0].id);
+  const [slideId, setSlideId] = useState(VIEWS[0].id);
   const set = (patch) => setState((s) => ({ ...s, ...patch }));
 
   // Sidebar visibility, like Streamlit's hide/show: a « tab on desktop, an overlay
@@ -59,6 +63,7 @@ export function App({ bundle }) {
     return !isPhone();
   });
   useEffect(() => { try { localStorage.setItem("eid.side", sideOpen ? "1" : "0"); } catch { /* ignore */ } }, [sideOpen]);
+  useEffect(() => startHeightReporter(), []);
 
   const cfg = {
     study_start: state.studyStart,
@@ -107,7 +112,7 @@ export function App({ bundle }) {
       }
     : null;
 
-  const active = SLIDES.find((s) => s.id === slideId) || SLIDES[0];
+  const active = VIEWS.find((s) => s.id === slideId) || VIEWS[0];
   const winY0 = Math.floor(state.studyStart / 10000);
   const winY1 = Math.floor(state.studyEnd / 10000);
   const inverted = state.studyStart > state.studyEnd;
@@ -152,7 +157,7 @@ export function App({ bundle }) {
         <div className="eid-field">
           <label>Go to</label>
           <nav className="eid-nav">
-            {SLIDES.map((s) => (
+            {VIEWS.map((s) => (
               <button key={s.id} className={s.id === slideId ? "on" : ""} onClick={() => { setSlideId(s.id); if (isPhone()) setSideOpen(false); }}>
                 <span className="dot" /> {s.label}
               </button>
