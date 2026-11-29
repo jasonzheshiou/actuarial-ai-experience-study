@@ -1,24 +1,40 @@
-// SlideReport.jsx — the Report Builder, written the way Streamlit writes it: only what
-// the reviewer added to the knowledge base becomes report content; nothing that was
-// merely calculated counts. The browser build writes the curated set deterministically
-// (the forced "exactly as filed" block Streamlit appends when a model section misses an
-// insight IS the browser build); Streamlit's four prompted model-written sections,
-// their prompts tab, HTML/zip exports stay in the Streamlit app (documented adaptation).
-import React, { useState } from "react";
-import { Info, Warn, Expander, MD } from "../common.jsx";
-import { STAT, LLM, dataIdentity, entries as kbEntries, remove } from "../knowledge.js";
+// SlideReport.jsx — the Report Builder, ported from slide_08_report_builder: two tabs
+// (Preview & build / Section prompts). Model-written sections sit inside a fixed
+// deterministic frame (reportkit.js); nothing enters the document that the reviewer
+// did not tick in, and a section's stored text is only reusable when it was written
+// from the current prompt under the current settings — hashes decide, never time.
+import React, { useEffect, useState } from "react";
+import { SegTabs, Info, Warn, Note, Expander, MD } from "../common.jsx";
+import { loadLLMSettings, llmReady, chat } from "../../core/llm.js";
+import { summaryPack, yearPack, findingsPack, SYSTEM_RULES } from "../llmpacks.js";
+import { measureLabel } from "../slices.js";
+import { STAT, LLM, dataIdentity, entries as kbEntries, remove as kbRemove } from "../knowledge.js";
+import {
+  catalog, saveSection, addSection, removeSection, toggleSection, loadDraft, draftState,
+  cfgSha, startSection, jobFor, useJobs, nextMissing, hm,
+  curatedBlock, CURATED_LABEL, buildPrompted,
+  loadGlobalInto, restoreBuiltins, globalCatalog, restoreGlobalBuiltins,
+} from "../reportkit.js";
 
-const icon = (kind) => (kind === "stat" ? "📊" : "🤖");
+const i0 = (v) => (v == null ? "n/a" : Math.round(Number(v)).toLocaleString("en-US"));
 const pad = (n) => String(n).padStart(2, "0");
 const stamp = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const fmtInt = (v) => (v == null ? "n/a" : Math.round(Number(v)).toLocaleString("en-US"));
 
-function kbPanel(selection, dataSha, setKbTick) {
+// The KB panel that sits at the top of the build tab (verbatim strings from _render).
+function kbPanel(selection, dataSha, bump) {
   const nStat = selection.stat.length;
   const nLLM = selection.llm.length;
   const snapshot = dataSha && !dataSha.startsWith("fp:") ? ` (data \`${dataSha.slice(0, 12)}\`)` : "";
+  if (!selection.entries.length) {
+    return (
+      <Warn>{`📚 **The report knowledge base is empty for this data.** The curated advice has nothing to say, because advice enters a report only once a reviewer adds it — use **📚 Add to report** on the Statistical Screen or the LLM Recommendations slide. Prompted sections are separate: they write from the calculated fact sheet for their prompt.`
+        + (dataSha ? `\n\n_Current data: \`${dataSha}\`._` : "")}</Warn>
+    );
+  }
   const rows = selection.entries.map((e) => (
     <div key={`${e.kind}|${e.ref}`} style={{ margin: ".5rem 0" }}>
-      <MD text={`${icon(e.kind)} **${e.subject || e.ref}** — ${e.headline || ""}`} />
+      <MD text={`${e.kind === STAT ? "📊" : "🤖"} **${e.subject || e.ref}** — ${e.headline || ""}`} />
       <div className="eid-dim" style={{ fontSize: ".84rem" }}>
         <MD text={
           `\`${e.ref}\` · added ${e.created}` +
@@ -33,138 +49,296 @@ function kbPanel(selection, dataSha, setKbTick) {
       <button
         className="eid-btn" style={{ marginTop: ".25rem", fontSize: ".84rem" }}
         title="Take this out of the report knowledge base; the report will no longer write it."
-        onClick={() => { remove(e.kind, e.ref, dataSha); setKbTick((t) => t + 1); }}
+        onClick={() => { kbRemove(e.kind, e.ref, dataSha); bump(); }}
       >Remove</button>
     </div>
   ));
-  if (!selection.entries.length) {
-    return (
-      <Warn>{`📚 **The report knowledge base is empty for this data.** The curated advice has nothing to say, because advice enters a report only once a reviewer adds it — use **📚 Add to report** on the Statistical Screen or the LLM Recommendations slide.`
-        + (dataSha ? `\n\n_Current data: \`${dataSha}\`._` : "")}</Warn>
-    );
-  }
   return (
     <>
-      <Info>{`📚 **Report knowledge base**${snapshot} — ${nStat} calculated finding${nStat === 1 ? "" : "s"} and ${nLLM} model recommendation${nLLM === 1 ? "" : "s"} curated by the reviewer. This curation is what the record shows the reviewer chose to stand behind.`}</Info>
+      <Info>{`📚 **Report knowledge base**${snapshot} — ${nStat} calculated finding${nStat === 1 ? "" : "s"} and ${nLLM} model recommendation${nLLM === 1 ? "" : "s"} curated by the reviewer. Prompted sections write from the calculated fact sheet; this curation is what the record shows the reviewer chose to stand behind.`}</Info>
       <Expander title="Knowledge base contents">{rows}</Expander>
     </>
   );
 }
 
-function buildDocument(store, selection, dataSha) {
-  const meta = store.bundle.meta || {};
-  const stats = store.stats;
-  const out = [];
-  const sections = [];
+function makeRunner(store, sha, thinking, setNote) {
+  return async (section) => {
+    const settings = loadLLMSettings();
+    if (!llmReady(settings)) throw new Error("no model configured — set one on the LLM Recommendations page");
+    if (!store.stats) throw new Error("the statistical screen has not been calculated for this view");
+    const scope = store.measure;
+    const lines = [...summaryPack(store, scope), ...yearPack(store, scope), ...findingsPack(store.stats, scope)];
+    const evidence = lines.join("\n");
+    const cb = curatedBlock(kbEntries(null, sha));
+    const user = `${section.prompt}\n\nFACT SHEET — the calculated figures for this view:\n${evidence}`
+      + (cb ? `\n\n${CURATED_LABEL}\n${cb}` : "");
+    const { text, raw } = await chat(settings, [
+      { role: "system", content: SYSTEM_RULES },
+      { role: "user", content: user },
+    ], { maxTokens: thinking === "fast" ? Math.min(settings.maxTokens || 65536, 16384) : undefined });
+    const body = String(text).trim();
+    const norm = evidence.replace(/,/g, "");
+    const nums = (body.match(/\d+(?:\.\d+)?/g) || []).filter((n, i, a) => a.indexOf(n) === i && n.length > 2);
+    const flagged = nums.filter((n) => !norm.includes(n));
+    const checked = flagged.length ? `flagged: ${flagged.slice(0, 6).join(", ")}` : "clean";
+    const tokens = raw && raw.usage ? (raw.usage.total_tokens || 0) : 0;
+    setNote({ key: section.section_id, text: `Section “${section.title}” written — ${tokens.toLocaleString("en-US")} tokens; figures ${checked}.` });
+    return { body, model: settings.model, tokens, checked };
+  };
+}
 
-  // 1 — scope + identity, the chassis lines the Streamlit build binds the document to.
-  const viewLine = `- **View**: ${store.measure || "All"} · ${store.factor || "No factor"} · window ${meta.study_start || "?"} to ${meta.study_end || "?"} · confidence ${store.cfg.confidence_level}`;
-  out.push("# Experience investigation — A/E review\n");
-  out.push("## Purpose and basis\n");
-  out.push(`- **Source and identity** — one closed bundle \`${meta.fingerprint || "unknown"}\`, its contents hashed \`${dataSha || "unhashed"}\`. The reviewer's knowledge base is bound to that same hash, so this document and the curation behind it describe the same bytes and nothing else.`);
-  out.push(viewLine + "\n");
-  sections.push("scope");
-
-  // 2 — curated calculated findings, in curation order (created, id), each with the
-  // figures the current calculated run holds for it when the run is present.
-  out.push("## Curated findings\n");
-  const run = (stats && stats.findings) || [];
-  const byId = new Map(run.map((f) => [f.id, f]));
-  const statEntries = selection.entries.filter((e) => e.kind === STAT);
-  if (!statEntries.length) {
-    out.push("_Nothing from this view has been added to the report knowledge base._\n");
-  } else {
-    for (const e of statEntries) {
-      const f = byId.get(e.ref);
-      const sev = f ? (f.finalSeverity || f.severity || "").toUpperCase() : "";
-      out.push(`- **[${sev}]** ${f ? f.headline : e.headline}`);
-      if (f && f.method) out.push(`  _Method: ${f.method}_`);
-      if (!f) out.push("  _Recorded against an earlier run of this view — rerun Calculate statistics to refresh the figures._");
-    }
-    out.push("");
-  }
-  sections.push("curated findings");
-
-  // 3 — the forced block, verbatim format: every curated entry exactly as filed.
-  out.push("## Recorded insights, added here exactly as filed\n");
-  if (!selection.entries.length) {
-    out.push("_Nothing has been added to the report knowledge base, so there is nothing to record here._\n");
-  } else {
-    for (const e of selection.entries) {
-      out.push(`- ${icon(e.kind)} **${e.subject || e.ref}** — ${e.headline || ""}  `);
-      out.push(`  _${e.kind} · ref \`${e.ref}\` · recorded ${String(e.created).slice(0, 10)}_`);
-    }
-    out.push("");
-  }
-  sections.push("recorded insights");
-
-  // footer — the same disclosure lines the Streamlit footer carries.
-  const banner = (stats && stats.banner) || {};
-  const counts = banner.counts;
-  const detectors = new Set(run.map((f) => f.detector).filter(Boolean)).size;
-  out.push("---\n");
-  out.push(`- **Bundle fingerprint**: \`${meta.fingerprint || "unknown"}\``);
-  out.push(viewLine.replace("- **View**: ", "- **View**: "));
-  if (counts) {
-    out.push(`- **Statistics**: ${((stats && stats.findings) || []).length} findings (${counts.material} material, ${counts.watch} watch) across ${detectors || "—"} deterministic detectors`);
-  }
-  out.push(`- **Report knowledge base**: this document is written only from the insights added to the knowledge base — ${selection.stat.length} calculated finding${selection.stat.length === 1 ? "" : "s"} and ${selection.llm.length} model recommendation${selection.llm.length === 1 ? "" : "s"}, curated by the reviewer${run.length ? ` from the ${run.length} findings this view calculated` : ""}.`);
-  if (dataSha) out.push(`- **Data snapshot**: the curation above belongs to these exact bytes (content \`${dataSha}\`) — change the data and the knowledge base starts fresh against the new one.`);
-  out.push("- **Model**: not used — this embedded build writes the curated set deterministically.");
-  out.push("- Deterministic findings were calculated by the dashboard's own statistical screen and reproduce under rerun.");
-  out.push(`- Generated ${stamp(new Date())}`);
-  return { text: out.join("\n") + "\n", sections: sections.length };
+function SectionRow({ store, dataSha, section, cfgValue, thinking, note, setNote }) {
+  const [, force] = useState(0);
+  const tick = () => force((n) => n + 1);
+  const draft = loadDraft(dataSha, section.section_id);
+  const job = jobFor(dataSha, section.section_id);
+  const state = draftState(section, draft, cfgValue);
+  const running = job && job.status === "running";
+  const [inc, setInc] = useState(section.included !== false);
+  useEffect(() => {
+    if (!running) return undefined;
+    const t = setInterval(tick, 1000);
+    return () => clearInterval(t);
+  }, [running]);
+  const generate = (cascade) => startSection(dataSha, section, {
+    cfgShaValue: cfgValue, thinking, cascade,
+    runner: makeRunner(store, dataSha, thinking, setNote),
+  });
+  let caption;
+  if (running) caption = `✍️ Writing “${section.title}”… ${hm(Date.now() - job.started)} so far. This page refreshes on its own; leaving it changes nothing.`;
+  else if (job && job.status === "error") caption = `Section “${section.title}” failed: ${job.error}`;
+  else if (state === "current") caption = `✅ written ${draft.created} · ${draft.diag.model} · ${fmtInt(draft.diag.tokens)} tokens · figures ${draft.diag.checked}`;
+  else if (state === "stale") caption = "⚠️ a draft exists, but the prompt or the analysis settings changed since it was written — regenerate before building";
+  else caption = "· not generated yet";
+  return (
+    <div className="eid-box" style={{ margin: ".55rem 0", padding: ".5rem .7rem" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: ".6rem", flexWrap: "wrap" }}>
+        <label style={{ display: "flex", alignItems: "center", gap: ".4rem", margin: 0 }}
+          title="Include this section in the built document.">
+          <input type="checkbox" checked={inc} style={{ width: "auto" }}
+            onChange={(e) => { toggleSection(dataSha, section.section_id, e.target.checked); setInc(e.target.checked); }} />
+          <b>{section.title}</b>
+        </label>
+        <span className="eid-dim" style={{ fontSize: ".82rem" }}>{caption}</span>
+        <span style={{ marginLeft: "auto", display: "flex", gap: ".45rem" }}>
+          <button className="eid-btn" style={{ fontSize: ".84rem" }} disabled={running}
+            title="Ask the model to write this section from its prompt, against the facts the statistical screen calculated for it. One section at a time — the endpoint answers serially."
+            onClick={() => generate(false)}
+          >{running ? "Generating…" : state === "current" ? "Redo" : "Generate"}</button>
+        </span>
+      </div>
+      {draft && !running ? (
+        <Expander title="Section text">
+          <pre className="eid-pre" style={{ maxHeight: "26rem", overflow: "auto" }}>{draft.body}</pre>
+        </Expander>
+      ) : null}
+      {note.key === section.section_id && note.text ? <Note>{note.text}</Note> : null}
+    </div>
+  );
 }
 
 export function SlideReport({ store, state }) {
   const { dataSha } = dataIdentity(store.bundle);
-  const [text, setText] = useState("");
-  const [builtAt, setBuiltAt] = useState(null);
-  const [kbTick, setKbTick] = useState(0);
-  void kbTick; // knowledge edits re-render this panel through the tick
+  const [tab, setTab] = useState(0);
+  const [, setKbTick] = useState(0);
+  const bump = () => setKbTick((t) => t + 1);
+  const [thinking, setThinking] = useState(() => localStorage.getItem("eid.reportdepth") || "full");
+  const [built, setBuilt] = useState(null);
+  const [err, setErr] = useState("");
+  const [note, setNote] = useState({});
+  const [addTitle, setAddTitle] = useState("");
+  const [addPrompt, setAddPrompt] = useState("");
+  const [editing, setEditing] = useState(null);
+  useJobs();
 
-  const list = kbEntries(null, dataSha);
+  const kbList = kbEntries(null, dataSha);
   const selection = {
-    stat: list.filter((e) => e.kind === STAT).map((e) => e.ref),
-    llm: list.filter((e) => e.kind === LLM).map((e) => e.ref),
-    entries: list,
+    stat: kbList.filter((e) => e.kind === STAT).map((e) => e.ref),
+    llm: kbList.filter((e) => e.kind === LLM).map((e) => e.ref),
+    entries: kbList,
   };
+  const meta = store.bundle.meta || {};
+  const view = {
+    measure: measureLabel(store.measure) || store.measure,
+    factor: store.factor || "No factor",
+    window: `${meta.study_start} to ${meta.study_end}`,
+    confidence: `${Math.round((store.cfg.confidence_level || 0.95) * 100)}%`,
+    numerator_basis: store.cfg.numerator_basis,
+    rate_scale: `per ${i0(store.cfg.scale_factor)}`,
+  };
+  const cfgValue = cfgSha(view);
+  const sections = catalog(dataSha);
+  const facts = [...summaryPack(store, store.measure), ...yearPack(store, store.measure), ...(store.stats ? findingsPack(store.stats, store.measure) : [])]
+    .join("\n").split("\n").length;
+  const settings = loadLLMSettings();
 
   const build = () => {
-    const doc = buildDocument(store, selection, dataSha);
-    setText(doc.text);
-    setBuiltAt(new Date());
+    setErr("");
+    const included = sections.filter((s) => s.included !== false);
+    if (!included.length) { setErr("Tick at least one section to include first."); return; }
+    const bad = included.filter((s) => draftState(s, loadDraft(dataSha, s.section_id), cfgValue) !== "current");
+    if (bad.length) {
+      setErr(`Not built — these included sections have no current text: ${bad.map((s) => `“${s.title}”`).join(", ")}. Press **Generate** (or *Generate the missing ones*) and build again once each shows ✅. Building with gaps would publish a document that silently leaves questions unanswered.`);
+      return;
+    }
+    const entries = included.map((s) => {
+      const d = loadDraft(dataSha, s.section_id);
+      return {
+        id: s.section_id, title: s.title, body: d.body,
+        provenance: `Written by \`${d.diag.model}\` on ${d.created} from the section prompt; evidence: the view's aggregate fact sheet (${facts} lines); figures ${d.diag.checked}; answer complete: yes`,
+      };
+    });
+    const promptsUsed = included.map((s) => ({ title: s.title, prompt: s.prompt }));
+    const ctx = {
+      view: { ...view, fingerprint: meta.fingerprint },
+      stats: store.stats,
+      knowledge: selection,
+      dataSha,
+      facts,
+      modelNote: settings.model,
+      threshold: store.cfg.full_credibility_threshold ?? 1082.41,
+      generated: stamp(new Date()),
+    };
+    const text = buildPrompted(ctx, entries, promptsUsed, selection.entries);
+    setBuilt({ text, at: new Date(), n: entries.length });
   };
+
   const download = () => {
-    const name = `experience_report_${String(store.bundle.meta.fingerprint || "view").slice(0, 16)}`;
-    const url = URL.createObjectURL(new Blob([text], { type: "text/markdown" }));
+    const name = `experience_report_${String(meta.fingerprint || "view").slice(0, 16)}`;
+    const url = URL.createObjectURL(new Blob([built.text], { type: "text/markdown" }));
     const a = document.createElement("a");
-    a.href = url; a.download = name + ".md"; a.click();
+    a.href = url; a.download = `${name}.md`; a.click();
     URL.revokeObjectURL(url);
   };
 
-  const nothingCurated = !selection.entries.length;
+  const addNew = (title, prompt, clear) => {
+    if (!title.trim() && !prompt.trim()) return;
+    addSection(dataSha, title, prompt);
+    clear();
+    setNote({ text: `Section “${title.trim() || "New section"}” added to this bundle` });
+  };
+
+  const runMissing = () => {
+    const nxt = nextMissing(dataSha, cfgValue);
+    if (!nxt) { setNote({ text: "Every included section already has current text." }); return; }
+    startSection(dataSha, nxt, {
+      cfgShaValue: cfgValue, thinking, cascade: true,
+      runner: makeRunner(store, dataSha, thinking, setNote),
+    });
+  };
+
   return (
     <>
       <h2 className="slide-h">Report Builder</h2>
       <hr className="hair" />
-      <Info>One document, assembled from what the reviewer curated. The statistics are recomputed as part of every build, so what downloads is exactly what this view says right now — including the method appendix and bundle fingerprint a reviewer needs to check it.</Info>
-      {kbPanel(selection, dataSha, setKbTick)}
-      <div style={{ display: "flex", gap: ".7rem", margin: "1rem 0" }}>
-        <button className="eid-btn primary" onClick={build} disabled={nothingCurated}>Build report</button>
-        {text && <button className="eid-btn" onClick={download}>Download Markdown</button>}
-      </div>
-      {nothingCurated ? (
-        <Info>Nothing to build yet — the Report Builder writes only what has been added to the knowledge base. Add insights on the Statistical Screen or the LLM Recommendations page first.</Info>
-      ) : text ? (
+      <Info>One document, assembled from independently removable sections. The statistics are recomputed as part of every build, so what downloads is exactly what this view says right now — including the method appendix and bundle fingerprint a reviewer needs to check it.</Info>
+      <SegTabs options={["Preview & build", "Section prompts"]} index={tab} set={setTab} />
+
+      {tab === 0 ? (
         <>
-          <div className="eid-dim" style={{ fontSize: ".85rem", margin: ".3rem 0" }}>
-            {`${text.length.toLocaleString("en-US")} characters · ${builtAt ? "generated " + stamp(builtAt) + " for " + (store.measure || "All") + " / " + (store.factor || "No factor") : ""}`}
+          {kbPanel(selection, dataSha, bump)}
+          <div style={{ margin: ".8rem 0 .2rem 0" }}>
+            <label style={{ fontSize: ".85rem" }}
+              title="How the model writes each section, same as Ask the Data: full reasoning is markedly better on judgement sections and takes minutes; fast answers in seconds. Applies to sections generated while it is set.">
+              Reasoning depth for section generation&nbsp;
+              <select className="eid-input" style={{ marginLeft: ".3rem", width: "auto" }} value={thinking}
+                onChange={(e) => { setThinking(e.target.value); localStorage.setItem("eid.reportdepth", e.target.value); }}>
+                <option value="fast">fast — no thinking tokens</option>
+                <option value="full">full reasoning</option>
+              </select>
+            </label>
           </div>
-          <pre className="eid-pre" style={{ maxHeight: "60vh", overflow: "auto" }}>{text}</pre>
+          <MD text={"**Sections in this report** — tick the ones to include; press **Generate** to have the model write one from its prompt (the prompt tab edits what each says). Generation is safe to leave: finishing sections land in the record even if you navigate away."} />
+          {!llmReady(settings) ? <Warn>The model is not configured — set an endpoint on the LLM Recommendations page before writing sections.</Warn> : null}
+          {sections.map((s) => (
+            <SectionRow key={s.section_id} store={store} dataSha={dataSha} section={s}
+              cfgValue={cfgValue} thinking={thinking} note={note} setNote={setNote} />
+          ))}
+          <div style={{ margin: ".7rem 0" }}>
+            <button className="eid-btn"
+              title="Starts the first missing section now, and the chain starts the next when each finishes — it runs in this page, so navigating elsewhere in the app lets it finish; closing the tab stops it. Sections already written from the current prompt are left alone."
+              onClick={runMissing}
+            >Generate the missing ones (one at a time)</button>
+          </div>
+          <Expander title="Add a section">
+            <label>New section title
+              <input className="eid-input" placeholder="e.g. Reinsurance impact" value={addTitle} onChange={(e) => setAddTitle(e.target.value)} />
+            </label>
+            <label style={{ marginTop: ".5rem", display: "block" }}>What the model should write
+              <textarea className="eid-input" rows={4} placeholder="Describe the section — the words decide which calculated facts the model sees." value={addPrompt} onChange={(e) => setAddPrompt(e.target.value)} />
+            </label>
+            <button className="eid-btn" style={{ marginTop: ".5rem" }}
+              onClick={() => addNew(addTitle, addPrompt, () => { setAddTitle(""); setAddPrompt(""); })}>Add section</button>
+          </Expander>
+          <div style={{ display: "flex", gap: ".7rem", margin: "1rem 0" }}>
+            <button className="eid-btn primary" onClick={build}>Build report</button>
+            {built ? <button className="eid-btn" onClick={download}>Download Markdown</button> : null}
+          </div>
+          {err ? <Warn>{err}</Warn> : null}
+          {note.text && !note.key ? <Note>{note.text}</Note> : null}
+          {built ? (
+            <>
+              <div className="eid-dim" style={{ fontSize: ".85rem", margin: ".3rem 0" }}>
+                {`${built.text.length.toLocaleString("en-US")} characters · ${built.n} sections · generated ${stamp(built.at)} for ${view.measure} / ${view.factor}`}
+              </div>
+              <pre className="eid-pre" style={{ maxHeight: "60vh", overflow: "auto" }}>{built.text}</pre>
+            </>
+          ) : (
+            <Info>Nothing built yet — generate the sections you ticked, then press Build report.</Info>
+          )}
         </>
       ) : (
-        <Info>Nothing built yet — press Build report.</Info>
+        <>
+          <MD text={`Each section's prompt is the instruction the model is given, and its words also decide *which calculated facts the model is shown* — the same per-question retrieval Ask the Data uses. Prompts for this bundle (data \`${dataSha ? dataSha.slice(0, 12) : "—"}\`) live in the record and survive restarts; the global defaults below are what a new bundle starts life with.`} />
+          {sections.map((s) => (
+            <div key={s.section_id} className="eid-box" style={{ margin: ".5rem 0", padding: ".5rem .7rem" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: ".6rem" }}>
+                <b>{s.title || "Untitled section"}</b>
+                {s.included === false ? <span className="eid-dim" style={{ fontSize: ".82rem" }}><MD text="_not ticked into the report_" /></span> : null}
+                <span style={{ marginLeft: "auto", display: "flex", gap: ".45rem" }}>
+                  <button className="eid-btn" style={{ fontSize: ".84rem" }} onClick={() => setEditing({ ...s })}>Edit</button>
+                  <button className="eid-btn" style={{ fontSize: ".84rem" }}
+                    onClick={() => { removeSection(dataSha, s.section_id); setNote({ text: `“${s.title}” removed` }); }}>Delete</button>
+                </span>
+              </div>
+              {editing && editing.section_id === s.section_id ? (
+                <div style={{ marginTop: ".5rem" }}>
+                  <label style={{ display: "block" }}>Title
+                    <input className="eid-input" value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} />
+                  </label>
+                  <label style={{ marginTop: ".5rem", display: "block" }}>Prompt — what the model should write for this section
+                    <textarea className="eid-input" rows={7} value={editing.prompt} onChange={(e) => setEditing({ ...editing, prompt: e.target.value })} />
+                  </label>
+                  <div style={{ display: "flex", gap: ".45rem", marginTop: ".5rem" }}>
+                    <button className="eid-btn"
+                      onClick={() => { saveSection(dataSha, editing.section_id, { title: editing.title, prompt: editing.prompt }); setNote({ text: `“${editing.title}” saved` }); setEditing(null); }}>Save</button>
+                    <button className="eid-btn" onClick={() => setEditing(null)}>Cancel</button>
+                  </div>
+                </div>
+              ) : (
+                <div className="eid-dim" style={{ fontSize: ".85rem", marginTop: ".3rem", whiteSpace: "pre-wrap" }}>{s.prompt}</div>
+              )}
+            </div>
+          ))}
+          <div style={{ margin: ".7rem 0", display: "flex", gap: ".6rem", flexWrap: "wrap" }}>
+            <button className="eid-btn" onClick={() => setNote({ text: `Global defaults loaded — ${loadGlobalInto(dataSha)}` })}>Load global defaults over this bundle</button>
+            <button className="eid-btn" onClick={() => setNote({ text: `Built-in sections restored — ${restoreBuiltins(dataSha)}` })}>Restore built-in defaults</button>
+          </div>
+          <Expander title="Add a section">
+            <input className="eid-input" placeholder="A section the report should have" value={addTitle} onChange={(e) => setAddTitle(e.target.value)} />
+            <textarea className="eid-input" rows={4} style={{ marginTop: ".5rem" }} placeholder="What the model should write, and which measures or figures it concerns" value={addPrompt} onChange={(e) => setAddPrompt(e.target.value)} />
+            <button className="eid-btn" style={{ marginTop: ".5rem" }}
+              onClick={() => addNew(addTitle, addPrompt, () => { setAddTitle(""); setAddPrompt(""); })}>Add section</button>
+          </Expander>
+          <h3>Global defaults</h3>
+          {globalCatalog().map((g) => (
+            <div key={g.section_id} className="eid-dim" style={{ fontSize: ".85rem", margin: ".25rem 0" }}>
+              {g.included === false ? "○ " : "● "}<b>{g.title}</b>
+            </div>
+          ))}
+          <button className="eid-btn" style={{ marginTop: ".5rem" }}
+            onClick={() => { restoreGlobalBuiltins(); setNote({ text: "Global defaults restored to the built-ins" }); }}>Restore global defaults to built-ins</button>
+        </>
       )}
     </>
   );
