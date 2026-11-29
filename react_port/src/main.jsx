@@ -2,6 +2,7 @@
 import { createRoot } from "react-dom/client";
 import React, { useEffect, useState } from "react";
 import { decodeEmbedded } from "./core/data.js";
+import { hydrateFromServer } from "./ui/sync.js";
 import { App } from "./ui/App.jsx";
 
 function Boot() {
@@ -9,7 +10,12 @@ function Boot() {
   useEffect(() => {
     (async () => {
       try {
-        const bundle = await decodeEmbedded(window.__EID_DATA__ || "");
+        // Adopt any previously run results (statistics, recommendations, knowledge
+        // base, drafts) the server is holding before the first render reads storage.
+        const [bundle] = await Promise.all([
+          decodeEmbedded(window.__EID_DATA__ || ""),
+          hydrateFromServer(),
+        ]);
         setState({ phase: "ready", bundle });
       } catch (e) {
         setState({ phase: "error", error: String(e && e.stack || e) });
