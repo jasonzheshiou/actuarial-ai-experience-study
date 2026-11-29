@@ -36,10 +36,13 @@ if (existsSync(dataPath)) {
 }
 
 const template = readFileSync(path.join(here, "template.html"), "utf8");
+// Function replacers, not strings: a minified bundle can contain "$&" or "$'"
+// (esbuild happily names a variable "$"), and a string replacement would expand
+// those as the matched placeholder, shredding the JS from the inside.
 const html = template
-  .replaceAll("/*__CSS__*/", css)
-  .replaceAll("__DATA_B64__", dataB64)
-  .replace("/*__JS__*/", js);
+  .replaceAll("/*__CSS__*/", () => css)
+  .replaceAll("__DATA_B64__", () => dataB64)
+  .replace("/*__JS__*/", () => js);
 
 mkdirSync(path.join(here, "dist"), { recursive: true });
 const out = path.join(here, "dist/experience-investigation.html");

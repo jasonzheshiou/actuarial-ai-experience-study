@@ -108,7 +108,8 @@ const g4g = (v) => (v == null ? "—" : String(Number(Number(v).toPrecision(4)))
 const pct0 = (v) => `${(v * 100).toFixed(0)}%`;
 const signedClaims = (v) => `${v > 0 ? "+" : ""}${Math.round(v).toLocaleString("en-AU")}`;
 
-const sevOf = (f) => f.finalSeverity || f.severity;
+export const sevOf = (f) => f.finalSeverity || f.severity;
+export const sevColour = (f) => _RULE_COLOUR[sevOf(f)] || "#b0b7bd";
 
 function oneLine(size) {
   if (!size) return "";
@@ -211,7 +212,7 @@ function _yearsOf(f, store) {
   return (_studyWindow(store) || "whole window").replace(" → ", " to ");
 }
 
-function _plain(f, store) {
+export function _plain(f, store) {
   const [measure, cut] = _lineAndCut(f);
   const cutText = String(cut).toLowerCase() === "overall" ? "overall" : String(cut);
   return `**${measure}** ${cutText} ${_phrase(f)} ${_yearsOf(f, store)}`.trim();
@@ -297,7 +298,7 @@ function _graphBlocks(findings) {
 }
 
 // ---------------------------------------------------------------- evidence charts
-function DetailChart({ detail, color }) {
+export function DetailChart({ detail, color }) {
   const spec = detail && detail.plot;
   if (!spec || !Object.keys(spec).length || !detail.rows || !detail.rows.length) return null;
   const kind = String(spec.kind || "");
@@ -334,7 +335,7 @@ function DetailChart({ detail, color }) {
   return null;
 }
 
-function DetailTable({ detail }) {
+export function DetailTable({ detail }) {
   if (!detail || !detail.rows || !detail.rows.length) {
     return detail && detail.note ? <Note>{detail.note}</Note> : null;
   }
@@ -564,7 +565,7 @@ function SensitivityNote({ f }) {
   return <Warn>{`Deleting ${flips.join(", ")} changes this verdict.${extra} The verdict does not rest on one year — but it is one year away from resting on it.`}</Warn>;
 }
 
-function FindingLine({ f, store }) {
+export function FindingLine({ f, store }) {
   return (
     <div style={{ borderLeft: `4px solid ${_RULE_COLOUR[sevOf(f)] || "#b0b7bd"}`, paddingLeft: ".7rem", margin: ".6rem 0 .2rem 0", fontSize: "1.02rem" }}>
       <MD text={_plain(f, store)} />
@@ -628,18 +629,19 @@ function FindingCard({ card, report, store }) {
   );
 }
 
-function CleanTests({ quiet }) {
+function CleanTests({ quiet, store }) {
   if (!quiet.length) return null;
   const rows = quiet.map((f) => {
     const [line, cut] = _lineAndCut(f);
-    return { Line: line, Cut: cut, Question: _INSIGHT[f.detector] || f.detector.replace("_", " "), Tests: Math.max(1, f.tests_run || 1) };
+    return { Line: line, Cut: cut, Question: _INSIGHT[f.detector] || f.detector.replace("_", " "), Period: _period(f, store) || "—", Tests: Math.max(1, f.tests_run || 1) };
   });
   return (
     <Expander title={`Tests that came back clean (${quiet.length})`}>
       <Note>These ran properly and found nothing beyond noise. They are listed so that an empty page above is not mistaken for an untested one.</Note>
       <DataTable rows={rows} cols={[
         { key: "Line", label: "Line", num: false }, { key: "Cut", label: "Cut", num: false },
-        { key: "Question", label: "Question", num: false }, { key: "Tests", label: "Tests" },
+        { key: "Question", label: "Question", num: false }, { key: "Period", label: "Period", num: false },
+        { key: "Tests", label: "Tests" },
       ]} />
     </Expander>
   );
@@ -696,7 +698,7 @@ function FindingsTab({ report, store, scope }) {
               : `All ${report.findings.length} findings, worst and biggest first.`}</Note>
           ) : null}
           {cards.map((c, i) => <FindingCard key={i} card={c} report={report} store={store} />)}
-          {scope !== "material" ? <CleanTests quiet={visible.filter((f) => f.found === false)} /> : null}
+          {scope !== "material" ? <CleanTests quiet={visible.filter((f) => f.found === false)} store={store} /> : null}
         </>
       )}
     </>

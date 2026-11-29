@@ -34,7 +34,7 @@ export function MD({ text }) {
   }
   return <div className="eid-md">{out}</div>;
 }
-function inline(text) {
+export function inline(text) {
   return String(text).split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((tok, i) => {
     if (tok.startsWith("**") && tok.endsWith("**")) return <b key={i}>{tok.slice(2, -2)}</b>;
     if (tok.startsWith("`") && tok.endsWith("`")) return <code key={i} className="mono">{tok.slice(1, -1)}</code>;
