@@ -225,9 +225,21 @@ export function SlideLLM({ store, state }) {
     }
     const elapsed = (Date.now() - startedAt.current) / 1000;
     const answered = out.filter((r) => r.ok).length;
-    const m = { at: Date.now(), seconds: elapsed, samplings, answered, signature };
-    setRuns(out); setMeta(m);
-    saveJSON(RECS_KEY, { runs: out, meta: m });
+    // Generations append: a press adds its samplings to the set already on screen,
+    // so ten presses of one sampling show "Made by N of 10 samplings." together.
+    // A view change (different signature) starts a fresh set instead of mixing views.
+    const prev = loadJSON(RECS_KEY, null);
+    const carry = prev && prev.meta && prev.meta.signature === signature && Array.isArray(prev.runs) ? prev.runs : [];
+    const all = carry.concat(out).slice(-50);
+    const m = {
+      at: Date.now(),
+      seconds: elapsed + (carry.length && prev.meta ? prev.meta.seconds || 0 : 0),
+      samplings: all.length,
+      answered: all.filter((r) => r.ok).length,
+      signature,
+    };
+    setRuns(all); setMeta(m);
+    saveJSON(RECS_KEY, { runs: all, meta: m });
     if (!answered) setError("No sampling answered cleanly — the raw replies are on the transparency tab.");
     setBusy(false); setProgress(null);
   };
