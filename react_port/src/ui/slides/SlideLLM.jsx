@@ -15,11 +15,12 @@ import { LLMSettings } from "../LLMSettings.jsx";
 import { DetailChart, DetailTable, sevColour, _plain, FindingLine } from "./SlideStats.jsx";
 import {
   READING_ANALYST, systemPrompt, userPrompt, extractJson, asRecommendation,
-  checkRecommendations, assembleItems, consensusGroups, hm,
+  checkRecommendations, assembleItems, consensusGroups, hm, wilson,
 } from "../recengine.js";
 
 const TABS = ["Recommendations", "Prompt and raw response"];
 const RECS_KEY = "eid.recs";
+const SHARE_KEY = "eid.share"; // "Show advice from" threshold, persisted across visits
 const CALLS_KEY = "eid.llmcalls";
 
 const PRIORITY_COLOUR = { 1: "#c0392b", 2: "#e5a50a", 3: "#b0b7bd" };
@@ -67,7 +68,7 @@ function evidenceNote(item) {
   return "🆕 **New** — nothing cited: the model's own reading beyond what the statistical screen established.";
 }
 
-function RecBody({ item, group, multi, store }) {
+function RecBody({ item, group, store }) {
   const rec = item.rec;
   // Port of _render_cards' knowledge block: the same report button the statistical
   // screen puts on its cards, and the same-insight cross-talk captions — advice is
@@ -88,7 +89,7 @@ function RecBody({ item, group, multi, store }) {
       <Note>{`The model's own wording — _${rec.headline}_`}</Note>
       {actions.map((a, i) => <div key={i} style={{ paddingLeft: "1.2rem" }}>• {a}</div>)}
       {rec.rationale ? <Note>{`_${rec.rationale}_`}</Note> : null}
-      {multi ? <Note>{`Made by ${group.count} of ${group.total} samplings.`}</Note> : null}
+      {group.total > 0 ? <Note>{`Made by ${group.count} of ${group.total} samplings · ${Math.round((group.count / group.total) * 100)}% · 95% range ${Math.round(wilson(group.count, group.total)[1] * 100)}–${Math.round(wilson(group.count, group.total)[2] * 100)}%.`}</Note> : null}
       <Note>{evidenceNote(item)}</Note>
       {rec.unsourced.length ? (
         <Warn>{`⚠️ Figure(s) not present in the fact sheet given to the model: ${rec.unsourced.map((v) => "`" + v + "`").join(", ")}. Treat this item as unverified — do not copy it into a report.`}</Warn>
@@ -110,7 +111,7 @@ function RecBody({ item, group, multi, store }) {
   );
 }
 
-function RecCard({ group, store, multi }) {
+function RecCard({ group, store }) {
   const item = group.item;
   const rec = item.rec;
   const colour = PRIORITY_COLOUR[rec.priority] || "#b0b7bd";
@@ -129,7 +130,7 @@ function RecCard({ group, store, multi }) {
       </div>
       {hasPlot ? <DetailChart detail={detail} color={sevColour(f)} />
         : hasRows ? <DetailTable detail={detail} /> : null}
-      <RecBody item={item} group={group} multi={multi} store={store} />
+      <RecBody item={item} group={group} store={store} />
     </div>
   );
 }
@@ -142,6 +143,8 @@ export function SlideLLM({ store, state }) {
   const [error, setError] = useState("");
   const [progress, setProgress] = useState(null);
   const [samplings, setSamplings] = useState(1);
+  const [share, setShareState] = useState(() => { const v = Number(loadJSON(SHARE_KEY, 50)); return v >= 5 && v <= 100 ? v : 50; });
+  const setShare = (v) => { setShareState(v); saveJSON(SHARE_KEY, v); };
   const saved = useMemo(() => loadJSON(RECS_KEY, null), []);
   const [runs, setRuns] = useState(saved?.runs || []);
   const [meta, setMeta] = useState(saved?.meta || null);
@@ -246,7 +249,34 @@ export function SlideLLM({ store, state }) {
 
   const perSampling = runs.filter((r) => r.ok && r.recommendations).map((r) => assembleItems(r.recommendations, store.stats));
   const groups = perSampling.length ? consensusGroups(perSampling) : [];
-  const multi = perSampling.length > 1;
+  // Threshold port of _render.py's "Show advice from": a point is listed when at
+  // least share% of the samplings made it; falling below hides nothing, it only
+  // moves the point to Everything recorded. Streamlit exempts instruction-kind
+  // claims from the threshold; this analyst emits advice only, so nothing is exempt.
+  const scored = groups.map((g) => ({ g, pct: g.total ? (g.count / g.total) * 100 : 0 }));
+  const listed = scored.filter((s) => s.pct >= share);
+  const hidden = scored.filter((s) => s.pct < share);
+  const pts = scored.map((s) => Math.round(s.pct)).sort((a, b) => b - a);
+  let sliderMsg = "";
+  if (pts.length) {
+    // A slider that changes nothing looks broken — the caption speaks in the
+    // record's own numbers about where the next move would bite (port of _render.py).
+    const listedP = pts.filter((p) => p >= share);
+    const hidP = pts.filter((p) => p < share);
+    sliderMsg = `🎚️ At ${share}% this view lists **${listedP.length} of ${pts.length}** recorded points`;
+    if (listedP.length) {
+      const nxt = Math.min(...listedP);
+      sliderMsg += ` — shares ${nxt}% to ${Math.max(...listedP)}%`;
+      if (nxt + 5 <= 100) sliderMsg += `; raising to ${nxt + 5}% would move the ${nxt}% point(s) to Everything recorded`;
+    }
+    if (hidP.length) {
+      const nearest = hidP[0];
+      const reach = Math.floor(nearest / 5) * 5;
+      sliderMsg += reach >= 5
+        ? `. The nearest hidden point sits at ${nearest}% — lower the slider to ${reach}% to list it`
+        : `. The nearest hidden point sits at ${nearest}%, below this slider's reach`;
+    }
+  }
   const elapsedNow = busy && startedAt.current ? Math.round((Date.now() - startedAt.current) / 1000) : 0;
 
   return (
@@ -285,6 +315,11 @@ export function SlideLLM({ store, state }) {
                 style={{ marginLeft: ".4rem", verticalAlign: "middle" }}
                 onChange={(e) => setSamplings(Number(e.target.value))} />
             </label>
+            <label style={{ fontSize: ".85rem" }} title="The share of samplings a point needs before it is listed as advice. Half is the default because half is what a reader reads as a majority. It is a presentation choice; nothing is deleted by falling below it. The 95% range printed beside every count says how much that small sample can actually support — no second threshold needed.">Show advice from {share}%
+              <input type="range" min="5" max="100" step="5" value={share} disabled={busy}
+                style={{ marginLeft: ".4rem", verticalAlign: "middle" }}
+                onChange={(e) => setShare(Number(e.target.value))} />
+            </label>
           </div>
           <Note>{costLine()}</Note>
           {busy ? <Info>{`Generating — sampling ${progress ? progress.i : 1} of ${samplings} (${elapsedNow} s). The call runs from this tab; the result is stored when it lands.`}</Info> : null}
@@ -296,7 +331,22 @@ export function SlideLLM({ store, state }) {
           {runs.map((r, i) => r.ok ? null : (
             <Warn key={i}>{`Sampling ${i + 1} failed — ${r.error || "no answer"}${r.rawText ? " The raw reply is on the transparency tab." : ""}`}</Warn>
           ))}
-          {groups.map((g, i) => <RecCard key={i} group={g} store={store} multi={multi} />)}
+          {perSampling.length ? (
+            <Note>{`**${perSampling.length}** comparable sampling(s) for this view · a point is listed when **at least ${share}%** of the samplings made it`}</Note>
+          ) : null}
+          {sliderMsg ? <Note>{sliderMsg}</Note> : null}
+          {perSampling.length && !listed.length ? (
+            <Warn>{`No point reached ${share}% of ${perSampling.length} samplings. That is not an empty result: the model disagreed with itself, which is the strongest signal here that this view needs a person rather than a sentence. Highest support was ${scored.reduce((m, s) => Math.max(m, s.g.count), 0)} of ${perSampling.length}.`}</Warn>
+          ) : null}
+          {listed.map(({ g }, i) => <RecCard key={`${g.key}-${i}`} group={g} store={store} />)}
+          {hidden.length ? (
+            <>
+              <Note>{`${hidden.length} point(s) raised by fewer than ${share}% of the samplings are not shown here — Everything recorded below.`}</Note>
+              <Expander title={`Everything recorded (${scored.length})`}>
+                {hidden.map(({ g }, i) => <RecCard key={`${g.key}-h-${i}`} group={g} store={store} />)}
+              </Expander>
+            </>
+          ) : null}
           {!groups.length && !busy && !runs.length && llmReady(settings) ? (
             <Info>Nothing generated yet — press **Generate recommendations** to ask the model for this view's advice.</Info>
           ) : null}

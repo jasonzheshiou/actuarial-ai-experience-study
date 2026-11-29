@@ -230,6 +230,20 @@ export function sortItems(items) {
 }
 
 /**
+ * Wilson score interval — port of _consensus.py's wilson() at 95%:
+ * (point, lower, upper) for a proportion, so "4 of 7" carries its honest width.
+ */
+export function wilson(hits, total) {
+  if (total <= 0) return [0, 0, 0];
+  const z = 1.96;
+  const p = hits / total;
+  const denom = 1 + (z * z) / total;
+  const centre = (p + (z * z) / (2 * total)) / denom;
+  const margin = (z * Math.sqrt((p * (1 - p)) / total + (z * z) / (4 * total * total))) / denom;
+  return [p, Math.max(0, centre - margin), Math.min(1, centre + margin)];
+}
+
+/**
  * Consensus across samplings — adapted from _consensus.py's concept matching to a
  * citation/identity key: same finding ids (or same leading headline words when
  * nothing resolved) means the same point. With one sampling every claim is "1 of 1".
