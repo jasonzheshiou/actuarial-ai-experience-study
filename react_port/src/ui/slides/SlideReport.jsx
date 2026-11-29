@@ -17,6 +17,7 @@ import {
 } from "../reportkit.js";
 
 const i0 = (v) => (v == null ? "n/a" : Math.round(Number(v)).toLocaleString("en-US"));
+const ymd = (v) => (v ? `${Math.floor(v / 10000)}-${String(Math.floor(v / 100) % 100).padStart(2, "0")}-${String(v % 100).padStart(2, "0")}` : "");
 const pad = (n) => String(n).padStart(2, "0");
 const stamp = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 const fmtInt = (v) => (v == null ? "n/a" : Math.round(Number(v)).toLocaleString("en-US"));
@@ -161,7 +162,7 @@ export function SlideReport({ store, state }) {
   const view = {
     measure: measureLabel(store.measure) || store.measure,
     factor: store.factor || "No factor",
-    window: `${meta.study_start} to ${meta.study_end}`,
+    window: `${ymd(store.cfg.study_start)} to ${ymd(store.cfg.study_end)}`,
     confidence: `${Math.round((store.cfg.confidence_level || 0.95) * 100)}%`,
     numerator_basis: store.cfg.numerator_basis,
     rate_scale: `per ${i0(store.cfg.scale_factor)}`,
