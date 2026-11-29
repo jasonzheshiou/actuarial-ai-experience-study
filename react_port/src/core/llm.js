@@ -3,12 +3,20 @@
 // the embedded sample build simply ships with no endpoint configured.
 const KEY = "eid.llm";
 
+// Defaults mirror the developer's own harness session against the same gateway:
+// Qwen3.8-Flash-Next at xhigh thinking, the server's advertised caps (context 262,144
+// tokens, completion cap 65,536 from /v1/models). reasoning_effort is the OpenAI
+// standard knob; this particular server fixes thinking depth itself and ignores it,
+// but servers that honour it get the same instruction.
 export const LLM_DEFAULTS = {
   baseUrl: "http://192.168.1.59:8080/v1",
   model: "Qwen3.8-Flash-Next",
   apiKey: "",
   temperature: 0.2,
   enabled: false,
+  reasoningEffort: "xhigh",
+  maxTokens: 65536,
+  contextLength: 262144,
 };
 
 export function loadLLMSettings() {
@@ -27,7 +35,7 @@ export function llmReady(s) {
 }
 
 /** One chat call. Returns { text, raw } or throws Error with a readable message. */
-export async function chat(settings, messages, { signal, maxTokens = 1600 } = {}) {
+export async function chat(settings, messages, { signal, maxTokens } = {}) {
   const url = settings.baseUrl.replace(/\/+$/, "") + "/chat/completions";
   const headers = { "Content-Type": "application/json" };
   if (settings.apiKey) headers.Authorization = `Bearer ${settings.apiKey}`;
@@ -39,7 +47,8 @@ export async function chat(settings, messages, { signal, maxTokens = 1600 } = {}
       model: settings.model,
       messages,
       temperature: settings.temperature,
-      max_tokens: maxTokens,
+      max_tokens: maxTokens ?? settings.maxTokens ?? LLM_DEFAULTS.maxTokens,
+      ...(settings.reasoningEffort ? { reasoning_effort: settings.reasoningEffort } : {}),
       stream: false,
     }),
   });
