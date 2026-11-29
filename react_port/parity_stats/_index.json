@@ -1,0 +1,96 @@
+{
+ "All": {
+  "findings": 62,
+  "counts": {
+   "info": 45,
+   "watch": 6,
+   "material": 11
+  },
+  "tests_run": 487,
+  "family_alpha": {
+   "CI": 0.005683,
+   "Death": 0.005683,
+   "IP": 0.005683,
+   "IP Termination": 0.004652,
+   "TPD": 0.005683
+  },
+  "detectors_ran": 11,
+  "detector_errors": {},
+  "bytes": 448291
+ },
+ "Death": {
+  "findings": 13,
+  "counts": {
+   "info": 11,
+   "watch": 1,
+   "material": 1
+  },
+  "tests_run": 94,
+  "family_alpha": {
+   "Death": 0.005683
+  },
+  "detectors_ran": 11,
+  "detector_errors": {},
+  "bytes": 97683
+ },
+ "CI": {
+  "findings": 13,
+  "counts": {
+   "info": 9,
+   "watch": 2,
+   "material": 2
+  },
+  "tests_run": 94,
+  "family_alpha": {
+   "CI": 0.005683
+  },
+  "detectors_ran": 11,
+  "detector_errors": {},
+  "bytes": 94440
+ },
+ "TPD": {
+  "findings": 13,
+  "counts": {
+   "info": 9,
+   "watch": 3,
+   "material": 1
+  },
+  "tests_run": 94,
+  "family_alpha": {
+   "TPD": 0.005683
+  },
+  "detectors_ran": 11,
+  "detector_errors": {},
+  "bytes": 95545
+ },
+ "IP": {
+  "findings": 13,
+  "counts": {
+   "info": 10,
+   "watch": 1,
+   "material": 2
+  },
+  "tests_run": 94,
+  "family_alpha": {
+   "IP": 0.005683
+  },
+  "detectors_ran": 11,
+  "detector_errors": {},
+  "bytes": 95241
+ },
+ "IP Termination": {
+  "findings": 14,
+  "counts": {
+   "info": 6,
+   "watch": 1,
+   "material": 7
+  },
+  "tests_run": 115,
+  "family_alpha": {
+   "IP Termination": 0.004652
+  },
+  "detectors_ran": 11,
+  "detector_errors": {},
+  "bytes": 100417
+ }
+}

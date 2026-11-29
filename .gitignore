@@ -30,3 +30,11 @@ docs/mockups/**/*.png
 .mypy_cache/
 *.log
 
+
+# React port: dependencies and regenerable scratch. The 33 MB A/E-era parity dumps under
+# react_port/parity/ are re-dumped by scripts/dump_expected_react.py against the venv
+# Python; the small stats dumps in react_port/parity_stats/ stay committed — they are
+# the statistical engine's ground-truth contract. ref/ holds screenshot QA scratch.
+react_port/node_modules/
+react_port/parity/
+react_port/ref/

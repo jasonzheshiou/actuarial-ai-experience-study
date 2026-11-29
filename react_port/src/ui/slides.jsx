@@ -1,0 +1,22 @@
+// slides.jsx — slide registry (labels mirror the Streamlit nav). Implementations land in ./slides/.
+import { SlideAE } from "./slides/SlideAE.jsx";
+import { SlideActual } from "./slides/SlideActual.jsx";
+import { SlideAssumption } from "./slides/SlideAssumption.jsx";
+import { SlideStats } from "./slides/SlideStats.jsx";
+import { SlideLLM } from "./slides/SlideLLM.jsx";
+import { SlideAsk } from "./slides/SlideAsk.jsx";
+import { SlideReport } from "./slides/SlideReport.jsx";
+import { SlideAudit } from "./slides/SlideAudit.jsx";
+import { SlideRecords } from "./slides/SlideRecords.jsx";
+
+export const SLIDES = [
+  { id: "ae", label: "Experience vs Assumption", Render: SlideAE },
+  { id: "actual", label: "Actual Rate", Render: SlideActual },
+  { id: "assumption", label: "Assumption Rate", Render: SlideAssumption },
+  { id: "stats", label: "Statistical Screen", Render: SlideStats },
+  { id: "llm", label: "LLM Recommendations", Render: SlideLLM },
+  { id: "ask", label: "Ask the Data", Render: SlideAsk },
+  { id: "report", label: "Report Builder", Render: SlideReport },
+  { id: "audit", label: "Audit Trail", Render: SlideAudit },
+  { id: "records", label: "Records and Purging", Render: SlideRecords },
+];
