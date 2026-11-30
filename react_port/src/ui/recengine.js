@@ -184,8 +184,12 @@ export function checkRecommendations(recs, factSheet, findingsText) {
 const normCite = (t) => String(t || "").trim().split(/[|\s]+/).filter(Boolean).map((p) => p.toLowerCase()).join("|");
 
 export function resolveCitation(citation, byId) {
-  const text = String(citation || "").trim();
+  let text = String(citation || "").trim();
   if (!text) return null;
+  // Models decorate citations: "finding: level|IP", "fact sheet: 3", "F.6 finding shape|IP".
+  // Streamlit's ledger makes line ids explicit so this is rarer there; the strip keeps
+  // either style resolving to the same finding.
+  text = text.replace(/^(?:calculated\s+)?(?:finding|find|fact[\s-]?sheet|line)\s*[:#]\s*/i, "").trim();
   if (byId[text]) return byId[text];
   const tidy = text.split("|").map((p) => p.trim()).join("|");
   if (byId[tidy]) return byId[tidy];
@@ -243,34 +247,206 @@ export function wilson(hits, total) {
   return [p, Math.max(0, centre - margin), Math.min(1, centre + margin)];
 }
 
+// ---------------------------------------------------------------- consensus
+// Faithful port of slide_06_llm_recommendations/_consensus.py: keyword concepts cluster
+// wordings into one point per (subject, identity), each sampling is credited once, and
+// the share bar + Wilson interval carry the same numbers Streamlit prints. The unit is
+// the SAMPLING, not the run: one batch = one asking of the question.
+
+/** Keyword concepts, checked in order — first match wins when collapsing (CONCEPTS). */
+export const CONCEPTS = [
+  ["mix-shift", ["mix shift", "premium type", "gender"]],
+  ["changepoint", ["changepoint", "step between", "stepped", "regime", "break"]],
+  ["shock", ["shock"]],
+  ["drift", ["drift", "deteriorat", "trend upward"]],
+  ["mental-health", ["mental health"]],
+  ["recovery", ["recovery", "recover"]],
+  ["termination", ["terminat"]],
+  ["level", ["a/e of", "ran at", "level", "assumption"]],
+  ["dispersion", ["dispersion", "precision", "confidence interval"]],
+  ["basis", ["basis", "lapse", "no basis"]],
+];
+
+/** What a cluster of concepts means, in plain words — the order is the rule (IDENTITY_NAMES). */
+export const IDENTITY_NAMES = [
+  [["mix-shift"], "check the step for a mix shift by Gender and Premium Type"],
+  [["shock", "level"], "the level is set by a 2020–2022 shock, not a drift"],
+  [["shock"], "the excess is a 2020–2022 shock, not a drift"],
+  [["changepoint", "drift"], "the drift is a step between 2020 and 2021, not a slide"],
+  [["changepoint"], "investigate the step between 2020 and 2021"],
+  [["drift"], "{subject} drifts up across 2015 to 2024"],
+  [["level"], "{subject} runs above assumption overall"],
+  [["mental-health"], "Mental Health lives behave differently from the assumption"],
+  [["recovery"], "the recovery assumption is off"],
+  [["termination"], "the termination assumption is off"],
+  [["dispersion"], "the estimate is too imprecise to price from"],
+  [["basis"], "a lapse finding rests on nothing"],
+];
+
+export const KIND_TASK = "a thing to do";
+export const KIND_CAUTION = "a caution";
+export const KIND_FACT = "a statement of fact";
+
+/** Concepts a headline asserts — deliberately crude keyword presence only (concepts_in). */
+export function conceptsIn(text) {
+  const low = String(text || "").toLowerCase();
+  return CONCEPTS.filter(([, needles]) => needles.some((n) => low.includes(n))).map(([name]) => name);
+}
+
+/** Collapse a concept set to one point; first match wins (claim_identity). */
+export function claimIdentity(concepts, subject) {
+  for (const [needed, name] of IDENTITY_NAMES) {
+    if (needed.every((c) => concepts.includes(c))) return name.split("{subject}").join(subject);
+  }
+  return `something else about ${subject}`;
+}
+
+const TASK_VERBS = ["check", "verify", "review", "investigate", "analyse", "analyze", "re-run",
+  "confirm", "compare", "monitor", "examine", "look into", "test whether", "should be",
+  "must be", "reprice", "hold flat"];
+const CAUTION_WORDS = ["imprecise", "cannot", "can not", "not support", "insufficient",
+  "too thin", "caveat", "no basis", "not enough", "unreliable", "not justified",
+  "not be concluded", "over-read", "over-reading", "uncertain", "at best"];
+
+/** Task / caution / fact, judged from the wording (kind_of) — one analyst, so read the sentence. */
+export function kindOf(wordings = [], analysts = []) {
+  const who = new Set(analysts);
+  if (who.has("next_steps")) return KIND_TASK;
+  if (who.has("limits")) return KIND_CAUTION;
+  const text = wordings.map((w) => String(w || "").toLowerCase()).join(" ");
+  if (TASK_VERBS.some((v) => text.includes(v))) return KIND_TASK;
+  if (CAUTION_WORDS.some((m) => text.includes(m))) return KIND_CAUTION;
+  return KIND_FACT;
+}
+
+/** Figures the sentence puts forward; years and small bare counts dropped (_figures_in). */
+export function figuresIn(text) {
+  const out = [];
+  for (const token of String(text || "").match(/\d+(?:,\d{3})*(?:\.\d+)?/g) || []) {
+    if (/^(19|20)\d\d$/.test(token)) continue;
+    if (!token.includes(".") && !token.includes(",") && token.length <= 3) continue;
+    if (!out.includes(token)) out.push(token);
+  }
+  return out;
+}
+
 /**
- * Consensus across samplings — adapted from _consensus.py's concept matching to a
- * citation/identity key: same finding ids (or same leading headline words when
- * nothing resolved) means the same point. With one sampling every claim is "1 of 1".
+ * Cluster advice across samplings into claims (claims()): one point per
+ * (subject, identity), credited once per sampling, most-supported first.
+ * `batches` is an array of item arrays (assembleItems output per run).
  */
-export function consensusGroups(perSampling) {
-  const groups = [];
-  const byKey = new Map();
-  perSampling.forEach((items, samplingIndex) => {
-    const seen = new Set();
-    for (const item of items) {
-      const rec = item.rec;
-      const key = (item.findings.length
-        ? item.findings.map((f) => f.id).sort().join("+")
-        : rec.headline.toLowerCase().replace(/[^a-z0-9 ]/g, "").split(/\s+/).slice(0, 6).join(" "))
-        + "|" + rec.subject.toLowerCase();
-      if (seen.has(key)) continue;
-      seen.add(key);
-      if (!byKey.has(key)) {
-        const g = { key, count: 0, total: perSampling.length, item, samplings: [] };
-        byKey.set(key, g); groups.push(g);
+export function buildClaims(batches, subject = null) {
+  const total = batches.length;
+  const bucket = new Map();
+  batches.forEach((items, batchId) => {
+    for (const it of items || []) {
+      const rec = it.rec;
+      if (subject != null && rec.subject !== subject) continue;
+      const owner = subject || (rec.subject || "—");
+      const identity = claimIdentity(conceptsIn(rec.headline), owner);
+      const key = `${owner}\u0000${identity}`;
+      let e = bucket.get(key);
+      if (!e) {
+        e = { subject: owner, identity, samplings: new Set(), analysts: new Set(),
+          wordings: [], figures: [], priorities: [], citations: [], unsourced: [], sentences: [] };
+        bucket.set(key, e);
       }
-      const g = byKey.get(key);
-      g.count += 1; g.samplings.push(samplingIndex);
+      e.samplings.add(batchId);
+      e.analysts.add(rec.analyst || READING_ANALYST.id);
+      if (rec.headline && !e.wordings.includes(rec.headline)) e.wordings.push(rec.headline);
+      if (!e.sentences.some((s) => s.batch === batchId)) {
+        e.sentences.push({ batch: batchId, headline: rec.headline || "", rationale: rec.rationale || "",
+          actions: rec.actions || [], confidence: rec.confidence || "", priority: rec.priority, citations: rec.citations || [] });
+      }
+      for (const fig of figuresIn(rec.headline).slice(0, 3)) if (!e.figures.includes(fig)) e.figures.push(fig);
+      e.priorities.push(rec.priority);
+      e.citations.push(...(rec.citations || []));
+      e.unsourced.push(...(rec.unsourced || []));
     }
   });
-  return groups.sort((a, b) =>
-    (a.item.rec.priority - b.item.rec.priority) || (b.count - a.count));
+  const claims = [...bucket.values()].map((e) => {
+    const count = e.samplings.size;
+    const share = total ? count / total : 0;
+    const interval = wilson(count, total);
+    return {
+      subject: e.subject, identity: e.identity,
+      samplings: [...e.samplings].sort((a, b) => a - b),
+      total, analysts: [...e.analysts].sort(),
+      wordings: e.wordings, figures: e.figures, sentences: e.sentences,
+      priorities: [...new Set(e.priorities)].sort((a, b) => a - b),
+      citations: [...new Set(e.citations)],
+      unsourced: [...new Set(e.unsourced)],
+      kind: kindOf(e.wordings, e.analysts),
+      count, share, interval,
+      firm: interval[1] >= 0.5, // majority, not coin toss (Claim.firm)
+      wording: e.wordings[0] || e.identity,
+    };
+  });
+  return claims.sort((a, b) => (b.count - a.count)
+    || (a.subject < b.subject ? -1 : a.subject > b.subject ? 1 : 0)
+    || (a.identity < b.identity ? -1 : a.identity > b.identity ? 1 : 0));
+}
+
+/** adopted / exempt tasks / hidden at a share threshold (split(); instructions survive the vote). */
+export function splitClaims(claims, share, { requireConfidence = false, tasksExempt = true } = {}) {
+  const adopted = [], exempt = [], hidden = [];
+  for (const c of claims) {
+    const clears = requireConfidence ? c.interval[1] >= share : c.share >= share;
+    if (clears) adopted.push(c);
+    else if (tasksExempt && c.kind === KIND_TASK) exempt.push(c);
+    else hidden.push(c);
+  }
+  return { adopted, exempt, hidden };
+}
+
+/** Subjects with recorded advice, busiest first (subjects_for_view). */
+export function subjectsFor(batches) {
+  const counts = new Map();
+  for (const items of batches) for (const it of items || []) {
+    const s = it.rec.subject;
+    if (s) counts.set(s, (counts.get(s) || 0) + 1);
+  }
+  return [...counts.keys()].sort((a, b) => (counts.get(b) - counts.get(a)) || (a < b ? -1 : 1));
+}
+
+/** The cited finding's distinguishing phrases, small to large (_subject_terms). */
+export function subjectTerms(finding) {
+  const terms = [];
+  for (const part of String(finding.subject || "").split(" · ")) {
+    const p = part.trim().toLowerCase();
+    if (!p) continue;
+    terms.push(p);
+    if (p.includes("=")) {
+      const value = p.split("=")[1].trim();
+      if (value) terms.push(value);
+    }
+  }
+  return terms;
+}
+
+/** The cited finding whose figure shows what the claim says (pick_figure_finding). */
+export function pickFigureFinding(cited, statement = "") {
+  const text = String(statement || "").toLowerCase();
+  const charted = (f) => f && f.detail && ((f.detail.plot && Object.keys(f.detail.plot).length) || (f.detail.rows && f.detail.rows.length));
+  let best = null, bestScore = -1;
+  for (const f of cited || []) {
+    if (!charted(f)) continue;
+    const score = subjectTerms(f).reduce((acc, term) => acc + (text.includes(term) ? term.length : 0), 0);
+    if (score > bestScore) { best = f; bestScore = score; }
+  }
+  return best;
+}
+
+/** Citations to calculated findings of the current view, in order (resolve_citations). */
+export function resolveCitations(citations, report) {
+  const byId = {};
+  for (const f of report?.findings || []) byId[f.id] = f;
+  const cited = [];
+  for (const cite of citations || []) {
+    const f = resolveCitation(cite, byId);
+    if (f && !cited.some((g) => g.id === f.id)) cited.push(f);
+  }
+  return cited;
 }
 
 /** Seconds as "2 min 05 s" — Streamlit's _hm. */
