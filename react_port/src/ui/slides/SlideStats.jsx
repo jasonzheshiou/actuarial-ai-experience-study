@@ -325,9 +325,11 @@ export function DetailChart({ detail, color }) {
           { name: String(spec.y2.label || "fitted"), color: "var(--dim)", points: data.filter((d) => Number.isFinite(Number(d.Fitted))).map((d) => ({ x: d.Year, y: Number(d.Fitted) })) },
         ]} />;
       }
-      return <LineBand rows={data} title={title} color={color} />;
+      return <LineBand rows={data} title={title} color={color}
+        segments={(spec.segments || []).filter((s) => s && s.y != null)}
+        markers={(spec.markers || []).filter((m) => m && m.x != null)} />;
     }
-    if (kind === "bars" || kind === "pareto") {
+    if (kind === "bars" || kind === "pareto" || kind === "interval") {
       const band = spec.band || {};
       const rows = detail.rows.map((r) => ({
         label: String(r[spec.x]), value: r[spec.y?.key] == null ? null : Number(r[spec.y.key]),

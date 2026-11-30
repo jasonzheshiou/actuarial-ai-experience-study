@@ -1372,6 +1372,85 @@ const YEAR_COLS = [
   { key: "expected_claims", label: "Expected", unit: "claims", decimals: 0 },
 ];
 
+// ---------------------------------------------------------------- evidence details
+// Ports of the per-detector EvidenceDetail payloads in pipeline/insights/stats/d*.py.
+// Every finding that has a picture to show gets one here — Streamlit renders a figure
+// for each of them; a React card without detail is a missing chart, not a smaller one.
+const YEAR_COLS_FULL = [...YEAR_COLS, { key: "person_years", label: "Exposure", unit: "", decimals: 1 }];
+const FACTOR_COLS = [
+  { key: "level", label: "Level" }, { key: "ae", label: "A/E", unit: "ratio", decimals: 3 },
+  { key: "lower_ci", label: "Lower", unit: "ratio", decimals: 3 }, { key: "upper_ci", label: "Upper", unit: "ratio", decimals: 3 },
+  { key: "claims", label: "Actual", unit: "claims", decimals: 0 }, { key: "expected_claims", label: "Expected", unit: "claims", decimals: 0 },
+  { key: "person_years", label: "Exposure", unit: "policy-years", decimals: 0 },
+  { key: "credibility_z", label: "Credibility", unit: "ratio", decimals: 3 },
+  { key: "deviation_from_book", label: "Off book A/E", unit: "ratio", decimals: 3 },
+  { key: "rank", label: "Rank", unit: "count", decimals: 0 }, { key: "reported", label: "Reported", unit: "count", decimals: 0 },
+];
+const CELL_COLS = [
+  { key: "cell", label: "Cell (Age · Gender · Occ · Year)" },
+  { key: "actual", label: "Actual", unit: "claims", decimals: 1 },
+  { key: "expected", label: "Expected", unit: "claims", decimals: 4 },
+  { key: "contribution", label: "χ² contribution", unit: "points", decimals: 3 },
+  { key: "share_of_chi2", label: "Share of χ²", unit: "share", decimals: 4 },
+  { key: "cumulative", label: "Cumulative share", unit: "share", decimals: 4 },
+];
+const RECOVERY_SUM_COLS = [
+  { key: "line", label: "Line", unit: "", decimals: 0 },
+  { key: "ae", label: "A/E", unit: "ratio", decimals: 3 },
+  { key: "lower_ci", label: "Lower", unit: "ratio", decimals: 3 },
+  { key: "upper_ci", label: "Upper", unit: "ratio", decimals: 3 },
+  { key: "terminations", label: "Actual terminations", unit: "claims", decimals: 0 },
+  { key: "expected_terminations", label: "Expected terminations", unit: "claims", decimals: 0 },
+  { key: "disabled_claim_years", label: "Exposure", unit: "disabled claim-years", decimals: 1 },
+  { key: "credibility_z", label: "Credibility Z", unit: "ratio", decimals: 3 },
+  { key: "weighted_ae", label: "Credibility-weighted A/E", unit: "ratio", decimals: 3 },
+];
+const RECOVERY_YEAR_COLS = [
+  { key: "year", label: "Year", unit: "years", decimals: 0 },
+  { key: "ae", label: "A/E", unit: "ratio", decimals: 3 },
+  { key: "lower_ci", label: "Lower", unit: "ratio", decimals: 3 },
+  { key: "upper_ci", label: "Upper", unit: "ratio", decimals: 3 },
+  { key: "terminations", label: "Actual terminations", unit: "claims", decimals: 0 },
+  { key: "expected_terminations", label: "Expected terminations", unit: "claims", decimals: 0 },
+  { key: "disabled_claim_years", label: "Exposure", unit: "disabled claim-years", decimals: 1 },
+];
+const DIAGNOSIS_COLS = [
+  { key: "diagnosis", label: "Diagnosis", unit: "", decimals: 0 },
+  { key: "ae", label: "A/E", unit: "ratio", decimals: 3 },
+  { key: "lower_ci", label: "Lower", unit: "ratio", decimals: 3 },
+  { key: "upper_ci", label: "Upper", unit: "ratio", decimals: 3 },
+  { key: "terminations", label: "Actual terminations", unit: "claims", decimals: 0 },
+  { key: "expected_terminations", label: "Expected terminations", unit: "claims", decimals: 0 },
+  { key: "disabled_claim_years", label: "Exposure", unit: "disabled claim-years", decimals: 1 },
+  { key: "deviance", label: "Deviance vs 1.00", unit: "count", decimals: 2 },
+  { key: "credibility_z", label: "Credibility Z", unit: "ratio", decimals: 3 },
+];
+const CONCENTRATION_COLS = [
+  { key: "level", label: "Level", unit: "" },
+  { key: "excess_claims", label: "Excess claims", unit: "claims", decimals: 0 },
+  { key: "deviation_claims", label: "Actual − expected", unit: "claims", decimals: 0 },
+  { key: "cumulative_share", label: "Cumulative share", unit: "percent" },
+  { key: "claims", label: "Actual", unit: "claims", decimals: 0 },
+  { key: "expected_claims", label: "Expected", unit: "claims", decimals: 0 },
+  { key: "person_years", label: "Person-years", unit: "policy-years" },
+  { key: "credibility_z", label: "Credibility Z", unit: "ratio" },
+];
+const COVERAGE_COLS = [
+  { key: "basis", label: "Priced from", unit: "" },
+  { key: "person_years", label: "Person-years", unit: "policy-years" },
+  { key: "share", label: "Share of exposure", unit: "percent" },
+];
+
+// The A/E year path with CIs and exposure, the same rows d15/_rows builds.
+function yearDetailRows(ctx, measure) {
+  const byYear = byYearFor(ctx.store, "All").filter((r) => String(r.Benefit) === measure);
+  const ci = new Map(byYear.map((r) => [Math.trunc(nz(r.Year)), r]));
+  return yearRows(ctx, measure).map((r) => ({
+    ...r, person_years: num((ci.get(r.year) || {}).PersonYears, 1),
+  }));
+}
+function detailSourceKey(measure) { return String(measure) === RECOVERY ? "recovery_by_year" : "ae_by_year"; }
+
 function d00Level(ctx) {
   const out = [];
   const alpha = ctx.alpha, strong = materialLevel(alpha);
@@ -1620,7 +1699,31 @@ function d15Shape(ctx) {
       // Mirrors d15_shape.py: only a claimed shape costs claims — a volatility finding
       // bills nobody, so excess/share stay null there and the card weight falls to exposure.
       size: { excess_claims: basis === "volatility" ? null : num(best.excessClaims, 1), share_of_expected: basis === "volatility" || expected <= 0 ? null : pyRound(Math.abs(best.excessClaims) / expected, 4), exposure: exposure != null ? num(exposure, 1) : null, exposure_unit: exposureUnit(measure), money: null, money_basis: "" },
-      detail: { source: "ae_by_year", columns: YEAR_COLS, rows: yearRows(ctx, measure), plot: { kind: "step", x: "year", y: { key: "ae", label: `${measure} A/E by year` }, reference_y: 1.0, y_unit: "A/E" }, note: "", rows_total: yearRows(ctx, measure).length },
+      // d15's EvidenceDetail: the year path with the winning shape drawn on it — fitted
+      // level segments for step/shock, start/end markers for drift, nothing for flat.
+      detail: (() => {
+        const yrs = usable.map((r) => Math.trunc(nz(r.Year)));
+        const first = yrs[0], last = yrs[yrs.length - 1];
+        const from = Math.trunc(nz(best.firstYear)), to = Math.trunc(nz(best.lastYear));
+        let segments = [], markers = [];
+        if (best.shape === "step" && from > first) {
+          segments = [{ y: num(best.baselineLevel, 4), from_x: first, to_x: from - 1, label: "before" },
+            { y: num(best.level, 4), from_x: from, to_x: last, label: best.label }];
+          markers = [{ x: from, label: "step starts" }];
+        } else if (best.shape === "shock" || best.shape === "block") {
+          segments = [
+            from > first ? { y: num(best.baselineLevel, 4), from_x: first, to_x: from - 1, label: "before" } : null,
+            { y: num(best.level, 4), from_x: from, to_x: Math.min(to, last), label: best.label },
+            to < last ? { y: num(best.baselineLevel, 4), from_x: to + 1, to_x: last, label: "after" } : null,
+          ].filter(Boolean);
+          markers = [{ x: from, label: "shock starts" }];
+        } else if (best.shape === "drift") {
+          markers = [{ x: from, label: "drift start" }, { x: to, label: "drift end" }];
+        }
+        const rows = yearDetailRows(ctx, measure);
+        return { source: detailSourceKey(measure), columns: YEAR_COLS_FULL, rows: rows.slice(0, MAX_EVIDENCE_ROWS), rows_total: rows.length,
+          plot: { kind: "series", x: "year", y: { key: "ae", label: `${measure} A/E by year` }, band: { lower: "lower_ci", upper: "upper_ci" }, segments, markers, y_unit: "A/E" }, note: "" };
+      })(),
     }));
   }
   return out;
@@ -1806,6 +1909,24 @@ function d20Changepoint(ctx) {
       evidence: ["ae_by_year"], kind: KIND_TEST, tests_run: 1,
       size: { excess_claims: num(excessAfter, 1), share_of_expected: best.expectedAfter > 0 ? num(Math.abs(excessAfter) / best.expectedAfter, 4) : null, exposure: null, exposure_unit: exposureUnit(measure), money: null, money_basis: "" },
       windowStart: best.year, windowEnd: years[years.length - 1],
+      // d20's _step_detail: the yearly path plus the two fitted levels and a break marker —
+      // left off when the break is not the finding, because drawing it would be the visual
+      // equivalent of a sentence the headline just said does not hold.
+      detail: (() => {
+        const ratios = years.map((y, i) => (expected[i] > 0 ? claims[i] / expected[i] : null));
+        const rows = years.map((y, i) => ({ year: Math.trunc(y), ae: num(ratios[i], 4), claims: num(claims[i], 1), expected_claims: num(expected[i], 1) }))
+          .sort((a, b) => a.year - b.year).slice(0, MAX_EVIDENCE_ROWS);
+        const plot = { kind: "step", x: "year", y: { key: "ae", label: `${measure} A/E by year` }, reference_y: 1.0, y_unit: "A/E" };
+        if (rows.length && severity !== INFO && significant) {
+          const first = rows[0].year, last = rows[rows.length - 1].year;
+          plot.segments = [
+            { y: num(best.aeBefore, 4), from_x: first, to_x: Math.min(last, best.lastYearBefore), label: `fitted ${f3(best.aeBefore)} before` },
+            { y: num(best.aeAfter, 4), from_x: Math.max(first, best.year), to_x: last, label: `fitted ${f3(best.aeAfter)} after` },
+          ];
+          plot.markers = [{ x: best.year, label: "break" }];
+        }
+        return { source: "ae_by_year", columns: YEAR_COLS, rows, rows_total: rows.length, plot, note: "" };
+      })(),
     }));
   }
   return out;
@@ -1904,6 +2025,21 @@ function d30FactorOutlier(ctx) {
         evidence: ["ae_by_factor_year", "ae_by_factor"], kind: KIND_TEST,
         tests_run: items.length,
         size: { excess_claims: num(excessVsLine, 1), share_of_expected: null, exposure: num(it.personYears, 1), exposure_unit: exposureUnit(measure), money: null, money_basis: "" },
+        // d30's _detail: the whole screening, worst first, reported survivors marked —
+        // three bars out of forty look alarming in a way forty bars hugging the book do not.
+        detail: { source: "ae_by_factor", columns: FACTOR_COLS,
+          rows: items.slice(0, MAX_EVIDENCE_ROWS).map((d) => ({
+            level: d.dimension && d.dimension !== "None" ? `${d.dimension} = ${d.level}` : d.level,
+            ae: num(d.ae, 4), lower_ci: num(d.lowerQ, 4), upper_ci: num(d.upperQ, 4),
+            claims: num(d.claims, 1), expected_claims: num(d.expected, 1),
+            person_years: num(d.personYears, 1), credibility_z: num(d.z, 4),
+            deviation_from_book: num(d.deviation, 4), rank: d.rank, reported: d.reported ? 1 : 0,
+          })),
+          rows_total: items.length,
+          plot: { kind: "bars", x: "level", y: { key: "ae", label: `${measure} A/E by level, furthest from book first` },
+            reference_y: num(bookAe, 4) || 1.0, reference_label: "book A/E", y_unit: "A/E",
+            x_label: "level (within its dimension)" },
+          note: "" },
       }));
     }
   }
@@ -2037,7 +2173,21 @@ function d50Hypothesis(ctx) {
       },
       method: `Goodness of fit on the priced cells (Age × Gender × Occupation × Year), tested inside each year: within year y every cell's expectation is rescaled to that year's own observed total, so whole-year movement is not evidence here. The statistic is judged against ${floors.draws.toLocaleString("en-US")} simulated versions of this book's own expectation drawn as Poisson counts and put through the same conditional statistic, not against the χ² table: with ${pct(table.thinShare)} of cells holding under one expected claim the table means nothing here, and the simulation prices the thin cells instead. ${floors.describe()}.`,
       evidence: ["ae_spine", "chi_squared_test"], kind: KIND_TEST, tests_run: 1,
-      detail: { source: "ae_spine", columns: [], rows: ordered.slice(0, MAX_EVIDENCE_ROWS).map((o) => ({ cell: o[0], claims: num(o[1], 1), expected: num(o[2], 4), contribution: num(o[3], 3) })), plot: {}, note: "", rows_total: ordered.length },
+      detail: (() => {
+        let cum = 0;
+        const rows = ordered.map((o) => {
+          cum += o[3];
+          return {
+            cell: o[0], actual: num(o[1], 1), expected: num(o[2], 4), contribution: num(o[3], 3),
+            share_of_chi2: chiWithin > 0 ? num(o[3] / chiWithin, 4) : null,
+            cumulative: chiWithin > 0 ? num(cum / chiWithin, 4) : null,
+          };
+        });
+        return { source: "ae_spine", columns: CELL_COLS, rows: rows.slice(0, MAX_EVIDENCE_ROWS),
+          rows_total: rows.length,
+          plot: { kind: "pareto", x: "cell", y: { key: "contribution", label: "Cells by within-year χ² contribution" }, cumulative: "cumulative", y_unit: "χ² points", x_label: "cell (Age · Gender · Occ · Year)" },
+          note: "Bars are each cell's share of the within-year χ²; the whole screening is here, not just the survivors." };
+      })(),
     }));
   }
   return out;
@@ -2131,6 +2281,17 @@ function d60PeriodShift(ctx) {
       },
       method: `Pooled two-period deviance test (first ${mid} years vs last ${n - mid} at the fixed midpoint), divided by φ=${f2(phi)} and judged against the line's own ${NULL_DRAWS}-draw quiet-book null. Severity is owned by the movement cards; this card only reports the two-window comparison.`,
       evidence: ["ae_by_year"], kind: KIND_TEST, tests_run: 1,
+      // d60's detail: the year path with each half's fitted level and a fixed-midpoint marker.
+      detail: { source: detailSourceKey(measure), columns: YEAR_COLS_FULL,
+        rows: yearDetailRows(ctx, measure).slice(0, MAX_EVIDENCE_ROWS), rows_total: n,
+        plot: { kind: "series", x: "year", y: { key: "ae", label: `${measure} A/E by year` },
+          band: { lower: "lower_ci", upper: "upper_ci" },
+          segments: [
+            { y: num(earlyAe, 4), from_x: lp.years[0], to_x: lp.years[mid - 1], label: `first half fitted ${f3(earlyAe)}` },
+            { y: num(lateAe, 4), from_x: lp.years[mid], to_x: lp.years[n - 1], label: `second half fitted ${f3(lateAe)}` },
+          ],
+          markers: [{ x: lp.years[mid - 1], label: "fixed midpoint" }], y_unit: "A/E" },
+        note: "" },
     }));
   }
   return out;
@@ -2175,6 +2336,27 @@ function d70Concentration(ctx) {
       method: `Gini and top-3 share of the positive part of (claims − expected) across the ${rows.length} factor levels screened for the line. A high share means the adverse deviation sits in a few named levels; a low share means it is everywhere (a basis problem, not a level problem).`,
       evidence: ["ae_by_factor"], kind: KIND_DESCRIPTIVE, tests_run: 0,
       size: { excess_claims: num(totalExcess, 1), share_of_expected: null, exposure: null, exposure_unit: exposureUnit(measure), money: null, money_basis: "" },
+      // d70's detail: every level's excess, biggest first, with the running share the
+      // steep-flat/ shallow judgement is made from.
+      detail: (() => {
+        const lv = rows.map((r) => {
+          const ex = nz(r.ClaimCount) - nz(r.ExpectedClaims);
+          return { dim: asFactorNone(r.Dimension), lvl: String(r.Level), ex, claims: nz(r.ClaimCount),
+            expected: nz(r.ExpectedClaims), py: nz(r.PersonYears), z: nz(r.CredibilityZ) };
+        }).sort((a, b) => b.ex - a.ex);
+        let cum = 0;
+        const drows = lv.map((d) => {
+          cum += Math.max(0, d.ex);
+          return { level: `${d.dim} = ${d.lvl}`, excess_claims: num(Math.max(0, d.ex), 1), deviation_claims: num(d.ex, 1),
+            cumulative_share: totalExcess > 0 ? num(cum / totalExcess, 4) : null,
+            claims: num(d.claims, 1), expected_claims: num(d.expected, 1),
+            person_years: num(d.py, 1), credibility_z: num(d.z, 3) };
+        });
+        return { source: "ae_by_factor", columns: CONCENTRATION_COLS, rows: drows.slice(0, MAX_EVIDENCE_ROWS),
+          rows_total: drows.length,
+          plot: { kind: "pareto", x: "level", x_label: "Factor level", y: { key: "excess_claims", label: "Excess claims" }, cumulative: "cumulative_share", y_unit: "excess claims" },
+          note: "Bars are each level's excess over expectation; a steep line that flattens early is concentration and a shallow line is a basis problem." };
+      })(),
     }));
   }
   return out;
@@ -2223,6 +2405,16 @@ function d80Recovery(ctx) {
     evidence: ["recovery_summary"], kind: KIND_TEST, tests_run: 1,
     size: { excess_claims: num(claims - expected, 1), share_of_expected: expected > 0 ? num(Math.abs(claims - expected) / expected, 4) : null, exposure: num(exposure, 1), exposure_unit: EXPOSURE_UNIT, money: null, money_basis: "" },
     cross_check: agrees == null ? null : Boolean(agrees),
+    // d80's whole-window detail: the A/E point with its widened interval as a whisker.
+    detail: { source: "recovery_summary", columns: RECOVERY_SUM_COLS,
+      rows: [{ line: "IP termination", ae: num(ae, 4), lower_ci: num(lq, 4), upper_ci: num(uq, 4),
+        terminations: num(claims, 1), expected_terminations: num(expected, 1),
+        disabled_claim_years: num(exposure, 2), credibility_z: num(row.CredibilityZ, 4),
+        weighted_ae: num(row.WeightedAE, 4) }],
+      rows_total: 1,
+      plot: { kind: "interval", x: "line", y: { key: "ae", label: "IP termination A/E with its interval" },
+        band: { lower: "lower_ci", upper: "upper_ci" }, reference_y: 1.0, y_unit: "A/E" },
+      note: `The dot is the whole-window A/E, the whisker its ${pct(ctx.confidence, 0)} interval, the dotted line parity at 1.000. This finding restates what the level finding says about the same line, computed on the recovery basis.` },
   }));
   const lp = linePath(ctx.store, RECOVERY);
   const ratios = lp.years.map((y, i) => lp.expected[i] > 0 ? lp.claims[i] / lp.expected[i] : null);
@@ -2257,6 +2449,21 @@ function d80Recovery(ctx) {
       },
       method: "Theil–Sen robust slope of the recovery A/E path with its distribution-free interval, corroborated by tie-corrected Mann–Kendall on the same yearly ratios.",
       evidence: ["recovery_by_year"], kind: KIND_TEST, tests_run: 1,
+      // d80's path detail: the recovery year path with each year's own Byar interval band.
+      detail: (() => {
+        const byYear = rowsOf(ctx.store, "recovery_by_year");
+        const ci = new Map(byYear.map((r) => [Math.trunc(nz(r.Year)), r]));
+        const rows = lp.years.map((y, i) => {
+          const src = ci.get(Math.trunc(y)) || {};
+          return { year: Math.trunc(y), ae: num(lp.expected[i] > 0 ? lp.claims[i] / lp.expected[i] : NaN, 4),
+            lower_ci: num(src.LowerCI, 4), upper_ci: num(src.UpperCI, 4),
+            terminations: num(lp.claims[i], 1), expected_terminations: num(lp.expected[i], 1),
+            disabled_claim_years: num(src.PersonYears, 1) };
+        }).filter((r) => r.ae != null).slice(0, MAX_EVIDENCE_ROWS);
+        return { source: "recovery_by_year", columns: RECOVERY_YEAR_COLS, rows, rows_total: rows.length,
+          plot: { kind: "series", x: "year", y: { key: "ae", label: "Recovery A/E by year" }, band: { lower: "lower_ci", upper: "upper_ci" }, reference_y: 1.0, y_unit: "A/E" },
+          note: "The shaded band is each year's own Byar interval, not the trend interval; wide bands mean a thin year, not a wild one." };
+      })(),
     }));
   }
   {
@@ -2276,6 +2483,7 @@ function d80Recovery(ctx) {
         const z = nz(r.CredibilityZ);
         screened.push({
           level: String(r.Level), ae, claims, expected,
+          lower: r.LowerCI, upper: r.UpperCI,
           dev: t.chiSquared, p: t.pValue, z,
           weightedAe: r.WeightedAE == null ? null : num(r.WeightedAE, 4),
           exposure: nz(r.PersonYears),
@@ -2305,6 +2513,17 @@ function d80Recovery(ctx) {
           method: `Per-diagnosis Poisson deviance on the recovery cells, ranked by |A/E \u2212 1| \u00d7 credibility; Diagnosis has an expected side only for recovery, because that is where the assumption is keyed on it. ${screenedCount} diagnoses were tested at \u03b1=${alpha}, so this is ${screenedCount} chances to find a worst one: the Bonferroni-adjusted p is shown beside the raw one and every diagnosis screened is in the table, with its exposure, so a gap on four terminations is not mistaken for one on four hundred.`,
           evidence: ["recovery_by_factor"], kind: KIND_TEST, tests_run: screenedCount,
           size: { excess_claims: num(worst.claims - worst.expected, 1), share_of_expected: worst.expected > 0 ? num(Math.abs(worst.claims - worst.expected) / worst.expected, 4) : null, exposure: num(worst.exposure, 1), exposure_unit: EXPOSURE_UNIT, money: null, money_basis: "" },
+          // d80's diagnosis detail: every diagnosis the assumed curves are keyed on,
+          // ordered by how far it is off 1.000, exposure beside every bar.
+          detail: { source: "recovery_by_factor", columns: DIAGNOSIS_COLS,
+            rows: screened.slice().sort((a, b) => Math.abs(b.ae - 1) - Math.abs(a.ae - 1)).slice(0, MAX_EVIDENCE_ROWS).map((d) => ({
+              diagnosis: d.level, ae: num(d.ae, 4), lower_ci: num(d.lower, 4), upper_ci: num(d.upper, 4),
+              terminations: num(d.claims, 1), expected_terminations: num(d.expected, 1),
+              disabled_claim_years: num(d.exposure, 2), deviance: num(d.dev, 2), credibility_z: num(d.z, 4),
+            })),
+            rows_total: screened.length,
+            plot: { kind: "bars", x: "diagnosis", y: { key: "ae", label: "Recovery A/E by diagnosis" }, reference_y: 1.0, y_unit: "A/E" },
+            note: "Every diagnosis the assumed curves are keyed on, ordered by how far it is off 1.000; the dotted line is parity." },
         }));
       }
     }
@@ -2340,6 +2559,15 @@ function dA0Coverage(ctx) {
       },
       method: "Coverage recorded during pricing by transform_00_ae: person-years whose attained age or occupation fell outside the bundle's Layer-B tables. The share is exposure-weighted, not Expected-weighted — this frame cannot say how much of the Expected claim count the clamping moved, and the two are not the same number.",
       evidence: ["assumption_coverage"],
+      // dA0's detail: where the exposure was actually priced from, as three bars.
+      detail: { source: "assumption_coverage", columns: COVERAGE_COLS, rows_total: 3,
+        rows: [
+          { basis: "On the tables", person_years: num(onTable, 1), share: personYears > 0 ? num(onTable / personYears, 4) : null },
+          { basis: "Outside the age table (clamped)", person_years: num(outsideAge, 1), share: personYears > 0 ? num(outsideAge / personYears, 4) : null },
+          { basis: "No occupation multiplier", person_years: num(unmatched, 1), share: personYears > 0 ? num(unmatched / personYears, 4) : null },
+        ],
+        plot: { kind: "bars", x: "basis", x_label: "How the exposure was priced", y: { key: "person_years", label: "Person-years" }, y_unit: "person-years" },
+        note: "This is about the pricing tables, not the experience. An A/E with a large clamped share is weaker evidence about the underlying mortality than the same ratio priced entirely on-table." },
     }));
   }
   return out;

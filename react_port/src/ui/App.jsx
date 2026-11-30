@@ -83,7 +83,7 @@ export function App({ bundle }) {
   const STATS_CACHE = "eid.statscache";
   // Bump when the engine's finding shape or the screen's reading of it changes, so
   // browsers holding an older cached report recompute instead of restoring stale output.
-  const STATS_CACHE_V = 2;
+  const STATS_CACHE_V = 3;
   const [statsOut, setStatsOut] = useState(null); // { key, report, ms }
   const [statsBusy, setStatsBusy] = useState(false);
   const [statsError, setStatsError] = useState("");

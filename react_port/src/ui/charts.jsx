@@ -48,12 +48,13 @@ function ChartBase({ w = 640, h = 300, xdom, ydom, title, yFmt, xFmt, children }
 const path = (pts) => pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(2)},${p[1].toFixed(2)}`).join("");
 
 /** A/E over years with the Byar band and a parity line. */
-export function LineBand({ rows, title, color = "var(--amber)", height = 300, fmt3 = true }) {
+export function LineBand({ rows, title, color = "var(--amber)", height = 300, fmt3 = true, segments = [], markers = [] }) {
   const data = [...rows].sort((a, b) => a.Year - b.Year);
   if (!data.length) return null;
   const xs = data.map((d) => d.Year);
   const ys = data.flatMap((d) => [d.AERatio, d.LowerCI, d.UpperCI].filter((v) => v != null));
-  const [lo, hi] = niceDomain(Math.min(...ys, 0), Math.max(...ys, 1.0));
+  const segY = segments.map((s) => s.y).filter((v) => v != null);
+  const [lo, hi] = niceDomain(Math.min(...ys, ...segY, 0), Math.max(...ys, ...segY, 1.0));
   return (
     <ChartBase w={660} h={height} xdom={xs} ydom={[lo, hi]} title={title}
       yFmt={(v) => v.toFixed(fmt3 ? 1 : 1)} xFmt={(v) => String(v)}>
@@ -65,6 +66,26 @@ export function LineBand({ rows, title, color = "var(--amber)", height = 300, fm
             fill="color-mix(in srgb, var(--amber) 14%, transparent)" stroke="none" />
           <line x1={M.l} x2={660 - M.r} y1={y(1)} y2={y(1)} stroke="var(--dim)" strokeDasharray="2 3" />
           <text x={660 - M.r} y={y(1) - 4} textAnchor="end" fontSize="9.5" fill="var(--dim)" fontFamily="var(--mono)">parity (1.0)</text>
+          {segments.map((s, i) => s.y == null ? null : (
+            <g key={`s${i}`}>
+              <line x1={x(s.from_x)} x2={x(s.to_x)} y1={y(s.y)} y2={y(s.y)}
+                stroke="var(--prose)" strokeWidth="1.6" strokeDasharray="5 3" opacity="0.8">
+                <title>{`${s.label || "fitted"}: ${Number(s.y).toFixed(3)}`}</title>
+              </line>
+              <text x={(x(s.from_x) + x(s.to_x)) / 2} y={y(s.y) - 4} textAnchor="middle"
+                fontSize="9" fill="var(--soft)" fontFamily="var(--mono)">{s.label || ""}</text>
+            </g>
+          ))}
+          {markers.map((m, i) => m.x == null ? null : (
+            <g key={`m${i}`}>
+              <line x1={x(m.x)} x2={x(m.x)} y1={M.t} y2={height - M.b} stroke="var(--dim)" strokeDasharray="2 2" opacity="0.7">
+                <title>{`${m.label || "marker"} · ${m.x}`}</title>
+              </line>
+              {m.label ? (
+                <text x={x(m.x) + 3} y={M.t + 9} fontSize="9" fill="var(--faint)" fontFamily="var(--mono)">{m.label}</text>
+              ) : null}
+            </g>
+          ))}
           <path d={path(data.map((d) => [x(d.Year), y(d.AERatio)]))} fill="none" stroke={color} strokeWidth="1.8" />
           {data.map((d) => (
             <circle key={d.Year} cx={x(d.Year)} cy={y(d.AERatio)} r="2.6" fill={color}>
