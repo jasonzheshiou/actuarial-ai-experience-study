@@ -89,7 +89,7 @@ function makeRunner(store, sha, thinking, setNote) {
   };
 }
 
-function SectionRow({ store, dataSha, section, cfgValue, thinking, note, setNote }) {
+function SectionRow({ store, dataSha, section, cfgValue, thinking, note, setNote, figIndex }) {
   const [, force] = useState(0);
   const tick = () => force((n) => n + 1);
   const draft = loadDraft(dataSha, section.section_id);
@@ -284,7 +284,7 @@ export function SlideReport({ store, state }) {
           {!llmReady(settings) ? <Warn>The model is not configured — set an endpoint on the LLM Recommendations page before writing sections.</Warn> : null}
           {sections.map((s) => (
             <SectionRow key={s.section_id} store={store} dataSha={dataSha} section={s}
-              cfgValue={cfgValue} thinking={thinking} note={note} setNote={setNote} />
+              cfgValue={cfgValue} thinking={thinking} note={note} setNote={setNote} figIndex={figIndex} />
           ))}
           <div style={{ margin: ".7rem 0" }}>
             <button className="eid-btn"
