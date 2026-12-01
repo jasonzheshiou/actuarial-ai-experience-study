@@ -55,16 +55,20 @@ export function ReportMD({ text, figureOf = null, knownIds = [] }) {
   let i = 0, key = 0;
   const cited = new Set();
   const takeCites = (raw) => {
-    if (!figureOf || !raw.includes("id=")) return { text: raw, figs: [] };
+    if (!figureOf || !/id=|\|/.test(raw)) return { text: raw, figs: [] };
     const figs = [];
     let out = raw;
     for (const id of knownIds) {
-      const token = `id=${id}`;
-      if (out.includes(token)) {
-        out = out.split(token).join("");
-        if (!cited.has(id)) { cited.add(id); figs.push(id); }
+      // Two citation shapes: "id=level|IP" (prompts ask for this) and "[level|IP]"
+      // (models sometimes bracket instead) — both become chip + figure, never raw text.
+      for (const token of [`id=${id}`, `[${id}]`]) {
+        if (out.includes(token)) {
+          out = out.split(token).join("");
+          if (!cited.has(id)) { cited.add(id); figs.push(id); }
+        }
       }
     }
+    if (figs.length) out = out.replace(/ +([.,;:])/g, "$1");
     return { text: out.replace(/\s*\bid=[^\s]+/g, "").trim(), figs };
   };
   const figure = (fid) => (
