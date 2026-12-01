@@ -99,7 +99,8 @@ function Imo({ blocks, link }) {
 }
 
 export function SlideArch({ store }) {
-  const [tab, setTab] = useState("stats");
+  // Opens on Experience vs Assumption — the first thing a reviewer reads (user choice).
+  const [tab, setTab] = useState("ae");
   const nf = store.stats && store.stats.findings ? store.stats.findings.length : 62;
   const recsMeta = (loadJSON("eid.recs", null) || {}).meta;
   const N = recsMeta ? recsMeta.samplings : 11;
