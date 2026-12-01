@@ -1,151 +1,141 @@
-// SlideArch.jsx — the final slide: one neon flow diagram per tab, showing how
-// each slide actually computes. User-chosen style (concept C, dark neon):
-// console-dark panels, glow-gradient connectors WITH ARROWS, and colour that
-// names the layer — blue data, violet compute, pink language model, green
-// evidence, grey the reviewer's own actions. Numbers are live where the store
-// has them (fingerprint, finding count, samplings).
+// SlideArch.jsx — the final slide, rebuilt to the house idiom (user request):
+// every tab reads as Input → Manipulation → Output panels — the same shape the
+// Audit Trail uses for every stage — one block per pipeline step, more blocks
+// where a slide really does more than one thing. Dark-neon palette kept (style C),
+// arrows kept; colour names the layer: blue input, violet computed here,
+// pink language model, green output. Numbers are live where the store has them.
 import React, { useId, useState } from "react";
 import { loadJSON } from "../persist.js";
 import { dataIdentity } from "../knowledge.js";
 
-const KIND = { data: "#3b82f6", compute: "#8b5cf6", model: "#ec4899", evidence: "#22c55e", user: "#94a3b8" };
-const FILL = { data: "#101a33", compute: "#150f33", model: "#2a1030", evidence: "#0f2430", user: "#141a26" };
-const INK = { data: "#cfe0ff", compute: "#ded3ff", model: "#f5d6e8", evidence: "#bbf7d0", user: "#dbe4f0" };
-const SUB = { data: "#7f93c4", compute: "#8f86c8", model: "#c893b4", evidence: "#6fbf94", user: "#9aa7bd" };
+const KIND = { data: "#3b82f6", compute: "#8b5cf6", model: "#ec4899", evidence: "#22c55e" };
+const FILL = { data: "#101a33", compute: "#150f33", model: "#2a1030", evidence: "#0f2430" };
+const INK = { data: "#cfe0ff", compute: "#ded3ff", model: "#f5d6e8", evidence: "#bbf7d0" };
 
-const box = (x, y, w, h, kind, label, sub, dashed) => (
-  <g>
-    <rect x={x} y={y} width={w} height={h} rx={10} fill={FILL[kind]} stroke={KIND[kind]} strokeWidth={1.3}
-      strokeDasharray={dashed ? "5 4" : undefined} />
-    <text x={x + w / 2} y={y + (sub ? h / 2 - 3 : h / 2 + 4)} fill={INK[kind]} fontSize="12.5" fontWeight="600" textAnchor="middle">{label}</text>
-    {sub ? <text x={x + w / 2} y={y + h / 2 + 15} fill={SUB[kind]} fontSize="9.5" textAnchor="middle">{sub}</text> : null}
-  </g>
-);
+const PW = 272;
+const GAP = 36;
+const X0 = 14;
 
-function Diagram({ chart, steps, feeds = [], back }) {
-  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const W = 920;
-  const pad = 14;
-  const n = steps.length;
-  const gap = 34;
-  const w = (W - pad * 2 - gap * (n - 1)) / n;
-  const y = 84;
-  const h = 62;
-  const x = (i) => pad + i * (w + gap);
-  const cx = (i) => x(i) + w / 2;
-  const fy = 172;
-  const fh = 44;
-  const rail = 240;
-  const H = back ? 262 : (feeds.length ? 232 : 172);
-  const mid = (i) => ({ x1: x(i) + w, x2: x(i + 1) });
+function Block({ b, y, uid }) {
+  const kinds = ["data", b.mk || "compute", "evidence"];
+  const heads = ["INPUT", "MANIPULATION", "OUTPUT"];
+  const cols = [b.i, b.m, b.o];
+  const rows = Math.max(b.i.length, b.m.length, b.o.length);
+  const h = 30 + 15.5 * rows + 12;
+  const xs = [X0, X0 + PW + GAP, X0 + 2 * (PW + GAP)];
+  const midY = y + 20 + h / 2;
+  const mk = b.mk || "compute";
+  const yid = Math.round(y);
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ display: "block" }} fontFamily="ui-sans-serif, system-ui">
+    <g>
       <defs>
-        {steps.slice(0, -1).map((s, i) => (
-          <linearGradient key={i} id={`e${uid}g${i}`} x1="0" x2="1">
-            <stop offset="0" stopColor={KIND[s.kind]} /><stop offset="1" stopColor={KIND[steps[i + 1].kind]} />
-          </linearGradient>
+        <linearGradient id={`be${uid}0${yid}`} x1="0" x2="1"><stop offset="0" stopColor={KIND.data} /><stop offset="1" stopColor={KIND[mk]} /></linearGradient>
+        <linearGradient id={`be${uid}1${yid}`} x1="0" x2="1"><stop offset="0" stopColor={KIND[mk]} /><stop offset="1" stopColor={KIND.evidence} /></linearGradient>
+      </defs>
+      <text x={X0} y={y + 12} fill="#8b96b3" fontSize="10.5" fontWeight="650" letterSpacing=".6">{b.t}</text>
+      <g filter={`url(#g${uid})`} strokeWidth="2.2" fill="none">
+        {[0, 1].map((i) => (
+          <line key={i} x1={xs[i] + PW + 3} y1={midY} x2={xs[i + 1] - 9} y2={midY}
+            stroke={`url(#be${uid}${i}${yid})`} markerEnd={`url(#a${uid})`} />
         ))}
-        <marker id={`e${uid}a`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      </g>
+      {cols.map((lines, ci) => (
+        <g key={ci}>
+          <rect x={xs[ci]} y={y + 20} width={PW} height={h} rx={10} fill={FILL[kinds[ci]]} stroke={KIND[kinds[ci]]} strokeWidth={1.3} />
+          <text x={xs[ci] + 12} y={y + 40} fill={KIND[kinds[ci]]} fontSize="9.5" fontWeight="700" letterSpacing="1.4">{heads[ci]}</text>
+          {lines.map((ln, li) => (
+            <g key={li}>
+              <circle cx={xs[ci] + 16} cy={y + 55 + li * 15.5} r={2.2} fill={KIND[kinds[ci]]} />
+              <text x={xs[ci] + 25} y={y + 59 + li * 15.5} fill={INK[kinds[ci]]} fontSize="10.5">{ln}</text>
+            </g>
+          ))}
+        </g>
+      ))}
+    </g>
+  );
+}
+
+function Imo({ blocks }) {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const H = blocks.reduce((acc, b) => acc + 20 + 30 + 15.5 * Math.max(b.i.length, b.m.length, b.o.length) + 12 + 22, 26);
+  let y = 10;
+  return (
+    <svg viewBox={`0 0 920 ${H}`} width="100%" style={{ display: "block" }} fontFamily="ui-sans-serif, system-ui">
+      <defs>
+        <marker id={`a${uid}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0 0L10 5L0 10z" fill="#c8d3ee" />
         </marker>
-        <filter id={`e${uid}w`}><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+        <filter id={`g${uid}`}><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
       </defs>
-      <rect width={W} height={H} fill="#0b1020" rx={12} />
-      <text x={pad + 4} y={30} fill="#e6edf7" fontSize="14.5" fontWeight="650">{chart}</text>
-      <g filter={`url(#e${uid}w)`} strokeWidth="2.4" fill="none">
-        {steps.slice(0, -1).map((s, i) => (
-          <line key={i} x1={mid(i).x1 + 2} y1={y + h / 2} x2={mid(i).x2 - 9} y2={y + h / 2}
-            stroke={`url(#e${uid}g${i})`} markerEnd={`url(#e${uid}a)`} />
-        ))}
-        {feeds.map((f, i) => (
-          <line key={`f${i}`} x1={cx(f.col)} y1={fy - 8} x2={cx(f.col)} y2={y + h + 9}
-            stroke={KIND[steps[f.col].kind]} strokeOpacity=".8" markerEnd={`url(#e${uid}a)`} />
-        ))}
-        {back ? (
-          <path d={`M ${cx(back.from)} ${y + h} V ${rail} H ${cx(back.to)} V ${y + h + 9}`}
-            stroke={KIND.evidence} strokeWidth="1.6" strokeDasharray="6 5" markerEnd={`url(#e${uid}a)`} fill="none" />
-        ) : null}
-      </g>
-      {back ? <text x={(cx(back.from) + cx(back.to)) / 2} y={rail + 4} fill="#6fbf94" fontSize="9.5" textAnchor="middle">{back.label}</text> : null}
-      {steps.map((s, i) => box(x(i), y, w, h, s.kind, s.label, s.sub))}
-      {feeds.map((f, i) => box(cx(f.col) - 92, fy, 184, fh, f.kind, f.label, f.sub, f.dashed))}
+      <rect width={920} height={H} fill="#0b1020" rx={12} />
+      {blocks.map((b, i) => {
+        const node = <Block key={i} b={b} y={y} uid={uid} />;
+        y += 20 + 30 + 15.5 * Math.max(b.i.length, b.m.length, b.o.length) + 12 + 22;
+        return node;
+      })}
     </svg>
   );
 }
 
-const LEGEND = [
-  ["data", "data"], ["compute", "computed here"], ["model", "language model"], ["evidence", "evidence"], ["user", "your action"],
-];
-
 export function SlideArch({ store }) {
   const [tab, setTab] = useState("stats");
-  const fp = String(store.bundle.meta.fingerprint || "").slice(0, 12) || "unresolved";
   const { dataSha } = dataIdentity(store.bundle);
   const nf = store.stats && store.stats.findings ? store.stats.findings.length : 62;
   const recsMeta = (loadJSON("eid.recs", null) || {}).meta;
-  const samplings = recsMeta ? recsMeta.samplings : 11;
+  const N = recsMeta ? recsMeta.samplings : 11;
   const fpS = (String(dataSha || "").slice(0, 16)) || "—";
   const DIAGRAMS = {
-    ae: { chart: "Experience vs Assumption — how a line's chart is produced", steps: [
-      { label: "Workbook", sub: "xlsx · 39,622 policies", kind: "data" },
-      { label: "Clean + frames", sub: "exclusions logged, never hidden", kind: "compute" },
-      { label: "Actual ÷ Expected", sub: "by line · year · interval", kind: "compute" },
-      { label: "Credibility gate", sub: "credible ≥ 1,082 claims", kind: "compute" },
-      { label: "A/E charts", sub: "severity-coloured, hoverable", kind: "evidence" },
-    ], feeds: [{ col: 2, label: "Assumption basis", sub: "rates × exposure mix", kind: "data" }] },
-    actual: { chart: "Actual Rate — where the observed numbers come from", steps: [
-      { label: "Workbook", sub: "policies · claims · exposure", kind: "data" },
-      { label: "Frames", sub: `hashed ${fp}…`, kind: "compute" },
-      { label: "Claims ÷ exposure", sub: "per line · year", kind: "compute" },
-      { label: "Exact intervals", sub: "Poisson CIs, no normal shortcut", kind: "compute" },
-      { label: "Actual-rate charts", sub: "incidence by line and year", kind: "evidence" },
-    ] },
-    assumption: { chart: "Assumption Rate — what “expected” is built from", steps: [
-      { label: "Assumption tables", sub: "rate · age · class · trend index", kind: "data" },
-      { label: "Member mix", sub: "from the same frames", kind: "data" },
-      { label: "Expected counts", sub: "mix × rates per year", kind: "compute" },
-      { label: "Expected vs actual", sub: "indexed comparison lines", kind: "evidence" },
-    ] },
-    stats: { chart: "Statistical Screen — seven detectors, one honest verdict per line", steps: [
-      { label: "Workbook", sub: "one file, hashed once", kind: "data" },
-      { label: "Data hash", sub: `${fpS}…`, kind: "compute" },
-      { label: "Expected + A/E CI", sub: "mix · credibility 1,082", kind: "compute" },
-      { label: "Detectors × 7", sub: "level · shape · trend · recovery…", kind: "compute" },
-      { label: `${nf} findings`, sub: "severity cards · evidence tables", kind: "evidence" },
-    ], back: { from: 4, to: 3, label: `same findings cited by LLM Recommendations · ${samplings} samplings · symmetric` } },
-    llm: { chart: "LLM Recommendations — many independent samplings, one consensus", steps: [
-      { label: "View signature", sub: "measure · factor · settings", kind: "compute" },
-      { label: `${samplings} samplings`, sub: "same facts, asked fresh each time", kind: "model" },
-      { label: "JSON contract v2", sub: "benefit · insight · period", kind: "model" },
-      { label: "Consensus vote", sub: "identity keys · threshold", kind: "compute" },
-      { label: "Claim cards", sub: "adopted + recorded, charts cited", kind: "evidence" },
-    ], feeds: [{ col: 0, label: "Fact sheet", sub: "the statistical screen's own numbers", kind: "data" }] },
-    ask: { chart: "Ask the Data — every answer is retrieved, never remembered", steps: [
-      { label: "Your question", sub: "typed in plain language", kind: "user" },
-      { label: "Fact retrieval", sub: "per-question fact packs", kind: "compute" },
-      { label: "Model answers", sub: "facts only, contract-checked", kind: "model" },
-      { label: "Answer + figures", sub: "same charts as the screens", kind: "evidence" },
-    ] },
-    report: { chart: "Report Builder — one build writes the whole document top to bottom", steps: [
-      { label: "Section prompts", sub: "editable per bundle", kind: "user" },
-      { label: "Sequential build", sub: "each section reads the ones above", kind: "model" },
-      { label: "Figure check", sub: "every number vs fact sheet", kind: "compute" },
-      { label: "Assemble + SHA-256", sub: "hash printed in the document", kind: "compute" },
-      { label: "One saved report", sub: "per data hash — save · replace · remove", kind: "evidence" },
-    ], feeds: [{ col: 2, label: "Fact sheet", sub: "summary · years · findings packs", kind: "data" }] },
-    audit: { chart: "Audit Trail — input, done, output, written by each stage", steps: [
-      { label: "Census rows", sub: "what went in · exclusions", kind: "compute" },
-      { label: "Pipeline ledger", sub: "each stage wrote its own line", kind: "compute" },
-      { label: "The saved report", sub: "none, or exactly one — never two", kind: "evidence" },
-      { label: "Input hashes", sub: "data · stats · recs · insights · sections", kind: "evidence" },
-    ], feeds: [{ col: 2, label: "Report Builder save", sub: `keyed to ${fpS.slice(0, 12)}…`, kind: "user", dashed: true }] },
-    records: { chart: "Records and Purging — nothing hides in the browser", steps: [
-      { label: "eid.* stores", sub: "every localStorage record named", kind: "compute" },
-      { label: "Records table", sub: "counts + contents per store", kind: "evidence" },
-      { label: "Purge controls", sub: "one record or all, by scope", kind: "user" },
-      { label: "Clean slate", sub: "caches and drafts cleared", kind: "compute" },
-    ] },
+    ae: { blocks: [{ t: "LINE A/E READING",
+      i: ["cleaned claims + exposure frames", "39,622 policies · one hashed data file", "assumption rates × mix → expected", "window · confidence · scale settings"],
+      m: ["actual ÷ expected by line and year", "exact Poisson interval on each A/E", "withhold where claims < 1,082", "no verdict where not separable"],
+      o: ["A/E chart per line · year", "interval + credibility on hover", "withheld cells say why"] }] },
+    actual: { blocks: [{ t: "OBSERVED INCIDENCE",
+      i: ["claim counts + earned exposure", "same hashed frames every tab uses", "line · year selection on screen"],
+      m: ["incidence = claims ÷ exposure", "exact interval — no normal shortcut", "scaled per the rate-scale setting"],
+      o: ["actual-rate chart by line", "observed numbers into every fact pack"] }] },
+    assumption: { blocks: [{ t: "THE EXPECTED SIDE",
+      i: ["assumption tables: rate · age · class", "trend index per year", "membership mix from the same frames"],
+      m: ["expected = mix × rates per year", "indexed to the current mix", "the basis is stated, never assumed"],
+      o: ["expected counts + expected line", "the expected side of every A/E"] }] },
+    stats: { blocks: [
+      { t: "DETECTION — CACHED PER VIEW + SETTINGS",
+        i: ["frames + the expected basis", "view + settings hash → cache key", "every figure on the screen"],
+        m: ["seven detectors run over the lines", "level · shape · trend · recovery", "concentration · evidence · dispersion", "severity only where separable"],
+        o: [`${nf} findings with severity`, "evidence table + figure per finding", "cached in eid.statscache"] },
+      { t: "CROSS-LINK WITH THE LLM VIEW",
+        i: [`consensus claims (eid.recs · ${N} samplings)`, "this run's finding ids"],
+        m: ["match claim ↔ finding identity", "count: stated by N of M samplings"],
+        o: ["the finding card gains the LLM note", "the claim reads “same as Statistical Screen”"] }] },
+    llm: { blocks: [
+      { t: `${N} INDEPENDENT SAMPLINGS — SAME FACTS, FRESH EACH TIME`, mk: "model",
+        i: ["fact pack = the screen's own numbers", `one prompt asked ${N} fresh times`, "gateway model, serial answers"],
+        m: ["answer on the JSON contract v2:", "benefit · insight · period + claim", "every figure matched back to the facts", "unsourced claims kept, marked"],
+        o: ["per-sampling recommendations", "recorded in eid.recs with meta"] },
+      { t: "CONSENSUS INTO CLAIMS",
+        i: ["all sampling recommendations", "the screen's own verdicts"],
+        m: ["identity key = subject + verdict-aware identity", "adopt where the vote clears the threshold", "identity wording copies the screen's verdict"],
+        o: ["claim cards: adopted + recorded", "each links back to the same finding"] }] },
+    ask: { blocks: [{ t: "ONE QUESTION — RETRIEVED, NEVER REMEMBERED",
+      i: ["your plain-language question", "question matched against fact packs", "the same numbers every screen uses"],
+      m: ["model composes from the packs only", "may not bring outside numbers in", "answer contract-checked before display"],
+      o: ["answer + the app's own charts", "nothing remembered between questions"] }] },
+    report: { blocks: [
+      { t: "WRITING — ONE CLICK, TOP TO BOTTOM", mk: "model",
+        i: ["section prompts, editable per bundle", "fact packs + curated KB insights", "the sections already written above"],
+        m: ["model writes each section in turn", "must agree with everything above", "every number checked vs the fact sheet", "draft records model · tokens · hashes"],
+        o: ["section drafts in the record", "citations → the finding's figure"] },
+      { t: "ASSEMBLY — DETERMINISTIC, HASHED",
+        i: ["all current drafts, all fresh", "statistics screen + KB + view"],
+        m: ["deterministic frame: method · stats", "· KB · prompts appendix", "SHA-256 over the whole document", "Save hashes every input used"],
+        o: ["built document + hash line", `one saved report per data hash ${fpS.slice(0, 12)}…`] }] },
+    audit: { blocks: [{ t: "WRITTEN BY EACH STAGE, READ BY YOU",
+      i: ["the ledger each stage wrote while running", "the saved report — none, or exactly one"],
+      m: ["grouped as input · done · output", "this page computes nothing itself", "hashes re-checkable offline"],
+      o: ["the audit list for this run", "saved report's hash table:", "data · stats · recs · every insight · every section"] }] },
+    records: { blocks: [{ t: "EVERYTHING THIS BROWSER HOLDS, ON THE TABLE",
+      i: ["every eid.* localStorage store", "count + last-written stamp each"],
+      m: ["contents shown per store", "purge one store or all, by scope", "caches clear the same way"],
+      o: ["an honest record list", "purged stores vanish from every tab"] }] },
   };
   const order = [["ae", "Experience vs Assumption"], ["actual", "Actual Rate"], ["assumption", "Assumption Rate"],
     ["stats", "Statistical Screen"], ["llm", "LLM Recommendations"], ["ask", "Ask the Data"],
@@ -162,14 +152,15 @@ export function SlideArch({ store }) {
           </button>
         ))}
       </div>
-      <Diagram key={tab} {...DIAGRAMS[tab]} />
+      <Imo key={tab} {...DIAGRAMS[tab]} />
       <div style={{ display: "flex", gap: "1rem", marginTop: ".55rem", fontSize: ".78rem", color: "var(--dim, #8892a6)" }}>
-        {LEGEND.map(([k, label]) => (
-          <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: ".35rem" }}>
-            <i style={{ width: 10, height: 10, borderRadius: 2, background: KIND[k], display: "inline-block" }} /> {label}
-          </span>
-        ))}
-        <span style={{ marginLeft: "auto" }}>arrows = direction of flow · dashed = cross-slide link</span>
+        <span>every block reads <b>input → manipulation → output</b> — the Audit Trail's own idiom</span>
+        <span style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: ".35rem" }}>
+          <i style={{ width: 10, height: 10, borderRadius: 2, background: KIND.data, display: "inline-block" }} /> input
+          <i style={{ width: 10, height: 10, borderRadius: 2, background: KIND.compute, display: "inline-block", marginLeft: ".6rem" }} /> computed here
+          <i style={{ width: 10, height: 10, borderRadius: 2, background: KIND.model, display: "inline-block", marginLeft: ".6rem" }} /> language model
+          <i style={{ width: 10, height: 10, borderRadius: 2, background: KIND.evidence, display: "inline-block", marginLeft: ".6rem" }} /> output
+        </span>
       </div>
     </>
   );
