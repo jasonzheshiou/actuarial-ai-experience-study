@@ -59,9 +59,10 @@ export function ReportMD({ text, figureOf = null, knownIds = [] }) {
     const figs = [];
     let out = raw;
     for (const id of knownIds) {
-      // Two citation shapes: "id=level|IP" (prompts ask for this) and "[level|IP]"
-      // (models sometimes bracket instead) — both become chip + figure, never raw text.
-      for (const token of [`id=${id}`, `[${id}]`]) {
+      // Four citation shapes the models actually write: "id=level|IP" (what the
+      // prompts ask for), "[level|IP]", `level|IP` and (level|IP). All become
+      // chip + figure; none stays as raw text.
+      for (const token of [`id=${id}`, `[${id}]`, "`" + id + "`", "(" + id + ")"]) {
         if (out.includes(token)) {
           out = out.split(token).join("");
           if (!cited.has(id)) { cited.add(id); figs.push(id); }

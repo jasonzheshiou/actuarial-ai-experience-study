@@ -11,8 +11,8 @@ import { summaryPack, yearPack, findingsPack, SYSTEM_RULES } from "../llmpacks.j
 import { measureLabel } from "../slices.js";
 import { STAT, LLM, dataIdentity, entries as kbEntries, remove as kbRemove } from "../knowledge.js";
 import {
-  catalog, saveSection, addSection, removeSection, toggleSection, loadDraft, draftState,
-  cfgSha, startSection, jobFor, useJobs, nextMissing, hm,
+  catalog, saveSection, addSection, removeSection, toggleSection, loadDraft, saveDraft,
+  cfgSha, hm,
   curatedBlock, CURATED_LABEL, buildPrompted, finalizeReport, recordBuild, promptSha,
   loadGlobalInto, restoreBuiltins, globalCatalog, restoreGlobalBuiltins,
   savedReport, saveReport, removeReport, reportInputsHashes,
@@ -65,7 +65,7 @@ function kbPanel(selection, dataSha, bump) {
 }
 
 function makeRunner(store, sha, thinking, setNote) {
-  return async (section) => {
+  return async (section, prior = "") => {
     const settings = loadLLMSettings();
     if (!llmReady(settings)) throw new Error("no model configured — set one on the LLM Recommendations page");
     if (!store.stats) throw new Error("the statistical screen has not been calculated for this view");
@@ -74,7 +74,8 @@ function makeRunner(store, sha, thinking, setNote) {
     const evidence = lines.join("\n");
     const cb = curatedBlock(kbEntries(null, sha));
     const user = `${section.prompt}\n\nFACT SHEET — the calculated figures for this view:\n${evidence}`
-      + (cb ? `\n\n${CURATED_LABEL}\n${cb}` : "");
+      + (cb ? `\n\n${CURATED_LABEL}\n${cb}` : "")
+      + (prior ? `\n\nSECTIONS ALREADY WRITTEN ABOVE YOURS — the same document, top to bottom, ending right before your section. Continue below them: every name, number and verdict must match these exactly, never contradict them, and never repeat what they already stated — build on them or refer back in a phrase instead. Write ONLY your own section — no title for earlier sections, no closing remarks about the whole document.\n\n${prior}\n\nYOUR SECTION:` : "");
     const { text, raw } = await chat(settings, [
       { role: "system", content: SYSTEM_RULES },
       { role: "user", content: user },
@@ -90,29 +91,14 @@ function makeRunner(store, sha, thinking, setNote) {
   };
 }
 
-function SectionRow({ store, dataSha, section, cfgValue, thinking, note, setNote, figIndex }) {
-  const [, force] = useState(0);
-  const tick = () => force((n) => n + 1);
+function SectionRow({ dataSha, section, run, note, figIndex }) {
   const draft = loadDraft(dataSha, section.section_id);
-  const job = jobFor(dataSha, section.section_id);
-  const state = draftState(section, draft, cfgValue);
-  const running = job && job.status === "running";
+  const running = run && run.sectionId === section.section_id;
   const [inc, setInc] = useState(section.included !== false);
-  useEffect(() => {
-    if (!running) return undefined;
-    const t = setInterval(tick, 1000);
-    return () => clearInterval(t);
-  }, [running]);
-  const generate = (cascade) => startSection(dataSha, section, {
-    cfgShaValue: cfgValue, thinking, cascade,
-    runner: makeRunner(store, dataSha, thinking, setNote),
-  });
   let caption;
-  if (running) caption = `✍️ Writing “${section.title}”… ${hm(Date.now() - job.started)} so far. This page refreshes on its own; leaving it changes nothing.`;
-  else if (job && job.status === "error") caption = `Section “${section.title}” failed: ${job.error}`;
-  else if (state === "current") caption = `✅ written ${draft.created} · ${draft.diag.model} · ${fmtInt(draft.diag.tokens)} tokens · figures ${draft.diag.checked}`;
-  else if (state === "stale") caption = "⚠️ a draft exists, but the prompt or the analysis settings changed since it was written — regenerate before building";
-  else caption = "· not generated yet";
+  if (running) caption = `✍️ Writing now… ${hm(Date.now() - run.started)} so far. This page refreshes on its own; leaving it changes nothing.`;
+  else if (draft) caption = `✅ written ${draft.created} · ${draft.diag.model} · ${fmtInt(draft.diag.tokens)} tokens · figures ${draft.diag.checked}`;
+  else caption = "· not written yet — Build report writes every section";
   return (
     <div className="eid-box" style={{ margin: ".55rem 0", padding: ".5rem .7rem" }}>
       <div style={{ display: "flex", alignItems: "center", gap: ".6rem", flexWrap: "wrap" }}>
@@ -123,12 +109,6 @@ function SectionRow({ store, dataSha, section, cfgValue, thinking, note, setNote
           <b>{section.title}</b>
         </label>
         <span className="eid-dim" style={{ fontSize: ".82rem" }}>{caption}</span>
-        <span style={{ marginLeft: "auto", display: "flex", gap: ".45rem" }}>
-          <button className="eid-btn" style={{ fontSize: ".84rem" }} disabled={running}
-            title="Ask the model to write this section from its prompt, against the facts the statistical screen calculated for it. One section at a time — the endpoint answers serially."
-            onClick={() => generate(false)}
-          >{running ? "Generating…" : state === "current" ? "Redo" : "Generate"}</button>
-        </span>
       </div>
       {draft && !running ? (
         <Expander title="Section text">
@@ -152,7 +132,13 @@ export function SlideReport({ store, state }) {
   const [addTitle, setAddTitle] = useState("");
   const [addPrompt, setAddPrompt] = useState("");
   const [editing, setEditing] = useState(null);
-  useJobs();
+  // One whole-report build in flight: { i, n, sectionId, title, started }.
+  const [run, setRun] = useState(null);
+  useEffect(() => {
+    if (!run) return undefined;
+    const t = setInterval(() => setKbTick((x) => x + 1), 1000);
+    return () => clearInterval(t);
+  }, [run]);
 
   const kbList = kbEntries(null, dataSha);
   const selection = {
@@ -192,15 +178,40 @@ export function SlideReport({ store, state }) {
     .join("\n").split("\n").length;
   const settings = loadLLMSettings();
 
+  // One click = the whole report: the model writes every included section, top
+  // to bottom, one call per section, and each call reads everything already
+  // written above it so the document agrees with itself end to end. Drafts land
+  // in the record as they finish, so a stopped or navigated-away build is never
+  // wasted — the assembled document only appears when every section is written.
   const build = async () => {
+    if (run) return;
     setErr("");
     const included = sections.filter((s) => s.included !== false);
     if (!included.length) { setErr("Tick at least one section to include first."); return; }
-    const bad = included.filter((s) => draftState(s, loadDraft(dataSha, s.section_id), cfgValue) !== "current");
-    if (bad.length) {
-      setErr(`Not built — these included sections have no current text: ${bad.map((s) => `“${s.title}”`).join(", ")}. Press **Generate** (or *Generate the missing ones*) and build again once each shows ✅. Building with gaps would publish a document that silently leaves questions unanswered.`);
+    if (!llmReady(settings)) { setErr("The model is not configured — set an endpoint on the LLM Recommendations page before building."); return; }
+    if (!store.stats) { setErr("The statistical screen has not been calculated for this view — open the Statistical Screen once first."); return; }
+    const runner = makeRunner(store, dataSha, thinking, setNote);
+    const written = [];
+    let cur = included[0];
+    try {
+      for (let i = 0; i < included.length; i++) {
+        cur = included[i];
+        setRun({ i: i + 1, n: included.length, sectionId: cur.section_id, title: cur.title, started: Date.now() });
+        const prior = written.map((w) => `## ${w.title}\n${w.body}`).join("\n\n");
+        const out = await runner(cur, prior);
+        saveDraft(dataSha, cur.section_id, {
+          prompt_sha: promptSha(cur.title, cur.prompt), cfg_sha: cfgValue,
+          body: out.body, created: new Date().toISOString().replace("T", " ").slice(0, 16),
+          diag: { model: out.model, tokens: out.tokens, checked: out.checked, thinking },
+        });
+        written.push({ title: cur.title, body: out.body });
+      }
+    } catch (e) {
+      setRun(null);
+      setErr(`Build stopped at “${cur.title}”: ${e && e.message ? String(e.message).slice(0, 200) : e}. Every section already written is kept in the record — press Build report again when the cause is fixed.`);
       return;
     }
+    setRun(null);
     const entries = included.map((s) => {
       const d = loadDraft(dataSha, s.section_id);
       return {
@@ -282,20 +293,11 @@ export function SlideReport({ store, state }) {
     setNote({ text: `Section “${title.trim() || "New section"}” added to this bundle` });
   };
 
-  const runMissing = () => {
-    const nxt = nextMissing(dataSha, cfgValue);
-    if (!nxt) { setNote({ text: "Every included section already has current text." }); return; }
-    startSection(dataSha, nxt, {
-      cfgShaValue: cfgValue, thinking, cascade: true,
-      runner: makeRunner(store, dataSha, thinking, setNote),
-    });
-  };
-
   return (
     <>
       <h2 className="slide-h">Report Builder</h2>
       <hr className="hair" />
-      <Info>One document, assembled from independently removable sections. The statistics are recomputed as part of every build, so what downloads is exactly what this view says right now — including the method appendix and bundle fingerprint a reviewer needs to check it.</Info>
+      <Info>One document, assembled from independently removable sections. **Build report** has the model write every ticked section now — top to bottom, each reading what is already above it — then frames it with the statistics exactly as this screen calculates them, the method appendix and the bundle fingerprint a reviewer needs to check it.</Info>
       <SegTabs options={["Preview & build", "Section prompts"]} index={tab} set={setTab} />
 
       {tab === 0 ? (
@@ -312,17 +314,16 @@ export function SlideReport({ store, state }) {
               </select>
             </label>
           </div>
-          <MD text={"**Sections in this report** — tick the ones to include; press **Generate** to have the model write one from its prompt (the prompt tab edits what each says). Generation is safe to leave: finishing sections land in the record even if you navigate away."} />
+          <MD text={"**Sections in this report** — tick the ones to include; press **Build report** and the model writes each ticked section now, top to bottom, one after another. Each section is written with the sections above it in view, so names, numbers and verdicts stay identical through the document. Finished text lands in the record even if you navigate away while it writes."} />
           {!llmReady(settings) ? <Warn>The model is not configured — set an endpoint on the LLM Recommendations page before writing sections.</Warn> : null}
           {sections.map((s) => (
-            <SectionRow key={s.section_id} store={store} dataSha={dataSha} section={s}
-              cfgValue={cfgValue} thinking={thinking} note={note} setNote={setNote} figIndex={figIndex} />
+            <SectionRow key={s.section_id} dataSha={dataSha} section={s}
+              run={run} note={note} figIndex={figIndex} />
           ))}
           <div style={{ margin: ".7rem 0" }}>
-            <button className="eid-btn"
-              title="Starts the first missing section now, and the chain starts the next when each finishes — it runs in this page, so navigating elsewhere in the app lets it finish; closing the tab stops it. Sections already written from the current prompt are left alone."
-              onClick={runMissing}
-            >Generate the missing ones (one at a time)</button>
+            {run ? (
+              <Note>{`✍️ Writing “${run.title}” — ${run.i} of ${run.n}, ${hm(Date.now() - run.started)} so far. Each section reads the finished sections above it, so the document agrees with itself end to end. The report appears below when the last section lands; navigating away never loses finished sections.`}</Note>
+            ) : null}
           </div>
           <Expander title="Add a section">
             <label>New section title
@@ -334,9 +335,11 @@ export function SlideReport({ store, state }) {
             <button className="eid-btn" style={{ marginTop: ".5rem" }}
               onClick={() => addNew(addTitle, addPrompt, () => { setAddTitle(""); setAddPrompt(""); })}>Add section</button>
           </Expander>
-          <div style={{ display: "flex", gap: ".7rem", margin: "1rem 0" }}>
-            <button className="eid-btn primary" onClick={build}>Build report</button>
-            {built ? <button className="eid-btn" onClick={download}>Download Markdown</button> : null}
+          <div style={{ display: "flex", gap: ".7rem", margin: "0 0 1rem 0" }}>
+            <button className="eid-btn primary" disabled={!!run} onClick={build}
+              title="Writes every ticked section with the model now — one call per section, top to bottom, each section reading the ones above it — then assembles and hashes the document.">
+              {run ? `Building — section ${run.i} of ${run.n}: ${run.title} (${hm(Date.now() - run.started)})` : "Build report"}</button>
+            {built && !run ? <button className="eid-btn" onClick={download}>Download Markdown</button> : null}
           </div>
           {err ? <Warn>{err}</Warn> : null}
           {note.text && !note.key ? <Note>{note.text}</Note> : null}
@@ -384,7 +387,7 @@ export function SlideReport({ store, state }) {
               </div>
             </div>
           ) : (
-            <Info>Nothing built yet — generate the sections you ticked, then press Build report.</Info>
+            <Info>Nothing built yet — press **Build report**: the model writes each ticked section one after another, each reading the ones above it, then the document is assembled and hashed.</Info>
           )}
         </>
       ) : (
