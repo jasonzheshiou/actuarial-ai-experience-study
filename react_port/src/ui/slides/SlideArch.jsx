@@ -3,55 +3,56 @@
 // arrows; ▣ cyan marks a component another slide produces (its own tab expands
 // it); when a tab needs two blocks, block 1 wraps around INTO block 2 (arrow)
 // so the chain reads 1 → 2 and the last panel carries a FINAL badge — the slide's
-// actual deliverable. Manipulation panel is pink when a language model does it,
-// violet when the browser computes it. Live numbers come from the store.
+// actual deliverable. Manipulation panel is violet when the browser computes it,
+// orange when a language model does. Live numbers come from the store.
+// All colours ride the dashboard's own theme variables (styles.css), so the
+// panel sits on the same paper — dark or light — as every other slide.
+// NB: SVG presentation attributes do not evaluate CSS variables, so every
+// var() colour is passed through `style`.
 import React, { useId, useState } from "react";
 import { loadJSON } from "../persist.js";
 
-const KIND = { data: "#3b82f6", compute: "#8b5cf6", model: "#ec4899", evidence: "#22c55e" };
-const FILL = { data: "#101a33", compute: "#150f33", model: "#2a1030", evidence: "#0f2430" };
-const INK = { data: "#cfe0ff", compute: "#ded3ff", model: "#f5d6e8", evidence: "#bbf7d0" };
-const REF = "#22d3ee";
+const KIND = { data: "var(--blue)", compute: "var(--violet)", model: "var(--orange)", evidence: "var(--green)" };
+const INK = "var(--prose)";
+const REF = "var(--teal)";
 const PW = 252;
 const GAP = 58;
 const X0 = 16;
 const bh = (b) => 30 + 15.5 * Math.max(b.i.length, b.m.length, b.o.length) + 12;
 const xs = [X0, X0 + PW + GAP, X0 + 2 * (PW + GAP)];
 
-function Block({ b, y, uid, numbered, finalOut }) {
+function Block({ b, y, uid, finalOut }) {
   const kinds = ["data", b.mk || "compute", "evidence"];
   const heads = ["INPUT", "MANIPULATION", "OUTPUT"];
   const cols = [b.i, b.m, b.o];
   const h = bh(b);
   return (
     <g>
-      <text x={X0} y={y + 12} fill="#8b96b3" fontSize="10.5" fontWeight="650" letterSpacing=".6">{b.t}</text>
-      {/* NB: no SVG filter on arrow groups — a horizontal line has a zero-height
-          bounding box and filtered zero-bbox elements do not render. Glow is
-          hand-rolled: a wide translucent pass under a bright thin one. */}
+      <text x={X0} y={y + 12} style={{ fill: "var(--dim)" }} fontSize="10.5" fontWeight="650" letterSpacing=".6">{b.t}</text>
       {[0, 1].map((i) => (
         <line key={`h${i}`} x1={xs[i] + PW + 5} y1={y + 20 + h / 2} x2={xs[i + 1] - 10} y2={y + 20 + h / 2}
-          stroke="#3b82f6" strokeOpacity=".45" strokeWidth="7" strokeLinecap="round" />
+          style={{ stroke: "var(--amber)", strokeOpacity: .28 }} strokeWidth="7" strokeLinecap="round" />
       ))}
       {[0, 1].map((i) => (
         <line key={`a${i}`} x1={xs[i] + PW + 5} y1={y + 20 + h / 2} x2={xs[i + 1] - 10} y2={y + 20 + h / 2}
-          stroke="#c8d8f5" strokeWidth="2.6" strokeLinecap="round" markerEnd={`url(#a${uid})`} />
+          style={{ stroke: "var(--ink)" }} strokeWidth="2.6" strokeLinecap="round" markerEnd={`url(#a${uid})`} />
       ))}
       {cols.map((lines, ci) => (
         <g key={ci}>
-          <rect x={xs[ci]} y={y + 20} width={PW} height={h} rx={10} fill={FILL[kinds[ci]]} stroke={KIND[kinds[ci]]} strokeWidth={finalOut && ci === 2 ? 2.4 : 1.3} />
-          <text x={xs[ci] + 12} y={y + 40} fill={KIND[kinds[ci]]} fontSize="9.5" fontWeight="700" letterSpacing="1.4">{heads[ci]}</text>
+          <rect x={xs[ci]} y={y + 20} width={PW} height={h} rx={10}
+            style={{ fill: "var(--panel)", stroke: KIND[kinds[ci]], strokeWidth: finalOut && ci === 2 ? 2.4 : 1.3 }} />
+          <text x={xs[ci] + 12} y={y + 40} style={{ fill: KIND[kinds[ci]] }} fontSize="9.5" fontWeight="700" letterSpacing="1.4">{heads[ci]}</text>
           {finalOut && ci === 2 ? (
             <g>
-              <rect x={xs[2] + PW - 54} y={y + 30} width={44} height={14} rx={7} fill={REF} />
-              <text x={xs[2] + PW - 32} y={y + 40.5} fill="#06222a" fontSize="8.5" fontWeight="800" textAnchor="middle" letterSpacing=".8">FINAL</text>
+              <rect x={xs[2] + PW - 54} y={y + 30} width={44} height={14} rx={7} style={{ fill: REF }} />
+              <text x={xs[2] + PW - 32} y={y + 40.5} style={{ fill: "var(--paper)" }} fontSize="8.5" fontWeight="800" textAnchor="middle" letterSpacing=".8">FINAL</text>
             </g>
           ) : null}
           {lines.map((ln, li) => (
             <g key={li}>
-              <circle cx={xs[ci] + 16} cy={y + 55 + li * 15.5} r={2.2} fill={ln.startsWith("▣") ? REF : KIND[kinds[ci]]} />
-              <text x={xs[ci] + 25} y={y + 59 + li * 15.5} fontSize="10.5" fill={ln.startsWith("▣") ? REF : INK[kinds[ci]]}
-                fontWeight={ln.startsWith("▣") ? "650" : "400"}>{ln}</text>
+              <circle cx={xs[ci] + 16} cy={y + 55 + li * 15.5} r={2.2} style={{ fill: ln.startsWith("▣") ? REF : KIND[kinds[ci]] }} />
+              <text x={xs[ci] + 25} y={y + 59 + li * 15.5} fontSize="10.5"
+                style={{ fill: ln.startsWith("▣") ? REF : INK, fontWeight: ln.startsWith("▣") ? 650 : 400 }}>{ln}</text>
             </g>
           ))}
         </g>
@@ -69,24 +70,23 @@ function Imo({ blocks, link }) {
   const multi = blocks.length > 1;
   const aBot = tops[0] + 20 + bh(blocks[0]);
   const bMidY = tops[1] + 20 + bh(blocks[1]) / 2;
+  const wrap = `M ${xs[2] + PW / 2} ${aBot} V ${aBot + 22} H 8 V ${bMidY} H ${X0 - 3}`;
   return (
     <svg viewBox={`0 0 920 ${H}`} width="100%" style={{ display: "block" }} fontFamily="ui-sans-serif, system-ui">
       <defs>
         <marker id={`a${uid}`} viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto-start-reverse">
-          <path d="M0 0L10 5L0 10z" fill="#cfe0ff" />
+          <path d="M0 0L10 5L0 10z" style={{ fill: "var(--ink)" }} />
         </marker>
         <marker id={`c${uid}`} viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-          <path d="M0 0L10 5L0 10z" fill={REF} />
+          <path d="M0 0L10 5L0 10z" style={{ fill: REF }} />
         </marker>
       </defs>
-      <rect width={920} height={H} fill="#0b1020" rx={12} />
+      <rect width={920} height={H} rx={12} style={{ fill: "var(--paper)", stroke: "var(--hair)" }} />
       {multi ? (
         <g>
-          <path d={`M ${xs[2] + PW / 2} ${aBot} V ${aBot + 22} H 8 V ${bMidY} H ${X0 - 3}`}
-            fill="none" stroke={REF} strokeOpacity=".5" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-          <path d={`M ${xs[2] + PW / 2} ${aBot} V ${aBot + 22} H 8 V ${bMidY} H ${X0 - 3}`}
-            fill="none" stroke={REF} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" markerEnd={`url(#c${uid})`} />
-          <text x={xs[2] + PW / 2 - 10} y={aBot + 18} fill={REF} fontSize="9.5" fontWeight="650" textAnchor="end">1 feeds 2 · {link}</text>
+          <path d={wrap} style={{ fill: "none", stroke: REF, strokeOpacity: .3 }} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+          <path d={wrap} style={{ fill: "none", stroke: REF }} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" markerEnd={`url(#c${uid})`} />
+          <text x={xs[2] + PW / 2 - 10} y={aBot + 18} style={{ fill: REF }} fontSize="9.5" fontWeight="650" textAnchor="end">1 feeds 2 · {link}</text>
         </g>
       ) : null}
       {blocks.map((b, i) => (
@@ -164,18 +164,18 @@ export function SlideArch({ store }) {
       <div style={{ display: "flex", gap: ".4rem", flexWrap: "wrap", margin: ".6rem 0 .9rem 0" }}>
         {order.map(([id, label]) => (
           <button key={id} className="eid-btn" onClick={() => setTab(id)}
-            style={tab === id ? { borderColor: "#22d3ee", color: "#22d3ee" } : { opacity: .75 }}>
+            style={tab === id ? { borderColor: "var(--teal)", color: "var(--teal)" } : { opacity: .75 }}>
             {label}
           </button>
         ))}
       </div>
       <Imo key={tab} {...DIAGRAMS[tab]} />
-      <div style={{ display: "flex", gap: "1rem", marginTop: ".55rem", fontSize: ".78rem", color: "var(--dim, #8892a6)", flexWrap: "wrap" }}>
-        <span><b style={{ color: "#22d3ee" }}>▣</b> = another slide or component feeds this — its own tab expands it</span>
-        <span><b style={{ color: "#22d3ee" }}>cyan wrap</b> = step 1 feeds step 2 · <b>FINAL</b> = this slide's deliverable</span>
+      <div style={{ display: "flex", gap: "1rem", marginTop: ".55rem", fontSize: ".78rem", color: "var(--dim)", flexWrap: "wrap" }}>
+        <span><b style={{ color: "var(--teal)" }}>▣</b> = another slide or component feeds this — its own tab expands it</span>
+        <span><b style={{ color: "var(--teal)" }}>cyan wrap</b> = step 1 feeds step 2 · <b>FINAL</b> = this slide's deliverable</span>
         <span style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: ".35rem" }}>
-          <i style={{ width: 10, height: 10, borderRadius: 2, background: KIND.compute, display: "inline-block" }} /> computed here
-          <i style={{ width: 10, height: 10, borderRadius: 2, background: KIND.model, display: "inline-block", marginLeft: ".6rem" }} /> language model
+          <i style={{ width: 10, height: 10, borderRadius: 2, background: "var(--violet)", display: "inline-block" }} /> computed here
+          <i style={{ width: 10, height: 10, borderRadius: 2, background: "var(--orange)", display: "inline-block", marginLeft: ".6rem" }} /> language model
         </span>
       </div>
     </>
