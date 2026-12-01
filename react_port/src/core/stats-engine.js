@@ -2038,7 +2038,7 @@ function d30FactorOutlier(ctx) {
           rows_total: items.length,
           plot: { kind: "bars", x: "level", y: { key: "ae", label: `${measure} A/E by level, furthest from book first` },
             reference_y: num(bookAe, 4) || 1.0, reference_label: "book A/E", y_unit: "A/E",
-            x_label: "level (within its dimension)" },
+            x_label: "level (within its dimension)", focus_dimension: it.dimension },
           note: "" },
       }));
     }

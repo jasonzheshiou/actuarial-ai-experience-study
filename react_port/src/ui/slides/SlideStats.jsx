@@ -331,11 +331,27 @@ export function DetailChart({ detail, color }) {
     }
     if (kind === "bars" || kind === "pareto" || kind === "interval") {
       const band = spec.band || {};
-      const rows = detail.rows.map((r) => ({
+      let rows = detail.rows.map((r) => ({
         label: String(r[spec.x]), value: r[spec.y?.key] == null ? null : Number(r[spec.y.key]),
         lo: band.lower ? r[band.lower] : null, hi: band.upper ? r[band.upper] : null,
       }));
-      return <BarAE rows={rows} title={spec.y?.label || ""} color={color} />;
+      // Relevant-level focus: a factor finding is about one dimension (Diagnosis, State…),
+      // so the picture draws that dimension's levels and stops sprawling across every factor
+      // in the cut — 28 bars read as noise. The full screening stays in the evidence table.
+      let title = spec.y?.label || "";
+      const total = rows.length;
+      if (spec.focus_dimension && spec.focus_dimension !== "None") {
+        const pre = spec.focus_dimension + " = ";
+        const same = rows.filter((r) => r.label.startsWith(pre));
+        if (same.length >= 2) {
+          // The title already names the dimension — "Diagnosis = Mental Health" on every
+          // bar is a third of the label spent saying what the caption said.
+          rows = same.map((r) => ({ ...r, label: r.label.slice(pre.length) }));
+          title += ` — ${spec.focus_dimension} levels (${total} screened, table below)`;
+        }
+      }
+      if (rows.length > 14) { rows = rows.slice(0, 14); title += ` — first 14 of ${total}, rest in the table`; }
+      return <BarAE rows={rows} title={title} color={color} />;
     }
   } catch { /* a bad spec must not take the slide down */ }
   return null;

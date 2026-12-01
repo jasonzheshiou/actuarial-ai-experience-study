@@ -29,7 +29,7 @@ function ChartBase({ w = 640, h = 300, xdom, ydom, title, yFmt, xFmt, children }
   return (
     <div className="eid-chart">
       {title ? <div className="ct">{title}</div> : null}
-      <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={typeof title === "string" ? title : "chart"}>
+      <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={typeof title === "string" ? title : "chart"} style={{ overflow: "visible" }}>
         {yT.map((t) => (
           <g key={`y${t}`}>
             <line x1={M.l} x2={w - M.r} y1={y(t)} y2={y(t)} stroke="var(--hair)" strokeWidth="1" />
@@ -137,8 +137,12 @@ export function BarAE({ rows, title, height = 320, color = "var(--amber)" }) {
   const [lo, hi] = niceDomain(Math.min(...ys, 0), Math.max(...ys, 1));
   const w = Math.max(660, rows.length * 46);
   const bw = (w - M.l - M.r) / rows.length;
+  // Rotated level labels are as tall as they are long; grow the canvas instead of
+  // overflowing them over the next card.
+  const maxLen = rows.reduce((a, r) => Math.max(a, String(r.label).length), 0);
+  const H = height + Math.min(120, Math.max(0, Math.round(maxLen * 3.6) - 20));
   return (
-    <ChartBase w={w} h={height} xdom={rows.map((_, i) => i)} ydom={[lo, hi]} title={title} yFmt={(v) => v.toFixed(2)}>
+    <ChartBase w={w} h={H} xdom={rows.map((_, i) => i)} ydom={[lo, hi]} title={title} yFmt={(v) => v.toFixed(2)} xFmt={() => ""}>
       {({ x, y }) => (
         <>
           <line x1={M.l} x2={w - M.r} y1={y(1)} y2={y(1)} stroke="var(--dim)" strokeDasharray="2 3" />
@@ -153,7 +157,7 @@ export function BarAE({ rows, title, height = 320, color = "var(--amber)" }) {
                 {r.lo != null && (
                   <line x1={cx} x2={cx} y1={y(r.hi)} y2={y(r.lo)} stroke="var(--prose)" strokeWidth="1" opacity="0.55" />
                 )}
-                <text x={cx} y={height - 6} transform={`rotate(-38 ${cx} ${height - 6})`} textAnchor="end" fontSize="9.5" fill="var(--faint)" fontFamily="var(--mono)">{r.label}</text>
+                <text x={cx} y={H - 8} transform={`rotate(-38 ${cx} ${H - 8})`} textAnchor="end" fontSize="9.5" fill="var(--faint)" fontFamily="var(--mono)">{r.label}</text>
               </g>
             );
           })}
