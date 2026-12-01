@@ -12,6 +12,7 @@ import React, { useMemo, useState } from "react";
 import { LineBand, MultiLine, BarAE } from "../charts.jsx";
 import { SegTabs, DataTable, Expander, Info, Warn, Note, MD, fmtInt, KnowledgeToggle } from "../common.jsx";
 import { STAT, dataIdentity, has as kbHas, adviceForFinding } from "../knowledge.js";
+import { assembleItems, buildClaims, resolveCitations } from "../recengine.js";
 import { formatFindingsPack } from "../../core/stats-engine.js";
 
 export { formatFindingsPack };
@@ -595,6 +596,33 @@ export function FindingLine({ f, store }) {
   );
 }
 
+// What the repeated model samplings agree on, indexed by the calculated findings
+// each claim cites: the statistical card can then say "the model independently
+// landed here too" without the reviewer having added anything yet. Cached by
+// (recordings, view) — rebuilding costs one pass over the recorded samplings.
+let _consIndex = { key: "", map: new Map() };
+function consensusByFinding(store) {
+  let raw = "";
+  try { raw = localStorage.getItem("eid.recs") || ""; } catch { return _consIndex.map; }
+  if (!raw || !store || !store.stats) return _consIndex.map;
+  const key = raw.length + "|" + String((store.stats.banner && store.stats.banner.key) || "") + "|" + String(store.measure || "") + "|" + String(store.factor || "");
+  if (_consIndex.key === key) return _consIndex.map;
+  const map = new Map();
+  try {
+    const s = JSON.parse(raw);
+    const batches = (s.runs || []).filter((r) => r.ok && r.recommendations).map((r) => assembleItems(r.recommendations, store.stats));
+    if (batches.length) {
+      for (const c of buildClaims(batches)) {
+        for (const fd of resolveCitations(c.citations, store.stats)) {
+          if (!map.has(fd.id)) map.set(fd.id, { count: c.count, total: c.total, identity: c.identity, subject: c.subject });
+        }
+      }
+    }
+  } catch { /* a torn recording must not take the slide down */ }
+  _consIndex = { key, map };
+  return map;
+}
+
 function FindingTail({ f, report, store }) {
   const warning = crossCheckWarning(f);
   // Port of _render_comment's knowledge block: the report button on every finding,
@@ -614,7 +642,9 @@ function FindingTail({ f, report, store }) {
       />
       {advice.length ? (
         <Note>🤖 A model recommendation for this same insight is already in the report knowledge base — it will appear as labelled commentary beside these numbers, not as a second finding.</Note>
-      ) : null}
+      ) : consensusByFinding(store).get(f.id) ? (() => { const c = consensusByFinding(store).get(f.id); return (
+        <Note>{`🤖 The LLM Recommendations tab independently reached this same insight — the samplings stated it ${c.count} of ${c.total} times (“${c.subject}: ${c.identity}”).`}</Note>
+      ); })() : null}
     </>
   );
 }
