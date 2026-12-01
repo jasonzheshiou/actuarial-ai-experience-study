@@ -402,7 +402,7 @@ export function buildPrompted(ctx, entries, promptsUsed, curated = []) {
     body = body.replace(/^## (?!#)/gm, "### ");
     const title = entry.title || entry.id;
     const heading = /^\d+\.\s/.test(title || "") ? title : `${i + 1}. ${title}`;
-    let text = `## ${heading}\n\n> ⚠ Model-generated section — written from the prompt in the appendix; figures were machine-checked against the fact sheet, not independently verified.\n\n${body}`;
+    let text = `## ${heading}\n\n${body}`;
     const prov = (entry.provenance || "").trim();
     blocks.push(text + (prov ? `\n\n_${prov}_` : ""));
     if (entry.id === "executive_summary") {

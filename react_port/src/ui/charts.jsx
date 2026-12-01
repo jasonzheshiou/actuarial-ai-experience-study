@@ -21,13 +21,13 @@ function niceDomain(min, max, pad = 0.08) {
 function ScaleX(xs, w) { return (v) => M.l + ((v - xs[0]) / ((xs[xs.length - 1] - xs[0]) || 1)) * (w - M.l - M.r); }
 function ScaleY(dom, h) { return (v) => h - M.b - ((v - dom[0]) / ((dom[1] - dom[0]) || 1)) * (h - M.t - M.b); }
 
-function ChartBase({ w = 640, h = 300, xdom, ydom, title, yFmt, xFmt, children }) {
+function ChartBase({ w = 640, h = 300, xdom, ydom, title, yFmt, xFmt, padBottom = 0, children }) {
   const x = ScaleX(xdom, w);
   const y = ScaleY(ydom, h);
   const yT = ticks(ydom[0], ydom[1], 5);
   const xT = xdom.length <= 12 ? xdom.filter((_, i) => i % Math.ceil(xdom.length / 10) === 0) : ticks(xdom[0], xdom[xdom.length - 1], 6);
   return (
-    <div className="eid-chart">
+    <div className="eid-chart" style={padBottom ? { paddingBottom: `${padBottom}px` } : undefined}>
       {title ? <div className="ct">{title}</div> : null}
       <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={typeof title === "string" ? title : "chart"} style={{ overflow: "visible" }}>
         {yT.map((t) => (
@@ -137,12 +137,14 @@ export function BarAE({ rows, title, height = 320, color = "var(--amber)" }) {
   const [lo, hi] = niceDomain(Math.min(...ys, 0), Math.max(...ys, 1));
   const w = Math.max(660, rows.length * 46);
   const bw = (w - M.l - M.r) / rows.length;
-  // Rotated level labels are as tall as they are long; grow the canvas instead of
-  // overflowing them over the next card.
+  // Rotated level labels paint BELOW the svg box (overflow is visible), so the
+  // wrapper must reserve that depth or the labels land on the next text block.
+  // A -38° label of n monospace glyphs reaches ~n·3.6px past its anchor at H-8.
   const maxLen = rows.reduce((a, r) => Math.max(a, String(r.label).length), 0);
-  const H = height + Math.min(120, Math.max(0, Math.round(maxLen * 3.6) - 20));
+  const room = Math.min(150, Math.max(0, Math.round(maxLen * 3.6) - 8));
+  const H = height;
   return (
-    <ChartBase w={w} h={H} xdom={rows.map((_, i) => i)} ydom={[lo, hi]} title={title} yFmt={(v) => v.toFixed(2)} xFmt={() => ""}>
+    <ChartBase w={w} h={H} xdom={rows.map((_, i) => i)} ydom={[lo, hi]} title={title} yFmt={(v) => v.toFixed(2)} xFmt={() => ""} padBottom={room}>
       {({ x, y }) => (
         <>
           <line x1={M.l} x2={w - M.r} y1={y(1)} y2={y(1)} stroke="var(--dim)" strokeDasharray="2 3" />

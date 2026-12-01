@@ -50,7 +50,8 @@ export function inline(text) {
  *  a small 📊 chip, and the finding's own figure is inserted once, right after
  *  the block that first cites it — the model writes the body, the app draws. */
 export function ReportMD({ text, figureOf = null, knownIds = [] }) {
-  const lines = String(text ?? "").replace(/\r/g, "").split("\n");
+  const lines = String(text ?? "").replace(/\r/g, "").split("\n")
+    .filter((l) => !l.startsWith("> \u26a0 Model-generated section"));
   const blocks = [];
   let i = 0, key = 0;
   const cited = new Set();
@@ -62,15 +63,18 @@ export function ReportMD({ text, figureOf = null, knownIds = [] }) {
       // Four citation shapes the models actually write: "id=level|IP" (what the
       // prompts ask for), "[level|IP]", `level|IP` and (level|IP). All become
       // chip + figure; none stays as raw text.
-      for (const token of [`id=${id}`, `[${id}]`, "`" + id + "`", "(" + id + ")"]) {
+      for (const token of [`id=${id}`, "`[id=" + id + "]`", "`[" + id + "]`", `[id=${id}]`, `[${id}]`, "`" + id + "`", "(" + id + ")"]) {
         if (out.includes(token)) {
           out = out.split(token).join("");
           if (!cited.has(id)) { cited.add(id); figs.push(id); }
         }
       }
     }
+    // Empty citation shells are dead markup: the model sometimes nests delimiters
+    // ("`[id=level|IP]`") and stripping the inner token leaves [] or `[]` behind.
+    out = out.replace(/\s*\bid=[^\s]+/g, "").replace(/`?\[\s*\]`?/g, "");
     if (figs.length) out = out.replace(/ +([.,;:])/g, "$1");
-    return { text: out.replace(/\s*\bid=[^\s]+/g, "").trim(), figs };
+    return { text: out.trim(), figs };
   };
   const figure = (fid) => (
     <div key={`f${key++}`} style={{ margin: ".1rem 0 .8rem", maxWidth: 700 }}>{figureOf ? figureOf(fid) : null}</div>
