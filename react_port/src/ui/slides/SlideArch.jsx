@@ -103,7 +103,7 @@ function Imo({ blocks, link }) {
  *  expands on its own tab. Colours ride theme vars like the rest of the slide. */
 function OverallMap() {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const H = 460;
+  const H = 476;
   // Band rows name the ACTUAL slides (user request) so the map doubles as a
   // "where do I find it" guide: teal ▣ = opens on that slide's tab.
   const bands = [
@@ -111,7 +111,7 @@ function OverallMap() {
       rows: [["policy records · claim events · exposure — the actual side", INK],
         ["assumption rate tables · study settings — the expected side", INK],
         ["▣ pipeline: cleaned frames — every slide computes on these", REF]] },
-    { y: 140, h: 150, c: KIND.compute, head: "ENGINES — ② the seven working slides, each logged as it runs",
+    { y: 140, h: 166, c: KIND.compute, head: "ENGINES — ② the seven working slides, each logged as it runs",
       rows: [["▣ Actual Rate — claims ÷ exposure, exact interval", REF],
         ["▣ Assumption Rate — expected counts on today's mix", REF],
         ["▣ Experience vs Assumption — actual ÷ expected by line · year", REF],
@@ -119,14 +119,14 @@ function OverallMap() {
         ["▣ LLM Recommendations — 1 prompt · N samplings · consensus → endorse", KIND.model],
         ["▣ Ask the Data — questions answered only from the fact packs", REF],
         ["▣ Report Builder — writes + assembles only endorsed, checked rows", REF]] },
-    { y: 318, h: 118, c: KIND.evidence, head: "OUTPUTS — ③ artefacts, each naming the slide that delivers it",
+    { y: 334, h: 118, c: KIND.evidence, head: "OUTPUTS — ③ artefacts, each naming the slide that delivers it",
       rows: [["A/E charts + findings — ▣ Statistical Screen · ▣ Experience vs Assumption", REF],
         ["recommendations + answers — ▣ LLM Recommendations · ▣ Ask the Data", REF],
         ["report document — hashed on save · FINAL — ▣ Report Builder", REF],
         ["retention clock runs on records, never on sealed output", "var(--dim)"]] },
   ];
   const audit = ["read log · dataSha", "calc log · inputs", "prompt · model · tokens", "endorsements · who", "doc hash · when", "retention · purge"];
-  const linkY = [64, 215, 375];
+  const linkY = [64, 223, 393];
   return (
     <svg viewBox={`0 0 920 ${H}`} width="100%" style={{ display: "block" }} fontFamily="ui-sans-serif, system-ui">
       <defs>
@@ -147,7 +147,7 @@ function OverallMap() {
           ))}
         </g>
       ))}
-      {[112, 290].map((y, i) => (
+      {[112, 306].map((y, i) => (
         <line key={i} x1={336} y1={y} x2={336} y2={y + 24} style={{ stroke: "var(--ink)" }} strokeWidth="2.6" strokeLinecap="round" markerEnd={`url(#d${uid})`} />
       ))}
       <rect x={686} y={16} width={218} height={420} rx={8} style={{ fill: "none", stroke: REF, strokeWidth: 1.4 }} />
@@ -162,7 +162,7 @@ function OverallMap() {
       {linkY.map((y, i) => (
         <line key={i} x1={660} y1={y} x2={682} y2={y} style={{ stroke: REF, strokeOpacity: .8 }} strokeWidth="1.4" strokeDasharray="3 3" markerEnd={`url(#t${uid})`} />
       ))}
-      <text x={16} y={452} style={{ fill: "var(--dim)" }} fontSize="9.5">the audit ledger is not a fourth stage — it is a copy of what every stage touched, kept on the same data hash</text>
+      <text x={16} y={468} style={{ fill: "var(--dim)" }} fontSize="9.5">the audit ledger is not a fourth stage — it is a copy of what every stage touched, kept on the same data hash</text>
     </svg>
   );
 }
