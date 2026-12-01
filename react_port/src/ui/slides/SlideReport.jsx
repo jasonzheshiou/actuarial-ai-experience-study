@@ -3,8 +3,9 @@
 // deterministic frame (reportkit.js); nothing enters the document that the reviewer
 // did not tick in, and a section's stored text is only reusable when it was written
 // from the current prompt under the current settings — hashes decide, never time.
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { SegTabs, Info, Warn, Note, Expander, MD, ReportMD } from "../common.jsx";
+import { DetailChart, DetailTable, sevColour } from "./SlideStats.jsx";
 import { loadLLMSettings, llmReady, chat } from "../../core/llm.js";
 import { summaryPack, yearPack, findingsPack, SYSTEM_RULES } from "../llmpacks.js";
 import { measureLabel } from "../slices.js";
@@ -130,7 +131,7 @@ function SectionRow({ store, dataSha, section, cfgValue, thinking, note, setNote
       </div>
       {draft && !running ? (
         <Expander title="Section text">
-          <div style={{ maxHeight: "26rem", overflow: "auto", paddingRight: ".4rem" }}><ReportMD text={draft.body} /></div>
+          <div style={{ maxHeight: "26rem", overflow: "auto", paddingRight: ".4rem" }}><ReportMD text={draft.body} figureOf={figIndex.figureOf} knownIds={figIndex.ids} /></div>
         </Expander>
       ) : null}
       {note.key === section.section_id && note.text ? <Note>{note.text}</Note> : null}
@@ -168,6 +169,23 @@ export function SlideReport({ store, state }) {
     rate_scale: `per ${i0(store.cfg.scale_factor)}`,
   };
   const cfgValue = cfgSha(view);
+  // A section body cites calculated findings inline ("id=level|IP"); the viewer
+  // turns each citation into that finding's own figure, drawn once beside its
+  // first citation. Ids are matched longest-first so "…|IP Termination and
+  // recovery" cannot be stolen by the shorter "…|IP".
+  const figIndex = useMemo(() => {
+    const byId = {};
+    for (const f of (store.stats && store.stats.findings) || []) byId[f.id] = f;
+    const ids = Object.keys(byId).sort((a, b) => b.length - a.length);
+    const figureOf = (fid) => {
+      const f = byId[fid];
+      if (!f || !f.detail || !f.detail.rows || !f.detail.rows.length) return null;
+      return (f.detail.plot && Object.keys(f.detail.plot).length)
+        ? <DetailChart detail={f.detail} color={sevColour(f)} />
+        : <DetailTable detail={f.detail} />;
+    };
+    return { ids, figureOf };
+  }, [store.stats]);
   const sections = catalog(dataSha);
   const facts = [...summaryPack(store, store.measure), ...yearPack(store, store.measure), ...(store.stats ? findingsPack(store.stats, store.measure) : [])]
     .join("\n").split("\n").length;
@@ -295,7 +313,7 @@ export function SlideReport({ store, state }) {
               <div className="eid-dim" style={{ fontSize: ".85rem", margin: ".3rem 0" }}>
                 {`${built.text.length.toLocaleString("en-US")} characters · ${built.n} sections · generated ${stamp(built.at)} for ${view.measure} / ${view.factor} · sha256 \`${(built.sha256 || "").slice(0, 16)}…\``}
               </div>
-              <div style={{ maxHeight: "60vh", overflow: "auto", border: "1px solid var(--hair)", borderRadius: 4, padding: "0 .9rem .6rem" }}><ReportMD text={built.text} /></div>
+              <div style={{ maxHeight: "60vh", overflow: "auto", border: "1px solid var(--hair)", borderRadius: 4, padding: "0 .9rem .6rem" }}><ReportMD text={built.text} figureOf={figIndex.figureOf} knownIds={figIndex.ids} /></div>
             </>
           ) : (
             <Info>Nothing built yet — generate the sections you ticked, then press Build report.</Info>

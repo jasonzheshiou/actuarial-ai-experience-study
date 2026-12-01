@@ -45,11 +45,31 @@ export function inline(text) {
 
 /** Full markdown-lite for report bodies: headings, lists, tables, quotes, rules.
  *  Deliberately no _italic_: identifiers like full_credibility_threshold would
- *  italicise themselves. */
-export function ReportMD({ text }) {
+ *  italicise themselves.
+ *  figureOf/knownIds: findings cited inline as "id=<finding id>" are turned into
+ *  a small 📊 chip, and the finding's own figure is inserted once, right after
+ *  the block that first cites it — the model writes the body, the app draws. */
+export function ReportMD({ text, figureOf = null, knownIds = [] }) {
   const lines = String(text ?? "").replace(/\r/g, "").split("\n");
   const blocks = [];
   let i = 0, key = 0;
+  const cited = new Set();
+  const takeCites = (raw) => {
+    if (!figureOf || !raw.includes("id=")) return { text: raw, figs: [] };
+    const figs = [];
+    let out = raw;
+    for (const id of knownIds) {
+      const token = `id=${id}`;
+      if (out.includes(token)) {
+        out = out.split(token).join("");
+        if (!cited.has(id)) { cited.add(id); figs.push(id); }
+      }
+    }
+    return { text: out.replace(/\s*\bid=[^\s]+/g, "").trim(), figs };
+  };
+  const figure = (fid) => (
+    <div key={`f${key++}`} style={{ margin: ".1rem 0 .8rem", maxWidth: 700 }}>{figureOf ? figureOf(fid) : null}</div>
+  );
   while (i < lines.length) {
     const line = lines[i];
     if (!line.trim()) { i++; continue; }
@@ -68,19 +88,34 @@ export function ReportMD({ text }) {
     if (/^>\s?/.test(line)) {
       const quote = [];
       while (i < lines.length && /^>\s?/.test(lines[i])) { quote.push(lines[i].replace(/^>\s?/, "")); i++; }
-      blocks.push(<blockquote key={key++} style={{ borderLeft: "3px solid var(--hair)", margin: ".4rem 0", paddingLeft: ".8rem", color: "var(--dim)" }}>{inline(quote.join(" "))}</blockquote>);
+      const q = takeCites(quote.join(" "));
+      blocks.push(<blockquote key={key++} style={{ borderLeft: "3px solid var(--hair)", margin: ".4rem 0", paddingLeft: ".8rem", color: "var(--dim)" }}>{inline(q.text)}</blockquote>);
+      for (const fid of q.figs) blocks.push(figure(fid));
       continue;
     }
     if (/^\s*[-*]\s+/.test(line)) {
       const items = [];
-      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) { items.push(lines[i].replace(/^\s*[-*]\s+/, "")); i++; }
-      blocks.push(<ul key={key++} style={{ margin: ".3rem 0 .5rem", paddingLeft: "1.3rem" }}>{items.map((t, j) => <li key={j} style={{ marginBottom: ".2rem" }}>{inline(t)}</li>)}</ul>);
+      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+        const t = takeCites(lines[i].replace(/^\s*[-*]\s+/, ""));
+        items.push(t); i++;
+      }
+      blocks.push(<ul key={key++} style={{ margin: ".3rem 0 .5rem", paddingLeft: "1.3rem" }}>{items.map((t, j) => (
+        <li key={j} style={{ marginBottom: ".2rem" }}>{inline(t.text)}
+          {t.figs.map((fid) => <React.Fragment key={fid}> <code className="mono eid-dim" style={{ fontSize: ".8em" }}>📊 {fid}</code></React.Fragment>)}
+          {t.figs.map((fid) => figure(fid))}
+        </li>))}</ul>);
       continue;
     }
     if (/^\s*\d+[.)]\s+/.test(line)) {
       const items = [];
-      while (i < lines.length && /^\s*\d+[.)]\s+/.test(lines[i])) { items.push(lines[i].replace(/^\s*\d+[.)]\s+/, "")); i++; }
-      blocks.push(<ol key={key++} style={{ margin: ".3rem 0 .5rem", paddingLeft: "1.4rem" }}>{items.map((t, j) => <li key={j} style={{ marginBottom: ".2rem" }}>{inline(t)}</li>)}</ol>);
+      while (i < lines.length && /^\s*\d+[.)]\s+/.test(lines[i])) {
+        const t = takeCites(lines[i].replace(/^\s*\d+[.)]\s+/, ""));
+        items.push(t); i++;
+      }
+      blocks.push(<ol key={key++} style={{ margin: ".3rem 0 .5rem", paddingLeft: "1.4rem" }}>{items.map((t, j) => (
+        <li key={j} style={{ marginBottom: ".2rem" }}>{inline(t.text)}
+          {t.figs.map((fid) => <React.Fragment key={fid}> <code className="mono eid-dim" style={{ fontSize: ".8em" }}>📊 {fid}</code>{figure(fid)}</React.Fragment>)}
+        </li>))}</ol>);
       continue;
     }
     if (/^\s*\|.*\|\s*$/.test(line) && i + 1 < lines.length && /^\s*\|[\s:\-|]+\|\s*$/.test(lines[i + 1])) {
@@ -98,7 +133,11 @@ export function ReportMD({ text }) {
     }
     const para = [line]; i++;
     while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|\s*[-*]\s|\s*\d+[.)]\s|\s*\||>)/.test(lines[i])) { para.push(lines[i]); i++; }
-    blocks.push(<p key={key++} style={{ margin: ".35rem 0" }}>{inline(para.join(" "))}</p>);
+    const p = takeCites(para.join(" "));
+    blocks.push(<p key={key++} style={{ margin: ".35rem 0" }}>{inline(p.text)}
+      {p.figs.map((fid) => <React.Fragment key={fid}> <code className="mono eid-dim" style={{ fontSize: ".8em" }}>📊 {fid}</code></React.Fragment>)}
+    </p>);
+    for (const fid of p.figs) blocks.push(figure(fid));
   }
   return <div className="eid-md">{blocks}</div>;
 }

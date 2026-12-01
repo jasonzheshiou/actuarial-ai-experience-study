@@ -205,10 +205,10 @@ export function SlideLLM({ store, state }) {
   };
 
   const perSampling = runs.filter((r) => r.ok && r.recommendations).map((r) => assembleItems(r.recommendations, store.stats));
-  const claimsAll = perSampling.length ? buildClaims(perSampling) : [];
+  const claimsAll = perSampling.length ? buildClaims(perSampling, null, store.stats) : [];
   const subjectList = perSampling.length ? [ALL_SUBJECTS, ...subjectsFor(perSampling)] : [ALL_SUBJECTS];
   const claims = perSampling.length
-    ? (subject === ALL_SUBJECTS ? claimsAll : buildClaims(perSampling, subject)) : [];
+    ? (subject === ALL_SUBJECTS ? claimsAll : buildClaims(perSampling, subject, store.stats)) : [];
   const { adopted, exempt, hidden } = claims.length
     ? splitClaims(claims, share / 100) : { adopted: [], exempt: [], hidden: [] };
   const showSubject = subject === ALL_SUBJECTS;

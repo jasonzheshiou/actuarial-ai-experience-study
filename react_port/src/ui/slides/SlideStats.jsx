@@ -612,7 +612,7 @@ function consensusByFinding(store) {
     const s = JSON.parse(raw);
     const batches = (s.runs || []).filter((r) => r.ok && r.recommendations).map((r) => assembleItems(r.recommendations, store.stats));
     if (batches.length) {
-      for (const c of buildClaims(batches)) {
+      for (const c of buildClaims(batches, null, store.stats)) {
         for (const fd of resolveCitations(c.citations, store.stats)) {
           if (!map.has(fd.id)) map.set(fd.id, { count: c.count, total: c.total, identity: c.identity, subject: c.subject });
         }

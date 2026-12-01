@@ -302,10 +302,24 @@ export function conceptsIn(text) {
   return CONCEPTS.filter(([, needles]) => needles.some((n) => low.includes(n))).map(([name]) => name);
 }
 
-/** Collapse a concept set to one point; first match wins (claim_identity). */
-export function claimIdentity(concepts, subject) {
+/** Collapse a concept set to one point; first match wins (claim_identity).
+ *  With the stats report the bare-level phrase becomes verdict-aware: the screen
+ *  refuses a verdict when its interval and test disagree (Death 1.07× is the
+ *  worked case), so a claim may not state a direction the finding never gave. */
+export function claimIdentity(concepts, subject, report = null) {
   for (const [needed, name] of IDENTITY_NAMES) {
-    if (needed.every((c) => concepts.includes(c))) return name.split("{subject}").join(subject);
+    if (!needed.every((c) => concepts.includes(c))) continue;
+    if (needed.length === 1 && needed[0] === "level" && report) {
+      const f = (report.findings || []).find((x) => x.detector === "level" && x.subject === subject && x.found);
+      if (f && f.severity !== "material" && f.severity !== "watch") {
+        return "the overall level cannot be separated from assumption";
+      }
+      if (f) {
+        const ae = Number((f.statistics && f.statistics.ae) ?? (f.statistics && f.statistics.ae_overall) ?? 1);
+        return `${subject} runs ${ae >= 1 ? "above" : "below"} assumption overall`;
+      }
+    }
+    return name.split("{subject}").join(subject);
   }
   return `something else about ${subject}`;
 }
@@ -344,7 +358,7 @@ export function figuresIn(text) {
  * (subject, identity), credited once per sampling, most-supported first.
  * `batches` is an array of item arrays (assembleItems output per run).
  */
-export function buildClaims(batches, subject = null) {
+export function buildClaims(batches, subject = null, report = null) {
   const total = batches.length;
   const bucket = new Map();
   batches.forEach((items, batchId) => {
@@ -352,7 +366,7 @@ export function buildClaims(batches, subject = null) {
       const rec = it.rec;
       if (subject != null && rec.subject !== subject) continue;
       const owner = subject || (rec.subject || "—");
-      const identity = claimIdentity(conceptsIn(rec.headline), owner);
+      const identity = claimIdentity(conceptsIn(rec.headline), owner, report);
       const key = `${owner}\u0000${identity}`;
       let e = bucket.get(key);
       if (!e) {
