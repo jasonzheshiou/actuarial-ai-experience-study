@@ -595,7 +595,7 @@ export function FindingLine({ f, store }) {
   );
 }
 
-function FindingComment({ f, report, store }) {
+function FindingTail({ f, report, store }) {
   const warning = crossCheckWarning(f);
   // Port of _render_comment's knowledge block: the report button on every finding,
   // bound to the bundle's content hash, plus the backlink when curated advice cites
@@ -604,7 +604,6 @@ function FindingComment({ f, report, store }) {
   const advice = adviceForFinding(f.id, dataSha);
   return (
     <>
-      <FindingLine f={f} store={store} />
       {warning ? <Warn>{warning}</Warn> : null}
       <SensitivityNote f={f} />
       <FindingDetail f={f} report={report} store={store} />
@@ -620,6 +619,15 @@ function FindingComment({ f, report, store }) {
   );
 }
 
+function FindingComment({ f, report, store }) {
+  return (
+    <>
+      <FindingLine f={f} store={store} />
+      <FindingTail f={f} report={report} store={store} />
+    </>
+  );
+}
+
 function FindingOne({ f, report, store }) {
   const colour = _RULE_COLOUR[sevOf(f)] || "#b0b7bd";
   return (
@@ -627,7 +635,7 @@ function FindingOne({ f, report, store }) {
       <FindingLine f={f} store={store} />
       {f.detail && f.detail.plot && Object.keys(f.detail.plot).length ? <DetailChart detail={f.detail} color={colour} />
         : f.detail && f.detail.rows && f.detail.rows.length ? <DetailTable detail={f.detail} /> : null}
-      <FindingComment f={f} report={report} store={store} />
+      <FindingTail f={f} report={report} store={store} />
     </div>
   );
 }
