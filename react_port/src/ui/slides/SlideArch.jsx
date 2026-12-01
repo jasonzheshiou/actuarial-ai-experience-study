@@ -103,21 +103,30 @@ function Imo({ blocks, link }) {
  *  expands on its own tab. Colours ride theme vars like the rest of the slide. */
 function OverallMap() {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const H = 470;
+  const H = 460;
+  // Band rows name the ACTUAL slides (user request) so the map doubles as a
+  // "where do I find it" guide: teal ▣ = opens on that slide's tab.
   const bands = [
-    { y: 16, h: 96, c: KIND.data, head: "DATA — ① every read stamped with the data hash",
-      rows: [["policy records · claim events · exposure", INK], ["assumption rate tables · study settings", INK],
-        ["▣ pipeline: cleaned frames are all anything downstream sees", REF]] },
-    { y: 140, h: 130, c: KIND.compute, head: "ENGINES — ② calculations + language model, all logged",
-      rows: [["▣ Statistical Screen — A/E, tests, bands, trends", REF], ["model: 1 prompt · N fresh samplings · consensus", KIND.model],
-        ["endorsement gate — only signed rows continue", INK], ["▣ Ask the Data — questions on the same screens", REF],
-        ["▣ Report Builder — assembles only what passed the gate", REF]] },
-    { y: 300, h: 100, c: KIND.evidence, head: "OUTPUTS — ③ every artefact cites its evidence row",
-      rows: [["findings + charts · recommendations · saved answers", INK],
-        ["▣ report document — hashed on save · FINAL", REF], ["retention clock runs on records, never on sealed output", "var(--dim)"]] },
+    { y: 16, h: 96, c: KIND.data, head: "DATA — ① inputs only, no slide lives here — every read stamped with the data hash",
+      rows: [["policy records · claim events · exposure — the actual side", INK],
+        ["assumption rate tables · study settings — the expected side", INK],
+        ["▣ pipeline: cleaned frames — every slide computes on these", REF]] },
+    { y: 140, h: 150, c: KIND.compute, head: "ENGINES — ② the seven working slides, each logged as it runs",
+      rows: [["▣ Actual Rate — claims ÷ exposure, exact interval", REF],
+        ["▣ Assumption Rate — expected counts on today's mix", REF],
+        ["▣ Experience vs Assumption — actual ÷ expected by line · year", REF],
+        ["▣ Statistical Screen — seven detectors → findings + evidence charts", REF],
+        ["▣ LLM Recommendations — 1 prompt · N samplings · consensus → endorse", KIND.model],
+        ["▣ Ask the Data — questions answered only from the fact packs", REF],
+        ["▣ Report Builder — writes + assembles only endorsed, checked rows", REF]] },
+    { y: 318, h: 118, c: KIND.evidence, head: "OUTPUTS — ③ artefacts, each naming the slide that delivers it",
+      rows: [["A/E charts + findings — ▣ Statistical Screen · ▣ Experience vs Assumption", REF],
+        ["recommendations + answers — ▣ LLM Recommendations · ▣ Ask the Data", REF],
+        ["report document — hashed on save · FINAL — ▣ Report Builder", REF],
+        ["retention clock runs on records, never on sealed output", "var(--dim)"]] },
   ];
   const audit = ["read log · dataSha", "calc log · inputs", "prompt · model · tokens", "endorsements · who", "doc hash · when", "retention · purge"];
-  const linkY = [64, 205, 350];
+  const linkY = [64, 215, 375];
   return (
     <svg viewBox={`0 0 920 ${H}`} width="100%" style={{ display: "block" }} fontFamily="ui-sans-serif, system-ui">
       <defs>
@@ -138,19 +147,22 @@ function OverallMap() {
           ))}
         </g>
       ))}
-      {[112, 270].map((y, i) => (
+      {[112, 290].map((y, i) => (
         <line key={i} x1={336} y1={y} x2={336} y2={y + 24} style={{ stroke: "var(--ink)" }} strokeWidth="2.6" strokeLinecap="round" markerEnd={`url(#d${uid})`} />
       ))}
-      <rect x={686} y={16} width={218} height={384} rx={8} style={{ fill: "none", stroke: REF, strokeWidth: 1.4 }} />
+      <rect x={686} y={16} width={218} height={420} rx={8} style={{ fill: "none", stroke: REF, strokeWidth: 1.4 }} />
       <text x={700} y={36} style={{ fill: REF }} fontSize="10.5" fontWeight="700">AUDIT TRAIL</text>
       {audit.map((ln, i) => (
         <text key={i} x={700} y={56 + i * 18} fontSize="9.5" style={{ fill: "var(--dim)" }}>{ln}</text>
       ))}
+      <line x1={700} y1={176} x2={890} y2={176} style={{ stroke: "var(--hair)" }} strokeWidth="1" />
+      <text x={700} y={196} fontSize="9.5" style={{ fill: "var(--dim)" }}>you read the ledger in:</text>
+      <text x={700} y={214} fontSize="9.5" style={{ fill: REF, fontWeight: 650 }}>▣ Audit Trail — replay every row</text>
+      <text x={700} y={230} fontSize="9.5" style={{ fill: REF, fontWeight: 650 }}>▣ Records &amp; Purging — retention</text>
       {linkY.map((y, i) => (
         <line key={i} x1={660} y1={y} x2={682} y2={y} style={{ stroke: REF, strokeOpacity: .8 }} strokeWidth="1.4" strokeDasharray="3 3" markerEnd={`url(#t${uid})`} />
       ))}
-      <text x={700} y={426} style={{ fill: REF }} fontSize="9.5">replayable — see the Audit Trail tab</text>
-      <text x={16} y={450} style={{ fill: "var(--dim)" }} fontSize="9.5">the audit ledger is not a fourth stage — it is a copy of what every stage touched, kept on the same data hash</text>
+      <text x={16} y={452} style={{ fill: "var(--dim)" }} fontSize="9.5">the audit ledger is not a fourth stage — it is a copy of what every stage touched, kept on the same data hash</text>
     </svg>
   );
 }
