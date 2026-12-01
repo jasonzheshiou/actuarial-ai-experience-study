@@ -4,7 +4,7 @@
 // did not tick in, and a section's stored text is only reusable when it was written
 // from the current prompt under the current settings — hashes decide, never time.
 import React, { useEffect, useState } from "react";
-import { SegTabs, Info, Warn, Note, Expander, MD } from "../common.jsx";
+import { SegTabs, Info, Warn, Note, Expander, MD, ReportMD } from "../common.jsx";
 import { loadLLMSettings, llmReady, chat } from "../../core/llm.js";
 import { summaryPack, yearPack, findingsPack, SYSTEM_RULES } from "../llmpacks.js";
 import { measureLabel } from "../slices.js";
@@ -130,7 +130,7 @@ function SectionRow({ store, dataSha, section, cfgValue, thinking, note, setNote
       </div>
       {draft && !running ? (
         <Expander title="Section text">
-          <pre className="eid-pre" style={{ maxHeight: "26rem", overflow: "auto" }}>{draft.body}</pre>
+          <div style={{ maxHeight: "26rem", overflow: "auto", paddingRight: ".4rem" }}><ReportMD text={draft.body} /></div>
         </Expander>
       ) : null}
       {note.key === section.section_id && note.text ? <Note>{note.text}</Note> : null}
@@ -295,7 +295,7 @@ export function SlideReport({ store, state }) {
               <div className="eid-dim" style={{ fontSize: ".85rem", margin: ".3rem 0" }}>
                 {`${built.text.length.toLocaleString("en-US")} characters · ${built.n} sections · generated ${stamp(built.at)} for ${view.measure} / ${view.factor} · sha256 \`${(built.sha256 || "").slice(0, 16)}…\``}
               </div>
-              <pre className="eid-pre" style={{ maxHeight: "60vh", overflow: "auto" }}>{built.text}</pre>
+              <div style={{ maxHeight: "60vh", overflow: "auto", border: "1px solid var(--hair)", borderRadius: 4, padding: "0 .9rem .6rem" }}><ReportMD text={built.text} /></div>
             </>
           ) : (
             <Info>Nothing built yet — generate the sections you ticked, then press Build report.</Info>

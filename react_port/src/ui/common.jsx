@@ -43,6 +43,66 @@ export function inline(text) {
   });
 }
 
+/** Full markdown-lite for report bodies: headings, lists, tables, quotes, rules.
+ *  Deliberately no _italic_: identifiers like full_credibility_threshold would
+ *  italicise themselves. */
+export function ReportMD({ text }) {
+  const lines = String(text ?? "").replace(/\r/g, "").split("\n");
+  const blocks = [];
+  let i = 0, key = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    if (!line.trim()) { i++; continue; }
+    const h = line.match(/^(#{1,4})\s+(.*)/);
+    if (h) {
+      const lvl = h[1].length;
+      const style = { margin: lvl <= 2 ? "1.1rem 0 .4rem" : ".9rem 0 .3rem", fontSize: lvl === 1 ? "1.4rem" : lvl === 2 ? "1.2rem" : "1.05rem" };
+      const body = <>{inline(h[2])}</>;
+      blocks.push(lvl === 1 ? <h2 key={key++} style={style}>{body}</h2>
+        : lvl === 2 ? <h3 key={key++} style={style}>{body}</h3>
+        : lvl === 3 ? <h4 key={key++} style={style}>{body}</h4>
+        : <h5 key={key++} style={style}>{body}</h5>);
+      i++; continue;
+    }
+    if (/^\s*([-*_])\s*\1\s*\1[\s\-*_]*$/.test(line)) { blocks.push(<hr key={key++} style={{ border: 0, borderTop: "1px solid var(--hair)", margin: ".8rem 0" }} />); i++; continue; }
+    if (/^>\s?/.test(line)) {
+      const quote = [];
+      while (i < lines.length && /^>\s?/.test(lines[i])) { quote.push(lines[i].replace(/^>\s?/, "")); i++; }
+      blocks.push(<blockquote key={key++} style={{ borderLeft: "3px solid var(--hair)", margin: ".4rem 0", paddingLeft: ".8rem", color: "var(--dim)" }}>{inline(quote.join(" "))}</blockquote>);
+      continue;
+    }
+    if (/^\s*[-*]\s+/.test(line)) {
+      const items = [];
+      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) { items.push(lines[i].replace(/^\s*[-*]\s+/, "")); i++; }
+      blocks.push(<ul key={key++} style={{ margin: ".3rem 0 .5rem", paddingLeft: "1.3rem" }}>{items.map((t, j) => <li key={j} style={{ marginBottom: ".2rem" }}>{inline(t)}</li>)}</ul>);
+      continue;
+    }
+    if (/^\s*\d+[.)]\s+/.test(line)) {
+      const items = [];
+      while (i < lines.length && /^\s*\d+[.)]\s+/.test(lines[i])) { items.push(lines[i].replace(/^\s*\d+[.)]\s+/, "")); i++; }
+      blocks.push(<ol key={key++} style={{ margin: ".3rem 0 .5rem", paddingLeft: "1.4rem" }}>{items.map((t, j) => <li key={j} style={{ marginBottom: ".2rem" }}>{inline(t)}</li>)}</ol>);
+      continue;
+    }
+    if (/^\s*\|.*\|\s*$/.test(line) && i + 1 < lines.length && /^\s*\|[\s:\-|]+\|\s*$/.test(lines[i + 1])) {
+      const rows = [];
+      while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) { rows.push(lines[i]); i++; }
+      const cells = (r) => r.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+      blocks.push(
+        <div key={key++} style={{ overflowX: "auto" }}>
+          <table className="eid-table">
+            <thead><tr>{cells(rows[0]).map((c, j) => <th key={j}>{inline(c)}</th>)}</tr></thead>
+            <tbody>{rows.slice(2).map((r, ri) => <tr key={ri}>{cells(r).map((c, ci) => <td key={ci}>{inline(c)}</td>)}</tr>)}</tbody>
+          </table>
+        </div>);
+      continue;
+    }
+    const para = [line]; i++;
+    while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|\s*[-*]\s|\s*\d+[.)]\s|\s*\||>)/.test(lines[i])) { para.push(lines[i]); i++; }
+    blocks.push(<p key={key++} style={{ margin: ".35rem 0" }}>{inline(para.join(" "))}</p>);
+  }
+  return <div className="eid-md">{blocks}</div>;
+}
+
 /** Numeric table with declared columns: {key,label,fmt?,num?,pill?}. */
 export function DataTable({ rows, cols, caption }) {
   if (!rows || !rows.length) return null;
