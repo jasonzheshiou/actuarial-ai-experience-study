@@ -8,6 +8,7 @@ import { SlideAsk } from "./slides/SlideAsk.jsx";
 import { SlideReport } from "./slides/SlideReport.jsx";
 import { SlideAudit } from "./slides/SlideAudit.jsx";
 import { SlideRecords } from "./slides/SlideRecords.jsx";
+import { SlideArch } from "./slides/SlideArch.jsx";
 
 export const SLIDES = [
   { id: "ae", label: "Experience vs Assumption", Render: SlideAE },
@@ -19,4 +20,5 @@ export const SLIDES = [
   { id: "report", label: "Report Builder", Render: SlideReport },
   { id: "audit", label: "Audit Trail", Render: SlideAudit },
   { id: "records", label: "Records and Purging", Render: SlideRecords },
+  { id: "arch", label: "Architecture", Render: SlideArch },
 ];
