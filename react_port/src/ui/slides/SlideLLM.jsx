@@ -60,10 +60,16 @@ function ClaimBlock({ claim, shown, share, showSubject, listAll, store, batches 
     <div className="eid-box">
       <div style={{ display: "flex", gap: "1rem", alignItems: "flex-start", margin: ".4rem 0" }}>
         <div style={{ flex: 1, borderLeft: `4px solid ${shown ? "#2f6f8f" : "#d8dfe7"}`, paddingLeft: ".7rem" }}>
-          <b>{(showSubject ? `${claim.subject} · ` : "") + claim.identity}</b>
+          <b>
+            {claim.insight
+              ? <>{claim.benefit || claim.subject} {claim.insight}{claim.period ? ` ${claim.period}` : ""}</>
+              : (showSubject ? `${claim.subject} · ` : "") + claim.identity}
+            {cited.length ? <span className="eid-dim" style={{ fontSize: ".84em" }}>{"  · 📊 same as Statistical Screen"}</span> : null}
+          </b>
           <div className="eid-dim" style={{ fontSize: ".86rem" }}>
             {claim.kind} · {claim.analysts.join(", ")} · {claim.wordings.length} wording(s)
             {" · 95% range "}{loP}–{hiP}%
+            {claim.insight ? ` · grouped as: ${claim.subject} — ${claim.identity}` : ""}
           </div>
         </div>
         <div style={{ textAlign: "right" }}>

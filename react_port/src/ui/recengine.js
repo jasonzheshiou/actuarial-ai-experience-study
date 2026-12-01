@@ -27,7 +27,7 @@ const BASE_VERSION = "3"; // pipeline/insights/_rules.py
 export const READING_ANALYST = {
   id: "reading",
   label: "The material reading",
-  promptVersion: "1",
+  promptVersion: "2",
   maxItems: 5,
   role: "Read the material findings for this view and say what they mean for pricing and for " +
     "what to check next, including the conclusions a reviewer would be wrong to draw.",
@@ -58,6 +58,9 @@ export const JSON_CONTRACT = `{
       "id": "<short-kebab-id unique within your analyst>",
       "priority": 1,
       "subject": "<measure or level this is about>",
+      "benefit": "<the ledger line it is about, using its ledger name: IP | CI | TPD | Death | IP Termination, or the level, e.g. 'IP Termination at Diagnosis=Mental Health'>",
+      "insight": "<what was found, as the statistical screen states it, WITHOUT figures: e.g. 'overall spike up 2020 to 2022', 'level above assumption', 'termination below the assumed curve', 'claims above the full-credibility requirement'>",
+      "period": "<the span it covers, 'YYYY to YYYY'>",
       "headline": "<one sentence naming the quantity and the figure>",
       "rationale": "<why it matters, citing figures you quoted>",
       "actions": ["<one concrete next step>", "<another if needed>"],
@@ -79,6 +82,9 @@ export function userPrompt(analyst, factSheet, findingsText, view) {
     `TASK\n${analyst.instructions}\n\n` +
     `Respond with at most ${analyst.maxItems} entries. Set priority 1 for the single most ` +
     `important item, then ascending.\n\n` +
+    `Every item renders its claim as "<benefit> <insight> <period>", the same register as the ` +
+    `calculated findings above: benefit = the ledger line name, insight = the finding as a short ` +
+    `clause with NO figures (the numbers belong in headline), period = 'YYYY to YYYY'.\n\n` +
     `VIEW\nmeasure=${view.measure} factor=${view.factor} ` +
     `window=${view.window} confidence=${view.confidence}\n\n` +
     `CALCULATED FINDINGS (deterministic, already verified)\n${findingsText || "(none)"}\n\n` +
@@ -125,6 +131,9 @@ export function asRecommendation(payload, analystId) {
     analyst: String(p.analyst || analystId),
     priority: asInt(p.priority, 3),
     subject: String(p.subject || ""),
+    benefit: asText(p.benefit).trim(),
+    insight: asText(p.insight).trim(),
+    period: asText(p.period).trim(),
     headline: String(p.headline || ""),
     rationale: String(p.rationale || ""),
     actions: asList(p.actions),
@@ -347,10 +356,14 @@ export function buildClaims(batches, subject = null) {
       const key = `${owner}\u0000${identity}`;
       let e = bucket.get(key);
       if (!e) {
-        e = { subject: owner, identity, samplings: new Set(), analysts: new Set(),
+        e = { subject: owner, identity, benefit: "", insight: "", period: "", samplings: new Set(), analysts: new Set(),
           wordings: [], figures: [], priorities: [], citations: [], unsourced: [], sentences: [] };
         bucket.set(key, e);
       }
+      // The statistical-register claim fields ride from the first sampling that stated them.
+      if (!e.benefit && rec.benefit) e.benefit = rec.benefit;
+      if (!e.insight && rec.insight) e.insight = rec.insight;
+      if (!e.period && rec.period) e.period = rec.period;
       e.samplings.add(batchId);
       e.analysts.add(rec.analyst || READING_ANALYST.id);
       if (rec.headline && !e.wordings.includes(rec.headline)) e.wordings.push(rec.headline);
@@ -370,6 +383,7 @@ export function buildClaims(batches, subject = null) {
     const interval = wilson(count, total);
     return {
       subject: e.subject, identity: e.identity,
+      benefit: e.benefit, insight: e.insight, period: e.period,
       samplings: [...e.samplings].sort((a, b) => a - b),
       total, analysts: [...e.analysts].sort(),
       wordings: e.wordings, figures: e.figures, sentences: e.sentences,
