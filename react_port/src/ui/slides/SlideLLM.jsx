@@ -66,11 +66,6 @@ function ClaimBlock({ claim, shown, share, showSubject, listAll, store, batches 
               : (showSubject ? `${claim.subject} · ` : "") + claim.identity}
             {cited.length ? <span className="eid-dim" style={{ fontSize: ".84em" }}>{"  · 📊 same as Statistical Screen"}</span> : null}
           </b>
-          <div className="eid-dim" style={{ fontSize: ".86rem" }}>
-            {claim.kind} · {claim.analysts.join(", ")} · {claim.wordings.length} wording(s)
-            {" · 95% range "}{loP}–{hiP}%
-            {claim.insight ? ` · grouped as: ${claim.subject} — ${claim.identity}` : ""}
-          </div>
         </div>
         <div style={{ textAlign: "right" }}>
           <div style={{ background: "#e9eef3", borderRadius: 3, height: 15, width: 120, marginLeft: "auto" }}>
@@ -85,31 +80,11 @@ function ClaimBlock({ claim, shown, share, showSubject, listAll, store, batches 
       </div>
       {hasPlot ? <DetailChart detail={detail} color={sevColour(figure)} />
         : hasRows ? <DetailTable detail={detail} /> : null}
-      <Note>{`“${claim.wording}”`}</Note>
-      {claim.figures.length ? (
-        <Note>{`figures quoted: ${claim.figures.slice(0, 4).map((x) => `\`${x}\``).join(", ")}`}</Note>
-      ) : null}
       {claim.unsourced.length ? (
         <Warn>{`Figures here that were not in the block given to the model: ${claim.unsourced.map((v) => "`" + v + "`").join(", ")}. Treat as unverified.`}</Warn>
       ) : null}
       {listAll && !shown ? (
         <Note>{`hidden: ${claim.count} of ${claim.total} is under ${share}%`}</Note>
-      ) : null}
-      {claim.sentences.length > 1 ? (
-        <Expander title={`The ${claim.sentences.length} sentences behind this point`}>
-          {claim.sentences.map((s, i) => {
-            const rec = s; // one per sampling that made this point
-            const actions = (rec.actions || []).map((a) =>
-              a && typeof a === "object" ? String(a.text ?? a.headline ?? JSON.stringify(a)) : String(a));
-            return (
-              <div key={i} style={{ marginBottom: ".6rem" }}>
-                <Note>{`**sampling ${s.batch + 1}** — _${s.headline}_ · priority ${s.priority} · confidence ${s.confidence}`}</Note>
-                {s.rationale ? <div style={{ paddingLeft: "1.2rem", fontSize: ".9rem" }}>{s.rationale}</div> : null}
-                {actions.map((a, j) => <div key={j} style={{ paddingLeft: "2rem", fontSize: ".9rem" }}>• {a}</div>)}
-              </div>
-            );
-          })}
-        </Expander>
       ) : null}
       {overlap.length && !known ? (
         <Note>{`📚 The same insight is already in the report knowledge base as calculated ${overlap.length === 1 ? "finding" : "findings"} ${overlap.slice(0, 3).map((f) => "`" + f + "`").join(", ")} — adding this claim writes what the samplings agree on beside it, not a second copy of the finding.`}</Note>
