@@ -68,9 +68,11 @@ function Imo({ blocks, link }) {
   for (const b of blocks) { tops.push(y); y += 20 + bh(b) + 24; }
   const H = y + 4;
   const multi = blocks.length > 1;
-  const aBot = tops[0] + 20 + bh(blocks[0]);
-  const bMidY = tops[1] + 20 + bh(blocks[1]) / 2;
-  const wrap = `M ${xs[2] + PW / 2} ${aBot} V ${aBot + 22} H 8 V ${bMidY} H ${X0 - 3}`;
+  // NB: blocks[1] only exists on two-block tabs — computing bh(blocks[1])
+  // unconditionally crashed every single-block tab (undefined.b.i).
+  const aBot = multi ? tops[0] + 20 + bh(blocks[0]) : 0;
+  const bMidY = multi ? tops[1] + 20 + bh(blocks[1]) / 2 : 0;
+  const wrap = multi ? `M ${xs[2] + PW / 2} ${aBot} V ${aBot + 22} H 8 V ${bMidY} H ${X0 - 3}` : null;
   return (
     <svg viewBox={`0 0 920 ${H}`} width="100%" style={{ display: "block" }} fontFamily="ui-sans-serif, system-ui">
       <defs>

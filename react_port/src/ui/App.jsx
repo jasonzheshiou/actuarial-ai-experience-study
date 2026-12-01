@@ -53,7 +53,8 @@ export function App({ bundle }) {
     studyStart: ymdStrTo(bundle.meta.study_start),
     studyEnd: ymdStrTo(bundle.meta.study_end),
   }));
-  const [slideId, setSlideId] = useState(VIEWS[0].id);
+  // The app opens on Architecture — the map of everything else (user choice).
+  const [slideId, setSlideId] = useState(VIEWS.find((v) => v.id === "arch") ? "arch" : VIEWS[0].id);
   const set = (patch) => setState((s) => ({ ...s, ...patch }));
 
   // Sidebar visibility, like Streamlit's hide/show: a « tab on desktop, an overlay
