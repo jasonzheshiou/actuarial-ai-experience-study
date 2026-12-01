@@ -102,8 +102,8 @@ export function SlideArch({ store }) {
   // Opens on Experience vs Assumption — the first thing a reviewer reads (user choice).
   const [tab, setTab] = useState("ae");
   const nf = store.stats && store.stats.findings ? store.stats.findings.length : 62;
-  const recsMeta = (loadJSON("eid.recs", null) || {}).meta;
-  const N = recsMeta ? recsMeta.samplings : 11;
+  // Architecture states the design, not this bundle's run: samplings is a
+  // knob (any N), so the diagram writes N rather than the sample's 11.
   const DIAGRAMS = {
     ae: { blocks: [{ t: "LINE A/E READING",
       i: ["▣ Data pipeline — cleaned frames", "▣ Expected basis — assumption × mix", "window · confidence · scale settings"],
@@ -123,14 +123,14 @@ export function SlideArch({ store }) {
         m: ["seven detectors: level · shape · trend", "recovery · concentration · evidence · dispersion", "severity only where separable"],
         o: [`${nf} findings — cards + evidence figures`, "cached until data or settings change"] },
       { t: "CROSS-LINK WITH THE LLM VIEW",
-        i: [`▣ LLM consensus — ${N} samplings' claims`],
+        i: ["▣ LLM consensus — N samplings' claims"],
         m: ["match 1's findings ↔ claim identity", "count: stated by N of M samplings"],
         o: ["finding card notes the LLM said it too", "claim reads “same as Statistical Screen”"] }] },
-    llm: { link: `the ${N} answers`, blocks: [
+    llm: { link: "the N answers", blocks: [
       { t: "INDEPENDENT SAMPLINGS — SAME FACTS, FRESH EACH TIME", mk: "model",
-        i: ["▣ Fact packs — the screens' own numbers", `one prompt asked ${N} fresh times`],
+        i: ["▣ Fact packs — the screens' own numbers", "one prompt asked N fresh times"],
         m: ["JSON contract v2: benefit · insight · period", "every figure matched back to the facts", "unsourced claims kept, marked"],
-        o: [`${N} answers recorded in eid.recs`] },
+        o: ["N answers recorded in eid.recs"] },
       { t: "CONSENSUS INTO CLAIMS",
         i: ["▣ the sampled answers (from 1)"],
         m: ["identity = subject + verdict-aware wording", "adopt where the vote clears the threshold"],
