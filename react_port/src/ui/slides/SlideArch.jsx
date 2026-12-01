@@ -10,7 +10,6 @@
 // NB: SVG presentation attributes do not evaluate CSS variables, so every
 // var() colour is passed through `style`.
 import React, { useId, useState } from "react";
-import { loadJSON } from "../persist.js";
 
 const KIND = { data: "var(--blue)", compute: "var(--violet)", model: "var(--orange)", evidence: "var(--green)" };
 const INK = "var(--prose)";
@@ -98,8 +97,65 @@ function Imo({ blocks, link }) {
   );
 }
 
-export function SlideArch({ store }) {
-  // Opens on Experience vs Assumption — the first thing a reviewer reads (user choice).
+/** Concept G (user pick): the whole system on one page — three stage bands
+ *  DATA → ENGINES → OUTPUTS with the audit ledger as a full-height column the
+ *  whole flow feeds. Bands read top-down; every ▣ line names a slide that
+ *  expands on its own tab. Colours ride theme vars like the rest of the slide. */
+function OverallMap() {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const H = 470;
+  const bands = [
+    { y: 16, h: 96, c: KIND.data, head: "DATA — ① every read stamped with the data hash",
+      rows: [["policy records · claim events · exposure", INK], ["assumption rate tables · study settings", INK],
+        ["▣ pipeline: cleaned frames are all anything downstream sees", REF]] },
+    { y: 140, h: 130, c: KIND.compute, head: "ENGINES — ② calculations + language model, all logged",
+      rows: [["▣ Statistical Screen — A/E, tests, bands, trends", REF], ["model: 1 prompt · N fresh samplings · consensus", KIND.model],
+        ["endorsement gate — only signed rows continue", INK], ["▣ Ask the Data — questions on the same screens", REF],
+        ["▣ Report Builder — assembles only what passed the gate", REF]] },
+    { y: 300, h: 100, c: KIND.evidence, head: "OUTPUTS — ③ every artefact cites its evidence row",
+      rows: [["findings + charts · recommendations · saved answers", INK],
+        ["▣ report document — hashed on save · FINAL", REF], ["retention clock runs on records, never on sealed output", "var(--dim)"]] },
+  ];
+  const audit = ["read log · dataSha", "calc log · inputs", "prompt · model · tokens", "endorsements · who", "doc hash · when", "retention · purge"];
+  const linkY = [64, 205, 350];
+  return (
+    <svg viewBox={`0 0 920 ${H}`} width="100%" style={{ display: "block" }} fontFamily="ui-sans-serif, system-ui">
+      <defs>
+        <marker id={`d${uid}`} viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" style={{ fill: "var(--ink)" }} />
+        </marker>
+        <marker id={`t${uid}`} viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0L10 5L0 10z" style={{ fill: REF }} />
+        </marker>
+      </defs>
+      <rect width={920} height={H} rx={12} style={{ fill: "var(--paper)", stroke: "var(--hair)" }} />
+      {bands.map((b, i) => (
+        <g key={i}>
+          <rect x={16} y={b.y} width={640} height={b.h} rx={8} style={{ fill: "var(--panel)", stroke: b.c, strokeWidth: 1.4 }} />
+          <text x={28} y={b.y + 20} style={{ fill: b.c }} fontSize="10.5" fontWeight="700">{b.head}</text>
+          {b.rows.map(([ln, c], li) => (
+            <text key={li} x={30} y={b.y + 42 + li * 18} fontSize="10" style={{ fill: c, fontWeight: ln.startsWith("▣") ? 650 : 400 }}>{ln}</text>
+          ))}
+        </g>
+      ))}
+      {[112, 270].map((y, i) => (
+        <line key={i} x1={336} y1={y} x2={336} y2={y + 24} style={{ stroke: "var(--ink)" }} strokeWidth="2.6" strokeLinecap="round" markerEnd={`url(#d${uid})`} />
+      ))}
+      <rect x={686} y={16} width={218} height={384} rx={8} style={{ fill: "none", stroke: REF, strokeWidth: 1.4 }} />
+      <text x={700} y={36} style={{ fill: REF }} fontSize="10.5" fontWeight="700">AUDIT TRAIL</text>
+      {audit.map((ln, i) => (
+        <text key={i} x={700} y={56 + i * 18} fontSize="9.5" style={{ fill: "var(--dim)" }}>{ln}</text>
+      ))}
+      {linkY.map((y, i) => (
+        <line key={i} x1={660} y1={y} x2={682} y2={y} style={{ stroke: REF, strokeOpacity: .8 }} strokeWidth="1.4" strokeDasharray="3 3" markerEnd={`url(#t${uid})`} />
+      ))}
+      <text x={700} y={426} style={{ fill: REF }} fontSize="9.5">replayable — see the Audit Trail tab</text>
+      <text x={16} y={450} style={{ fill: "var(--dim)" }} fontSize="9.5">the audit ledger is not a fourth stage — it is a copy of what every stage touched, kept on the same data hash</text>
+    </svg>
+  );
+}
+
+export function SlideArch({ store }) {  // Opens on Experience vs Assumption — the first thing a reviewer reads (user choice).
   const [tab, setTab] = useState("ae");
   const nf = store.stats && store.stats.findings ? store.stats.findings.length : 62;
   // Architecture states the design, not this bundle's run: samplings is a
@@ -157,7 +213,7 @@ export function SlideArch({ store }) {
       m: ["contents shown per store", "purge one store or all, by scope"],
       o: ["an honest record list", "purged stores vanish from every tab"] }] },
   };
-  const order = [["ae", "Experience vs Assumption"], ["actual", "Actual Rate"], ["assumption", "Assumption Rate"],
+  const order = [["overall", "Overall"], ["ae", "Experience vs Assumption"], ["actual", "Actual Rate"], ["assumption", "Assumption Rate"],
     ["stats", "Statistical Screen"], ["llm", "LLM Recommendations"], ["ask", "Ask the Data"],
     ["report", "Report Builder"], ["audit", "Audit Trail"], ["records", "Records & Purging"]];
   return (
@@ -172,7 +228,7 @@ export function SlideArch({ store }) {
           </button>
         ))}
       </div>
-      <Imo key={tab} {...DIAGRAMS[tab]} />
+      {tab === "overall" ? <OverallMap key="overall" /> : <Imo key={tab} {...DIAGRAMS[tab]} />}
       <div style={{ display: "flex", gap: "1rem", marginTop: ".55rem", fontSize: ".78rem", color: "var(--dim)", flexWrap: "wrap" }}>
         <span><b style={{ color: "var(--teal)" }}>▣</b> = another slide or component feeds this — its own tab expands it</span>
         <span><b style={{ color: "var(--teal)" }}>cyan wrap</b> = step 1 feeds step 2 · <b>FINAL</b> = this slide's deliverable</span>
