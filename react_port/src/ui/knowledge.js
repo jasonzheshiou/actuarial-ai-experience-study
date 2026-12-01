@@ -12,6 +12,8 @@ const KEY = "eid.knowledge";
 
 export const STAT = "stat";
 export const LLM = "llm";
+/** A saved report — at most ONE per data snapshot, carrying every input hash. */
+export const REPORT = "report";
 
 let cache = null;
 let snapshot = 0;

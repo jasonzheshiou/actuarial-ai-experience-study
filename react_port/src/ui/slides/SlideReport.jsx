@@ -15,6 +15,7 @@ import {
   cfgSha, startSection, jobFor, useJobs, nextMissing, hm,
   curatedBlock, CURATED_LABEL, buildPrompted, finalizeReport, recordBuild, promptSha,
   loadGlobalInto, restoreBuiltins, globalCatalog, restoreGlobalBuiltins,
+  savedReport, saveReport, removeReport, reportInputsHashes,
 } from "../reportkit.js";
 
 const i0 = (v) => (v == null ? "n/a" : Math.round(Number(v)).toLocaleString("en-US"));
@@ -243,6 +244,37 @@ export function SlideReport({ store, state }) {
     URL.revokeObjectURL(url);
   };
 
+  // The one saved report for this data: save → replace → remove, never two.
+  const [savedTick, setSavedTick] = useState(0);
+  const saved = (() => { void savedTick; return savedReport(dataSha); })();
+  const doSaveReport = async () => {
+    const inc = sections.filter((s) => s.included !== false);
+    const drafts = {};
+    for (const s of inc) { const d = loadDraft(dataSha, s.section_id); if (d) drafts[s.section_id] = d; }
+    let recsRaw = "";
+    try { recsRaw = localStorage.getItem("eid.recs") || ""; } catch { recsRaw = ""; }
+    const inputs = await reportInputsHashes({
+      store, dataSha, fingerprint: meta.fingerprint,
+      included: inc, drafts, kbEntries: selection.entries, recsRaw,
+    });
+    await saveReport(dataSha, {
+      sha256: built.sha256, chars: built.text.length, n_sections: built.n,
+      built_at: built.at ? new Date(built.at).toISOString() : new Date().toISOString(),
+      saved_at: new Date().toISOString(),
+      view: `${view.measure} / ${view.factor}`, cfg_sha: cfgValue, model: settings.model,
+      text: built.text, ...inputs,
+    });
+    setSavedTick((t) => t + 1);
+    setNote({ text: saved
+      ? "The saved report was replaced — the audit trail now carries only this document and its input hashes."
+      : "The report is saved — the audit trail shows exactly this document and every input hash behind it. One report per data snapshot; saving again replaces it." });
+  };
+  const doRemoveReport = () => {
+    removeReport(dataSha);
+    setSavedTick((t) => t + 1);
+    setNote({ text: "The saved report was removed — this data now has no report on record." });
+  };
+
   const addNew = (title, prompt, clear) => {
     if (!title.trim() && !prompt.trim()) return;
     addSection(dataSha, title, prompt);
@@ -314,7 +346,43 @@ export function SlideReport({ store, state }) {
                 {`${built.text.length.toLocaleString("en-US")} characters · ${built.n} sections · generated ${stamp(built.at)} for ${view.measure} / ${view.factor} · sha256 \`${(built.sha256 || "").slice(0, 16)}…\``}
               </div>
               <div style={{ maxHeight: "60vh", overflow: "auto", border: "1px solid var(--hair)", borderRadius: 4, padding: "0 .9rem .6rem" }}><ReportMD text={built.text} figureOf={figIndex.figureOf} knownIds={figIndex.ids} /></div>
+              <div className="eid-box" style={{ marginTop: ".6rem" }}>
+                {saved ? (
+                  <>
+                    <b>{built.sha256 === saved.sha256
+                      ? "✅ The saved report — this build is the document on record"
+                      : "⚠️ A saved report exists for this data, but this build is a different document"}</b>
+                    <div className="eid-dim" style={{ fontSize: ".85rem", margin: ".3rem 0" }}>
+                      {`Report hash ${String(saved.sha256).slice(0, 16)}… · data ${String(saved.data && saved.data.data_sha || "").slice(0, 16)} · saved ${String(saved.saved_at).replace("T", " ").slice(0, 16)}`}
+                      {saved.replaces ? ` · replaces ${String(saved.replaces.sha256).slice(0, 12)}…` : ""}
+                    </div>
+                    <div style={{ display: "flex", gap: ".6rem", flexWrap: "wrap" }}>
+                      {built.sha256 !== saved.sha256 ? <button className="eid-btn primary" onClick={doSaveReport}>Replace the saved report</button> : null}
+                      <button className="eid-btn" onClick={doRemoveReport}>Remove the saved report</button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <b>No saved report for this data</b>
+                    <div className="eid-dim" style={{ fontSize: ".85rem", margin: ".3rem 0" }}>
+                      Saving records exactly this document as the one report for these data — hashed against the data bytes, the calculated statistical screen, every recorded recommendation and every saved insight. The Audit Trail then shows this report and nothing else; saving again replaces it.
+                    </div>
+                    <button className="eid-btn primary" onClick={doSaveReport}>Save this report</button>
+                  </>
+                )}
+              </div>
             </>
+          ) : saved ? (
+            <div className="eid-box">
+              <b>📚 The saved report for this data</b>
+              <div className="eid-dim" style={{ fontSize: ".85rem", margin: ".3rem 0" }}>
+                {`Report hash ${String(saved.sha256).slice(0, 16)}… · ${saved.chars.toLocaleString("en-US")} characters · ${saved.n_sections} sections · saved ${String(saved.saved_at).replace("T", " ").slice(0, 16)}`}
+              </div>
+              <div style={{ display: "flex", gap: ".6rem", flexWrap: "wrap" }}>
+                <button className="eid-btn" onClick={() => setBuilt({ text: saved.text, sha256: saved.sha256, at: new Date(saved.saved_at), n: saved.n_sections })}>Show the saved report</button>
+                <button className="eid-btn" onClick={doRemoveReport}>Remove the saved report</button>
+              </div>
+            </div>
           ) : (
             <Info>Nothing built yet — generate the sections you ticked, then press Build report.</Info>
           )}

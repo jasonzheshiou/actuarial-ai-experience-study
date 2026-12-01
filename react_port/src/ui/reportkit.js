@@ -10,6 +10,7 @@
 // by user instruction.
 import { useSyncExternalStore } from "react";
 import { loadJSON, saveJSON } from "./persist.js";
+import { sha256Hex } from "./reporthash.js";
 
 const SECTIONS_KEY = "eid.sections";
 const GLOBAL_KEY = "eid.gsections";
@@ -437,3 +438,82 @@ export function recordBuild(entry) {
 }
 export function builds() { return (loadJSON(REPORTS_KEY, []) || []).slice().reverse(); }
 export function forgetBuilds() { saveJSON(REPORTS_KEY, []); }
+
+// ------------------------------------------------- the ONE saved report per data snapshot
+// By user rule: a data snapshot has at most one report — save it, replace it, or
+// it has none — and the saved record hashes every input that produced it: the
+// data bytes, the calculated statistical screen, every recorded LLM
+// recommendation, every saved insight, and every section prompt and body. The
+// audit trail shows exactly that record, so "no report" and "this report" are
+// the only states a reviewer can ever see.
+export const SAVED_KEY = "eid.savedreport";
+
+export function savedReport(dataSha) {
+  if (!dataSha) return null;
+  const m = loadJSON(SAVED_KEY, {}) || {};
+  return m[dataSha] || null;
+}
+
+export async function saveReport(dataSha, rec) {
+  const m = loadJSON(SAVED_KEY, {}) || {};
+  const prev = m[dataSha] || null;
+  rec.replaces = prev ? { sha256: prev.sha256, saved_at: prev.saved_at } : null;
+  m[dataSha] = rec;
+  saveJSON(SAVED_KEY, m);
+  return rec;
+}
+
+export function removeReport(dataSha) {
+  const m = loadJSON(SAVED_KEY, {}) || {};
+  if (!m[dataSha]) return false;
+  delete m[dataSha];
+  saveJSON(SAVED_KEY, m);
+  return true;
+}
+
+/** Hash everything the saved report must answer for. Every hash is SHA-256 over
+ *  a canonical JSON of exactly the fields named, so re-computation is checkable. */
+export async function reportInputsHashes({ store, dataSha, fingerprint, included, drafts, kbEntries, recsRaw }) {
+  const stats = store.stats;
+  const statsDigest = stats
+    ? JSON.stringify((stats.findings || []).map((f) => [f.id, f.found ? 1 : 0, f.severity, f.headline]))
+    : "";
+  let recs = null;
+  try { recs = recsRaw ? JSON.parse(recsRaw) : null; } catch { recs = null; }
+  const recsText = recs
+    ? JSON.stringify((recs.runs || []).map((r) => ({ ok: !!r.ok, recs: r.recommendations || null })))
+    : "";
+  const insights = [];
+  for (const e of kbEntries || []) {
+    insights.push({
+      kind: e.kind, ref: e.ref, subject: e.subject || "", headline: e.headline || "",
+      sha: await sha256Hex(JSON.stringify({ kind: e.kind, ref: e.ref, subject: e.subject || "",
+        headline: e.headline || "", matches: e.matches || "", created: e.created })),
+    });
+  }
+  const sections = [];
+  for (const s of included || []) {
+    const d = (drafts || {})[s.section_id];
+    sections.push({
+      id: s.section_id, title: s.title,
+      prompt_sha: promptSha(s.title, s.prompt),
+      body_sha: d && d.body ? await sha256Hex(d.body) : "",
+      model: d && d.diag ? d.diag.model : "",
+    });
+  }
+  return {
+    data: { data_sha: dataSha, fingerprint: fingerprint || "" },
+    stats: {
+      key: stats ? stats.key || stats.reportKey || "" : "",
+      sha: await sha256Hex(statsDigest),
+      n_findings: stats && stats.findings ? stats.findings.length : 0,
+    },
+    recommendations: recs ? {
+      samplings: (recs.meta && recs.meta.samplings) || 0,
+      answered: (recs.meta && recs.meta.answered) || 0,
+      signature: JSON.stringify((recs.meta && recs.meta.signature) || null),
+      sha: await sha256Hex(recsText),
+    } : null,
+    insights, sections,
+  };
+}
