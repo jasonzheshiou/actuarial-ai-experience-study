@@ -1,9 +1,9 @@
 # Experience Investigation Dashboard
 
-**Open the app: <https://jasonzheshiou.github.io/eid-experience-investigation.html>**
+**Open the app: <https://jasonzheshiou-site.pages.dev/eid-experience-investigation>**
 (hosted by GitHub Pages as a single self-contained file — no server, no install)
 
-**Demo link: <https://jasonzheshiou.github.io/eid-experience-investigation.html?demo=1>**
+**Demo link: <https://jasonzheshiou-site.pages.dev/eid-experience-investigation?demo=1>**
 — model actions replay saved results instead of calling an endpoint (see [Demo mode](#demo-mode)).
 
 A short guided tour is embedded on the app's own **Introduction** slide
