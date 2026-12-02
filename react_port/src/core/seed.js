@@ -4,7 +4,7 @@
 // file is hosted — they are written into localStorage, so demo mode and the Records
 // slides show real results on a fresh machine. One-shot by design: the marker is set
 // first, so a reviewer who presses Purge is never re-seeded against their wishes.
-const KEYS = ["eid.recs", "eid.chat", "eid.drafts", "eid.savedreport", "eid.reports", "eid.knowledge", "eid.llmcalls", "eid.sections"];
+const KEYS = ["eid.recs", "eid.chat", "eid.drafts", "eid.savedreport", "eid.reports", "eid.knowledge", "eid.llmcalls", "eid.sections", "eid.statscache"];
 
 async function gunzip(b64) {
   const bin = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
