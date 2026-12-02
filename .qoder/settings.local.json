@@ -1,7 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(find /home/jason -maxdepth 4 -iname \"*Life_insurance*\" -o -maxdepth 4 -iname \"*Experience_Investigation*\" 2>/dev/null | head -50)"
-    ]
-  }
-}

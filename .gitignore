@@ -38,3 +38,11 @@ docs/mockups/**/*.png
 react_port/node_modules/
 react_port/parity/
 react_port/ref/
+
+# Not the app: editor-local settings, archived Streamlit-era browser screenshots,
+# one-off RYSH notes and era screenshots — kept on disk, out of history.
+.qoder/
+archive/
+RYSH_*.md
+death-claim-fixed.png
+pareto-labels-fixed.png
