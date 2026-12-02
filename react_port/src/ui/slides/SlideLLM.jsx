@@ -10,6 +10,7 @@ import { loadJSON, saveJSON } from "../persist.js";
 import { SegTabs, Info, Warn, Note, Expander, KnowledgeToggle } from "../common.jsx";
 import { STAT, LLM, dataIdentity, has as kbHas, entries as kbEntries, useKnowledge } from "../knowledge.js";
 import { loadLLMSettings, saveLLMSettings, llmReady, chat } from "../../core/llm.js";
+import { useDemo } from "../demo.js";
 import { ledgerPack, findingsPack } from "../llmpacks.js";
 import { measureLabel } from "../slices.js";
 import { LLMSettings } from "../LLMSettings.jsx";
@@ -101,6 +102,8 @@ function ClaimBlock({ claim, shown, share, showSubject, listAll, store, batches 
 export function SlideLLM({ store, state }) {
   const [tab, setTab] = useState(0);
   const [settings, setSettings] = useState(loadLLMSettings);
+  const demo = useDemo();
+  const [demoNote, setDemoNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [progress, setProgress] = useState(null);
@@ -147,6 +150,11 @@ export function SlideLLM({ store, state }) {
   };
 
   const run = async () => {
+    if (demo) {
+      setDemoNote(`▶ Demo mode — replaying the saved record (${meta ? `${meta.samplings} sampling(s), ${meta.answered} answered` : `${runs.length} run(s)`}); no request was sent to the model.`);
+      return;
+    }
+    setDemoNote("");
     if (!llmReady(settings)) return;
     setBusy(true); setError("");
     const metaM = store.bundle?.meta || {};
@@ -258,7 +266,7 @@ export function SlideLLM({ store, state }) {
             <Warn>🔌 The model is switched off (enable it in the settings above). The Statistical Screen still gives you every number behind these recommendations.</Warn>
           )}
           <div style={{ display: "flex", gap: ".8rem", alignItems: "end", flexWrap: "wrap", margin: "1rem 0" }}>
-            <button className="eid-btn primary" disabled={!llmReady(settings) || busy} onClick={run}>
+            <button className="eid-btn primary" disabled={(!llmReady(settings) && !demo) || busy} onClick={run}>
               {busy && progress ? `Generating… ${progress.i - 1}/${progress.n}` : "Generate recommendations"}
             </button>
             <label style={{ fontSize: ".85rem" }}>Reasoning depth
@@ -282,6 +290,7 @@ export function SlideLLM({ store, state }) {
           ) : null}
           {stale ? <Warn>This advice was generated for a different view or an earlier statistics run — regenerate to match the screen.</Warn> : null}
           {error ? <Warn>{error}</Warn> : null}
+          {demoNote ? <Info>{demoNote}</Info> : null}
           {runs.map((r, i) => r.ok ? null : (
             <Warn key={i}>{`Sampling ${i + 1} failed — ${r.error || "no answer"}${r.rawText ? " The raw reply is on the transparency tab." : ""}`}</Warn>
           ))}

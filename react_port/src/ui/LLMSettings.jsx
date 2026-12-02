@@ -1,8 +1,10 @@
 // LLMSettings.jsx — the OpenAI-compatible endpoint box shared by the LLM slides.
 import React from "react";
 import { llmReady } from "../core/llm.js";
+import { useDemo, setDemo } from "./demo.js";
 
 export function LLMSettings({ settings, set }) {
+  const demo = useDemo();
   return (
     <details className="eid-exp" open={!llmReady(settings)}>
       <summary>Model endpoint (OpenAI-compatible)</summary>
@@ -43,6 +45,10 @@ export function LLMSettings({ settings, set }) {
         <label style={{ display: "flex", gap: ".45rem", alignItems: "center", marginTop: ".7rem", fontSize: ".95rem" }}>
           <input type="checkbox" checked={settings.enabled} onChange={(e) => set({ enabled: e.target.checked })} />
           Enable model calls from this page
+        </label>
+        <label style={{ display: "flex", gap: ".45rem", alignItems: "center", marginTop: ".45rem", fontSize: ".95rem" }}>
+          <input type="checkbox" checked={demo} onChange={(e) => setDemo(e.target.checked)} />
+          <b>Demo mode</b> — model actions replay the saved results; no request is sent
         </label>
         <div className="eid-help">
           Defaults mirror the owner's harness session: <b>xhigh thinking</b>, up to

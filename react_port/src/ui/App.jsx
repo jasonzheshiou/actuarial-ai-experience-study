@@ -7,6 +7,7 @@ import { EMBED, startHeightReporter } from "../core/embed.js";
 import { buildAll } from "../core/pipeline.js";
 import { runStatEngine, formatFindingsPack } from "../core/stats-engine.js";
 import { loadJSON, saveJSON, dropJSON } from "./persist.js";
+import { useDemo } from "./demo.js";
 import { MEASURES, ALL, FACTOR_NONE, FACTOR_OPTIONS, LABELS } from "./slices.js";
 import { StatusLine } from "./common.jsx";
 
@@ -138,6 +139,7 @@ export function App({ bundle }) {
       }
     : null;
 
+  const demo = useDemo();
   const active = VIEWS.find((s) => s.id === slideId) || VIEWS[0];
   const winY0 = Math.floor(state.studyStart / 10000);
   const winY1 = Math.floor(state.studyEnd / 10000);
@@ -151,6 +153,11 @@ export function App({ bundle }) {
         <button className="eid-side-toggle" title="Hide controls" aria-label="Hide controls" onClick={() => setSideOpen(false)}>⟨</button>
         <h1 className="title">📉 Experience<br /><span className="em">Investigation</span></h1>
         <div className="eid-box ok"><span className="bt">Generator bundle loaded</span></div>
+        {demo ? (
+          <div className="eid-box" style={{ borderColor: "var(--amber)" }}>
+            <span className="bt" style={{ color: "var(--amber)" }}>DEMO — model actions replay saved results</span>
+          </div>
+        ) : null}
         <details className="eid-exp">
           <summary>Bundle details</summary>
           <div className="exp-body">

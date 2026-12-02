@@ -7,6 +7,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { SegTabs, Info, Warn, Note, Expander, MD, ReportMD } from "../common.jsx";
 import { DetailChart, DetailTable, sevColour } from "./SlideStats.jsx";
 import { loadLLMSettings, llmReady, chat } from "../../core/llm.js";
+import { useDemo } from "../demo.js";
 import { summaryPack, yearPack, findingsPack, SYSTEM_RULES } from "../llmpacks.js";
 import { measureLabel } from "../slices.js";
 import { STAT, LLM, dataIdentity, entries as kbEntries, remove as kbRemove } from "../knowledge.js";
@@ -123,6 +124,7 @@ function SectionRow({ dataSha, section, run, note, figIndex }) {
 export function SlideReport({ store, state }) {
   const { dataSha } = dataIdentity(store.bundle);
   const [tab, setTab] = useState(0);
+  const demo = useDemo();
   const [, setKbTick] = useState(0);
   const bump = () => setKbTick((t) => t + 1);
   const [thinking, setThinking] = useState(() => localStorage.getItem("eid.reportdepth") || "full");
@@ -188,6 +190,14 @@ export function SlideReport({ store, state }) {
     setErr("");
     const included = sections.filter((s) => s.included !== false);
     if (!included.length) { setErr("Tick at least one section to include first."); return; }
+    if (demo) {
+      // Demo mode: same assembled document from the drafts already in the record —
+      // the live writer below is untouched, it is simply not entered.
+      const missing = included.filter((s) => !loadDraft(dataSha, s.section_id));
+      if (missing.length) { setErr(`Demo mode replays recorded sections — nothing on record yet for: ${missing.map((m) => m.title).join(", ")}. Turn demo mode off to write them live.`); return; }
+      await assemble(included);
+      return;
+    }
     if (!llmReady(settings)) { setErr("The model is not configured — set an endpoint on the LLM Recommendations page before building."); return; }
     if (!store.stats) { setErr("The statistical screen has not been calculated for this view — open the Statistical Screen once first."); return; }
     const runner = makeRunner(store, dataSha, thinking, setNote);
@@ -211,6 +221,10 @@ export function SlideReport({ store, state }) {
       setErr(`Build stopped at “${cur.title}”: ${e && e.message ? String(e.message).slice(0, 200) : e}. Every section already written is kept in the record — press Build report again when the cause is fixed.`);
       return;
     }
+    await assemble(included);
+  };
+
+  const assemble = async (included) => {
     setRun(null);
     const entries = included.map((s) => {
       const d = loadDraft(dataSha, s.section_id);

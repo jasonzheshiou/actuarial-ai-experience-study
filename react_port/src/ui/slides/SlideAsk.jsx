@@ -9,6 +9,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { loadJSON, saveJSON } from "../persist.js";
 import { Info, Warn, MD, Note } from "../common.jsx";
 import { loadLLMSettings, saveLLMSettings, llmReady, chat } from "../../core/llm.js";
+import { useDemo } from "../demo.js";
 import { contextPack, SYSTEM_RULES, summaryPack, yearPack, findingsPack } from "../llmpacks.js";
 import { LLMSettings } from "../LLMSettings.jsx";
 import { byYearFor, byFactorFor, summaryFor, RECOVERY } from "../../core/stats-engine.js";
@@ -101,6 +102,7 @@ const parseCharts = (text) => {
 
 export function SlideAsk({ store, state }) {
   const [settings, setSettings] = useState(loadLLMSettings);
+  const demo = useDemo();
   const [msgs, setMsgs] = useState(() => loadJSON(CHAT_KEY, []).map((m, i) => ({ id: i + 1, ...m })));
   const [q, setQ] = useState("");
   const [busy, setBusy] = useState(false);
@@ -122,6 +124,20 @@ export function SlideAsk({ store, state }) {
     setQ("");
     const nid = Date.now() + Math.random();
     setMsgs((m) => [...m, { id: nid, who: "user", text }]);
+    if (demo) {
+      const key = text.toLowerCase().replace(/\s+/g, " ").trim();
+      let answer = null;
+      for (let i = msgs.length - 1; i > 0; i--) {
+        const prev = msgs[i - 1];
+        if (msgs[i].who === "ai" && !msgs[i].error && prev && prev.who === "user"
+            && String(prev.text).toLowerCase().replace(/\s+/g, " ").trim() === key) { answer = msgs[i]; break; }
+      }
+      setMsgs((m) => answer
+        ? [...m, { id: nid + 1, who: "ai", text: answer.text, pack: answer.pack, replay: true }]
+        : [...m, { id: nid + 1, who: "ai", error: true, text: "Demo mode — no saved answer matches this question, and no request is sent." }]);
+      scroll();
+      return;
+    }
     if (!llmReady(settings)) {
       setMsgs((m) => [...m, {
         id: nid + 1, who: "ai", error: true,
@@ -176,7 +192,7 @@ export function SlideAsk({ store, state }) {
           const parsed = m.error ? { text: "**" + m.text + "**", specs: [] } : parseCharts(m.text);
           return (
             <div key={m.id} className={"eid-msg " + m.who} style={{ position: "relative" }}>
-              <div className="who">{m.who === "user" ? "you" : settings.model}</div>
+              <div className="who">{m.who === "user" ? "you" : settings.model}{m.replay ? <span className="eid-dim" style={{ marginLeft: ".5rem", fontSize: ".72rem" }}>↩ replayed from record</span> : null}</div>
               <MD text={parsed.text} />
               {parsed.specs.map((s, i) => {
                 const c = buildChart(store, s.kind, s.arg);
