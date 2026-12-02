@@ -99,19 +99,27 @@ export function LineBand({ rows, title, color = "var(--amber)", height = 300, fm
 }
 
 /** Many lines over years (factor splits). */
-export function MultiLine({ series, title, ref = 1.0, height = 340, yFmt }) {
+export function MultiLine({ series, title, parity = 1.0, height = 340, yFmt }) {
+  // NB: the parity level prop is NOT named "ref" — React intercepts that prop
+  // and function components never receive it (old callers silently lost their
+  // reference_y). parity=null omits the reference line entirely.
   const all = series.flatMap((s) => s.points);
   if (!all.length) return null;
   const xs = [...new Set(all.map((p) => p.x))].sort((a, b) => a - b);
   const ys = all.map((p) => p.y).filter((v) => v != null);
-  const [lo, hi] = niceDomain(Math.min(...ys, ref), Math.max(...ys, ref));
+  const dom = parity != null ? [Math.min(...ys, parity), Math.max(...ys, parity)] : [Math.min(...ys), Math.max(...ys)];
+  const [lo, hi] = niceDomain(dom[0], dom[1]);
   return (
     <>
       <ChartBase w={660} h={height} xdom={xs} ydom={[lo, hi]} title={title} yFmt={yFmt || ((v) => v.toFixed(2))}>
         {({ x, y }) => (
           <>
-            <line x1={M.l} x2={660 - M.r} y1={y(ref)} y2={y(ref)} stroke="var(--dim)" strokeDasharray="2 3" />
-            <text x={660 - M.r} y={y(ref) - 4} textAnchor="end" fontSize="9.5" fill="var(--dim)" fontFamily="var(--mono)">parity (1.0)</text>
+            {parity != null && (
+              <>
+                <line x1={M.l} x2={660 - M.r} y1={y(parity)} y2={y(parity)} stroke="var(--dim)" strokeDasharray="2 3" />
+                <text x={660 - M.r} y={y(parity) - 4} textAnchor="end" fontSize="9.5" fill="var(--dim)" fontFamily="var(--mono)">parity ({parity})</text>
+              </>
+            )}
             {series.map((s) => (
               <g key={s.name}>
                 <path d={path(s.points.map((p) => [x(p.x), y(p.y)]))} fill="none" stroke={s.color} strokeWidth="1.6" />

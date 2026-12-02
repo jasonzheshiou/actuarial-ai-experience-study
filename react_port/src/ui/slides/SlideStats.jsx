@@ -321,7 +321,7 @@ export function DetailChart({ detail, color }) {
       if (!data.length) return null;
       const title = (spec.y && spec.y.label) || "";
       if (spec.y2 && data.some((d) => Number.isFinite(Number(d.Fitted)))) {
-        return <MultiLine title={title} ref={spec.reference_y ?? 1.0} series={[
+        return <MultiLine title={title} parity={spec.reference_y ?? 1.0} series={[
           { name: String((spec.y && spec.y.label) || "observed"), color, points: data.map((d) => ({ x: d.Year, y: d.AERatio })) },
           { name: String(spec.y2.label || "fitted"), color: "var(--dim)", points: data.filter((d) => Number.isFinite(Number(d.Fitted))).map((d) => ({ x: d.Year, y: Number(d.Fitted) })) },
         ]} />;
