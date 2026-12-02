@@ -11,11 +11,8 @@ export function SlideIntro() {
     <div>
       <h2 className="slide-h">Introduction</h2>
       <p style={{ fontSize: "1.05rem", lineHeight: 1.65, margin: "0 0 .9rem" }}>
-        One portfolio, one set of assumptions, one honest read. This dashboard computes
-        actual-over-expected for every benefit line, screens it statistically, lets a model
-        comment only on figures it was given, and assembles a sealed report you can defend.
-        Watch the two-minute tour below, then navigate from the sidebar — every slide you
-        click is live, on the same numbers.
+        Watch the two-minute tour for how the app works and how it&apos;s designed — every
+        slide in the sidebar is live.
       </p>
       <video
         controls
