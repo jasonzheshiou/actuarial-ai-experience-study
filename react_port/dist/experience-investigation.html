@@ -87,11 +87,11 @@ html.eid-embed, body.eid-embed { margin:0; background:var(--paper); }
 .eid-root input[type=range] { width:100%; accent-color:var(--amber); height:16px; }
 .eid-root .rangeval { font:500 .9rem/1 var(--mono); color:var(--amber); float:right; }
 
-.eid-nav { display:flex; flex-direction:column; gap:.15rem; }
+.eid-nav { display:flex; flex-direction:column; gap:.12rem; overflow-y:auto; min-height:0; }
 .eid-nav button {
   display:flex; align-items:center; gap:.55rem; text-align:left; width:100%;
   background:none; border:1px solid transparent; border-radius:3px; color:var(--prose);
-  font:400 .98rem/1.3 var(--serif); padding:.42rem .55rem; cursor:pointer;
+  font:400 .95rem/1.3 var(--serif); padding:.34rem .55rem; cursor:pointer;
 }
 .eid-nav button:hover { background:var(--panel); }
 .eid-nav button.on { color:var(--amber); border-color:var(--hair2); background:var(--panel); }
