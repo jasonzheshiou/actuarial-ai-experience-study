@@ -1,4 +1,5 @@
 // slides.jsx — slide registry (labels mirror the Streamlit nav). Implementations land in ./slides/.
+import { SlideIntro } from "./slides/SlideIntro.jsx";
 import { SlideAE } from "./slides/SlideAE.jsx";
 import { SlideActual } from "./slides/SlideActual.jsx";
 import { SlideAssumption } from "./slides/SlideAssumption.jsx";
@@ -11,6 +12,7 @@ import { SlideRecords } from "./slides/SlideRecords.jsx";
 import { SlideArch } from "./slides/SlideArch.jsx";
 
 export const SLIDES = [
+  { id: "intro", label: "Introduction", Render: SlideIntro },
   { id: "ae", label: "Experience vs Assumption", Render: SlideAE },
   { id: "actual", label: "Actual Rate", Render: SlideActual },
   { id: "assumption", label: "Assumption Rate", Render: SlideAssumption },
