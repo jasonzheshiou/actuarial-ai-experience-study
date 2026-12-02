@@ -51,10 +51,10 @@ The app is one HTML file with everything embedded — data bundle, statistical e
   and copy `react_port/dist/Experience-Investigation-Dashboard-Tour.mp4` beside it.
 - **Develop:** the source is `react_port/src/` (React, no framework server). Edit, then
   `node build.mjs` in `react_port/` regenerates the single-file bundle in `dist/`.
-- The Python folders (`pipeline/`, `tests/`, `app.py`, `scripts/`) are the journey so far:
-  the Streamlit predecessor, the bundle generators and the statistical ground truth.
-  They are not needed to run the dashboard; `pytest` (with `requirements.txt` in a venv)
-  exercises the engine and generators.
+- The Python folders (`pipeline/`, `tests/`, `scripts/`) are the journey so far: the
+  Streamlit predecessor's engine, the bundle generators and the statistical ground truth.
+  They are not needed to run the dashboard (the Streamlit entry `app.py` is kept on disk
+  but untracked); `pytest` (with `requirements.txt` in a venv) exercises the engine.
 
 ## Demo mode
 
@@ -67,8 +67,11 @@ assembled report from drafted sections — and **no request is ever sent**.
   *Model endpoint → Demo mode*; an amber **DEMO** chip in the sidebar keeps it honest.
 - Turn it off the same way; live calls resume instantly, nothing was removed or rewritten.
 - When a question has no saved answer, the app says so instead of inventing one.
-- Records (recommendations, chats, report drafts) live in the browser's localStorage —
-  per machine and browser; run the model once on a machine, then demo on it afterwards.
+- **The record ships inside the file.** The real development results (the 10-sampling
+  recommendation set, the recorded answers, the report drafts, the call ledger) are
+  embedded in the bundle and written into the browser's storage on its first visit —
+  so the demo works on any machine, anywhere the file is hosted. One-shot: if a
+  reviewer presses Purge, nothing reappears.
 
 ## Model setup (live mode)
 

@@ -35,6 +35,15 @@ if (existsSync(dataPath)) {
   console.log(`sample/bundle.json: ${(gz.length / 1024).toFixed(0)} KiB gzipped`);
 }
 
+// The shipped record (recommendations, chats, drafts, call ledger) so a fresh browser
+// anywhere can demo from real results — see src/core/seed.js.
+let seedB64 = "";
+const seedPath = path.join(here, "seed/records.b64");
+if (existsSync(seedPath)) {
+  seedB64 = readFileSync(seedPath, "utf8").trim();
+  console.log(`seed/records.b64: ${(seedB64.length / 1024).toFixed(0)} KiB`);
+}
+
 const template = readFileSync(path.join(here, "template.html"), "utf8");
 // Function replacers, not strings: a minified bundle can contain "$&" or "$'"
 // (esbuild happily names a variable "$"), and a string replacement would expand
@@ -42,6 +51,7 @@ const template = readFileSync(path.join(here, "template.html"), "utf8");
 const html = template
   .replaceAll("/*__CSS__*/", () => css)
   .replaceAll("__DATA_B64__", () => dataB64)
+  .replaceAll("__SEED_B64__", () => seedB64)
   .replace("/*__JS__*/", () => js);
 
 mkdirSync(path.join(here, "dist"), { recursive: true });

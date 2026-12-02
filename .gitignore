@@ -46,3 +46,5 @@ archive/
 RYSH_*.md
 death-claim-fixed.png
 pareto-labels-fixed.png
+app.py
+config.toml.example

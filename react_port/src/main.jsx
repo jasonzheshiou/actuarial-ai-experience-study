@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import React, { useEffect, useState } from "react";
 import { decodeEmbedded } from "./core/data.js";
 import { hydrateFromServer } from "./ui/sync.js";
+import { seedRecord } from "./core/seed.js";
 import { App } from "./ui/App.jsx";
 
 function Boot() {
@@ -14,7 +15,7 @@ function Boot() {
         // base, drafts) the server is holding before the first render reads storage.
         const [bundle] = await Promise.all([
           decodeEmbedded(window.__EID_DATA__ || ""),
-          hydrateFromServer(),
+          seedRecord().then(() => hydrateFromServer()),
         ]);
         setState({ phase: "ready", bundle });
       } catch (e) {
